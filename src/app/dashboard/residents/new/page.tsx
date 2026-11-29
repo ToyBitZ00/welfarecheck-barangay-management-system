@@ -2,9 +2,6 @@ import Link from "next/link";
 import { addResident } from "../actions";
 import { createClient } from "@/lib/supabase/server"
 
-const supabase = await createClient();
-const { data: households } = await supabase.from("households").select("id, household_no, address").order("household_no");
-
 export default async function NewResidentPage({
   searchParams,
 }: {
@@ -12,6 +9,8 @@ export default async function NewResidentPage({
 }) {
   const { error } = await searchParams;
   const input = "w-full rounded border p-2";
+  const supabase = await createClient();
+  const { data: households } = await supabase.from("households").select("id, household_no, address").order("household_no");
 
   return (
     <div className="max-w-md">
