@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { addResident } from "../actions";
+import { createClient } from "@/lib/supabase/server"
+
+const supabase = await createClient();
+const { data: households } = await supabase.from("households").select("id, household_no, address").order("household_no");
 
 export default async function NewResidentPage({
   searchParams,
@@ -38,8 +42,16 @@ export default async function NewResidentPage({
             pattern="09[0-9]{9}"
             title="11 digits, starting with 09"
             className={input}
+            
             />
+        <select name="household_id" className={input} defaultValue="">
+            <option value="">No household</option>
+            {households?.map((h) => (
+                <option key={h.id} value={h.id}>{h.household_no} - {h.address}</option>
+            ))}
+            </select>
         <div className="flex gap-3">
+            
           <button className="rounded bg-black px-4 py-2 text-white">Save</button>
           <Link href="/dashboard/residents" className="px-4 py-2 underline">Cancel</Link>
         </div>

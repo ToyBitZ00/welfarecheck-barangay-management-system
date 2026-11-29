@@ -14,6 +14,7 @@ export default async function EditResidentPage({
   const { error } = await searchParams;
   const supabase = await createClient();
   const { data: r } = await supabase.from("residents").select("*").eq("id", id).single();
+  const { data: households } = await supabase.from("households").select("id, household_no, address").order("household_no");
   if (!r) notFound();
 
   const input = "w-full rounded border p-2";
@@ -47,6 +48,13 @@ export default async function EditResidentPage({
             defaultValue={r.contact_no ?? ""}
             className={input}
             />
+        <select name="household_id" className={input} defaultValue="">
+            <option value="">No household</option>
+            {households?.map((h) => (
+                <option key={h.id} value={h.id}>{h.household_no} - {h.address}</option>
+            ))}
+            defaultValue={r.household_id ?? ""}
+            </select>
         <div className="flex gap-3">
           <button className="rounded bg-black px-4 py-2 text-white">Save</button>
           <Link href="/dashboard/residents" className="px-4 py-2 underline">Cancel</Link>

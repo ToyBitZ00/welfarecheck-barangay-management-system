@@ -15,6 +15,7 @@ export async function addResident(formData: FormData) {
     sex: text("sex"),
     civil_status: text("civil_status"),
     contact_no: text("contact_no"),
+    household_id: text("household_id"),
   });
 
   if (error) redirect("/dashboard/residents/new?error=" + encodeURIComponent(error.message));
@@ -36,6 +37,7 @@ export async function updateResident(id: string, formData: FormData) {
       sex: text("sex"),
       civil_status: text("civil_status"),
       contact_no: text("contact_no"),
+      household_id: text("household_id"),
     })
     .eq("id", id);
 
