@@ -21,3 +21,31 @@ export async function addResident(formData: FormData) {
   revalidatePath("/dashboard/residents");
   redirect("/dashboard/residents");
 }
+
+export async function updateResident(id: string, formData: FormData) {
+  const supabase = await createClient();
+  const text = (k: string) => String(formData.get(k) ?? "").trim() || null;
+
+  const { error } = await supabase
+    .from("residents")
+    .update({
+      first_name: text("first_name"),
+      middle_name: text("middle_name"),
+      last_name: text("last_name"),
+      birthdate: text("birthdate"),
+      sex: text("sex"),
+      civil_status: text("civil_status"),
+      contact_no: text("contact_no"),
+    })
+    .eq("id", id);
+
+  if (error) redirect(`/dashboard/residents/${id}/edit?error=` + encodeURIComponent(error.message));
+  revalidatePath("/dashboard/residents");
+  redirect("/dashboard/residents");
+}
+
+export async function deleteResident(formData: FormData) {
+  const supabase = await createClient();
+  await supabase.from("residents").delete().eq("id", String(formData.get("id")));
+  revalidatePath("/dashboard/residents");
+}
