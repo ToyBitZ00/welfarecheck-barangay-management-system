@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { deleteResident } from "./actions";
+import DeleteButton from "./delete-button";
 
 export default async function ResidentsPage({
   searchParams,
@@ -49,9 +50,9 @@ export default async function ResidentsPage({
               <td className="flex gap-3 p-2">
                 <Link href={`/dashboard/residents/${r.id}/edit`} className="underline">Edit</Link>
                 <form action={deleteResident}>
-                  <input type="hidden" name="id" value={r.id} />
-                  <button className="text-red-600 underline">Delete</button>
-                </form>
+                    <input type="hidden" name="id" value={r.id} />
+                    <DeleteButton name={`${r.first_name} ${r.last_name}`} />
+                    </form>
               </td>
             </tr>
           ))}

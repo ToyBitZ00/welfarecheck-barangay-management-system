@@ -37,7 +37,16 @@ export default async function EditResidentPage({
           <option>Widowed</option>
           <option>Separated</option>
         </select>
-        <input name="contact_no" defaultValue={r.contact_no ?? ""} className={input} />
+        <input
+            name="contact_no"
+            placeholder="Contact no. (09XXXXXXXXX)"
+            inputMode="numeric"
+            maxLength={11}
+            pattern="09[0-9]{9}"
+            title="11 digits, starting with 09"
+            defaultValue={r.contact_no ?? ""}
+            className={input}
+            />
         <div className="flex gap-3">
           <button className="rounded bg-black px-4 py-2 text-white">Save</button>
           <Link href="/dashboard/residents" className="px-4 py-2 underline">Cancel</Link>
