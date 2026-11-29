@@ -1,0 +1,41 @@
+import Link from "next/link";
+import { addResident } from "../actions";
+
+export default async function NewResidentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error } = await searchParams;
+  const input = "w-full rounded border p-2";
+
+  return (
+    <div className="max-w-md">
+      <h1 className="mb-4 text-2xl font-semibold">Add resident</h1>
+      {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
+      <form action={addResident} className="space-y-3">
+        <input name="first_name" placeholder="First name" required className={input} />
+        <input name="middle_name" placeholder="Middle name" className={input} />
+        <input name="last_name" placeholder="Last name" required className={input} />
+        <input name="birthdate" type="date" required className={input} />
+        <select name="sex" required className={input} defaultValue="">
+          <option value="" disabled>Sex</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <select name="civil_status" className={input} defaultValue="">
+          <option value="">Civil status</option>
+          <option>Single</option>
+          <option>Married</option>
+          <option>Widowed</option>
+          <option>Separated</option>
+        </select>
+        <input name="contact_no" placeholder="Contact no." className={input} />
+        <div className="flex gap-3">
+          <button className="rounded bg-black px-4 py-2 text-white">Save</button>
+          <Link href="/dashboard/residents" className="px-4 py-2 underline">Cancel</Link>
+        </div>
+      </form>
+    </div>
+  );
+}

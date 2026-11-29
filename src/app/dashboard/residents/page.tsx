@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import Link from "next/link"
 
 export default async function ResidentsPage() {
   const supabase = await createClient();
@@ -11,7 +12,12 @@ export default async function ResidentsPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-semibold">Residents</h1>
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Residents</h1>
+        <Link href="/dashboard/residents/new" className="rounded bg-black px-3 py-2 text-sm text-white">
+            Add resident
+        </Link>
+        </div>
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b">
