@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentRole } from "@/lib/auth/roles";
 
 export async function addHousehold(formData: FormData) {
   const supabase = await createClient();
@@ -13,13 +14,21 @@ export async function addHousehold(formData: FormData) {
     purok: text("purok"),
   });
 
-  if (error) redirect("/dashboard/households?error=" + encodeURIComponent(error.message));
+  if (error)
+    redirect(
+      "/dashboard/households?error=" + encodeURIComponent(error.message)
+    );
   revalidatePath("/dashboard/households");
   redirect("/dashboard/households");
 }
 
 export async function deleteHousehold(formData: FormData) {
+  const role = await getCurrentRole();
+  if (role !== "admin" && role !== "secretary") return;
   const supabase = await createClient();
-  await supabase.from("households").delete().eq("id", String(formData.get("id")));
+  await supabase
+    .from("households")
+    .delete()
+    .eq("id", String(formData.get("id")));
   revalidatePath("/dashboard/households");
 }
