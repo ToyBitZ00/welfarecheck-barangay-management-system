@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentRole } from "@/lib/auth/roles";
 
 export async function addResident(formData: FormData) {
   const supabase = await createClient();
@@ -18,7 +19,10 @@ export async function addResident(formData: FormData) {
     household_id: text("household_id"),
   });
 
-  if (error) redirect("/dashboard/residents/new?error=" + encodeURIComponent(error.message));
+  if (error)
+    redirect(
+      "/dashboard/residents/new?error=" + encodeURIComponent(error.message)
+    );
   revalidatePath("/dashboard/residents");
   redirect("/dashboard/residents");
 }
@@ -41,13 +45,22 @@ export async function updateResident(id: string, formData: FormData) {
     })
     .eq("id", id);
 
-  if (error) redirect(`/dashboard/residents/${id}/edit?error=` + encodeURIComponent(error.message));
+  if (error)
+    redirect(
+      `/dashboard/residents/${id}/edit?error=` +
+        encodeURIComponent(error.message)
+    );
   revalidatePath("/dashboard/residents");
   redirect("/dashboard/residents");
 }
 
 export async function deleteResident(formData: FormData) {
+  const role = await getCurrentRole();
+  if (role !== "admin" && role !== "secretary") return;
   const supabase = await createClient();
-  await supabase.from("residents").delete().eq("id", String(formData.get("id")));
+  await supabase
+    .from("residents")
+    .delete()
+    .eq("id", String(formData.get("id")));
   revalidatePath("/dashboard/residents");
 }
