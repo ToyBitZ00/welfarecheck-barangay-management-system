@@ -10,11 +10,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b px-6 py-3">
+      <header className="flex items-center justify-between border-b px-6 py-3 print:hidden">
         <span className="font-semibold">WelfareCheck</span>
         <nav className="flex gap-4 text-sm">
             <Link href="/dashboard/residents">Residents</Link>
             <Link href="/dashboard/households">Households</Link>
+            <Link href="/dashboard/certificates">Certificates</Link>
         </nav>
         <form action={logout}><button className="text-sm underline">Log out</button></form>
       </header>

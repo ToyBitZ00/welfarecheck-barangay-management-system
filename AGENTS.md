@@ -8,17 +8,28 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# WelfareCheck: Barangay Management System
+## WelfareCheck project rules
 
-## Stack
-Next.js (App Router, TypeScript), Tailwind CSS, Supabase (Postgres, Auth), Node.js
+Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Tailwind, Turbopack), Supabase (Postgres, Auth). Fake data only until RLS and roles are done (Data Privacy Act, RA 10173).
 
-## Conventions
-- Pages in `src/app`, grouped as `(auth)` and `(dashboard)`
-- Supabase clients only via `src/lib/supabase/client.ts` (browser) and `server.ts` (server)
-- Default to Server Components; use `"use client"` only when needed
-- Mutations through Server Actions in `actions.ts` next to the route
-- DB changes only as SQL files in `supabase/migrations/`, never edited in the dashboard alone
-- Every table has RLS enabled; never expose the service role key to the client
-- Types in `src/types/`; no `any`
-- Env vars in `.env.local`; never commit secrets
+### Structure
+- Routes: `src/app/auth` and `src/app/dashboard` (no parentheses). URLs are `/auth/login` and `/dashboard/...`. Do not rename.
+- Supabase clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server).
+- Migrations: `supabase/migrations/` (numbered, next is 004). Never edit an applied migration; add a new one.
+- Tables: `profiles`, `households`, `residents`, `certificates`, `barangay_settings`.
+
+### Rules
+- Do NOT add `cacheComponents` or `partialPrefetching` to `next.config.ts`. They caused blocking-route errors.
+- Never put `await` or Supabase calls at the top level of a file. Keep them inside components or functions.
+- Mutations use Server Actions. After editing a Server Action file, restart the dev server.
+- PH mobile numbers must match `09XXXXXXXXX`, in both the form and the DB.
+- Never commit `.env.local` or keys. Never use real resident data.
+- RLS is currently permissive (any logged-in user). Do not assume it is secure; role-based policies are coming.
+
+### Workflow
+- One branch per feature: `feature/<name>`. Merge via Pull Request, then `git checkout main && git pull`.
+- Formatting: Prettier (`.prettierrc`). Run it before committing.
+- Do not edit files outside the task's scope.
+
+### Next up
+Role-based access. Roles: `admin` (developer, top level), `secretary` (full barangay ops), `clerk` (certificates, resident lookup), `captain` (approvals, read-only dashboards/reports), `resident` (own appointments only, later). Steps: auto-create `profiles` row on signup (default role: lowest), stricter RLS by role, audit log, certificate header edit limited to secretary and admin. Spec: Barangay Buga requirements (secretary has full barangay access; only admin manages users and roles).
