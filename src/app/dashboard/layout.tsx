@@ -16,7 +16,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <Link href="/dashboard/residents">Residents</Link>
             <Link href="/dashboard/households">Households</Link>
             <Link href="/dashboard/certificates">Certificates</Link>
-            <Link href="/dashboard/settings">Settings</Link>
         </nav>
         <form action={logout}><button className="text-sm underline">Log out</button></form>
       </header>

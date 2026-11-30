@@ -3,9 +3,10 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-export async function saveSettings(formData: FormData) {
+export async function saveHeader(id: string, formData: FormData) {
   const supabase = await createClient();
   const t = (k: string) => String(formData.get(k) ?? "").trim();
+  const path = `/dashboard/certificates/${id}/print`;
 
   const { error } = await supabase.from("barangay_settings").upsert({
     id: 1,
@@ -15,7 +16,7 @@ export async function saveSettings(formData: FormData) {
     punong_barangay: t("punong_barangay"),
   });
 
-  if (error) redirect("/dashboard/settings?error=" + encodeURIComponent(error.message));
-  revalidatePath("/dashboard", "layout");
-  redirect("/dashboard/settings?saved=1");
+  if (error) redirect(`${path}?error=` + encodeURIComponent(error.message));
+  revalidatePath(path);
+  redirect(path);
 }
