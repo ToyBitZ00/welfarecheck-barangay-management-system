@@ -8,35 +8,28 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-Project: WelfareCheck, a Barangay Management System (Philippines). Built from scratch, with starting code and structure from Claude and continuation by my VS Code coding agent.
+## WelfareCheck project rules
 
-Stack: Next.js 16 (App Router, TypeScript, Tailwind, Turbopack), Node.js, Supabase (Postgres, Auth). Repo on GitHub, worked on in VS Code.
+Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Tailwind, Turbopack), Supabase (Postgres, Auth). Fake data only until RLS and roles are done (Data Privacy Act, RA 10173).
 
-Response style: short. First line is the answer or next action. No preamble or recap. Additional items get one line at the end. State errors as cause, then fix. Go longer only when I ask to explain further. Ask context questions sparingly.
+### Structure
+- Routes: `src/app/auth` and `src/app/dashboard` (no parentheses). URLs are `/auth/login` and `/dashboard/...`. Do not rename.
+- Supabase clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server).
+- Migrations: `supabase/migrations/` (numbered, next is 004). Never edit an applied migration; add a new one.
+- Tables: `profiles`, `households`, `residents`, `certificates`, `barangay_settings`.
 
-Done so far (all merged to main except where noted):
+### Rules
+- Do NOT add `cacheComponents` or `partialPrefetching` to `next.config.ts`. They caused blocking-route errors.
+- Never put `await` or Supabase calls at the top level of a file. Keep them inside components or functions.
+- Mutations use Server Actions. After editing a Server Action file, restart the dev server.
+- PH mobile numbers must match `09XXXXXXXXX`, in both the form and the DB.
+- Never commit `.env.local` or keys. Never use real resident data.
+- RLS is currently permissive (any logged-in user). Do not assume it is secure; role-based policies are coming.
 
-Next.js + Supabase set up, connection tested, .env.local holds keys
-Supabase clients: src/lib/supabase/client.ts and server.ts
-Auth: login and logout with Server Actions; dashboard/layout.tsx redirects logged-out users to /auth/login
-Residents: list, search, add, edit, delete (with confirmation), household dropdown, PH mobile number validation (09XXXXXXXXX) in form and DB
-Households: list, add, delete, member count
-Certificates: request, approve/reject, mark released, print view (Save as PDF)
-Certificate header (barangay, municipality, province, Punong Barangay) is editable inside the print page, stored in barangay_settings
-Prettier configured (.prettierrc), format on paste enabled
-Git workflow: one branch per feature (feature/<name>), merge via Pull Request, then git checkout main && git pull
+### Workflow
+- One branch per feature: `feature/<name>`. Merge via Pull Request, then `git checkout main && git pull`.
+- Formatting: Prettier (`.prettierrc`). Run it before committing.
+- Do not edit files outside the task's scope.
 
-Database tables: profiles, households, residents, certificates, barangay_settings. Migrations are in supabase/migrations/ (001 to 003). RLS is enabled, but policies are still permissive ("any logged-in user can do anything").
-
-Known quirks:
-
-Folders are src/app/auth and src/app/dashboard (no parentheses, because VS Code autocorrects the names), so URLs are /auth/login and /dashboard/...
-cacheComponents and partialPrefetching were removed from next.config.ts to clear blocking-route errors. My agent should not re-add them.
-await and supabase calls must be inside components, never at the top of the file
-After changing a Server Action file, restart the dev server
-
-Next step: role-based access (admin, secretary, staff). It needs a profiles row created automatically on signup, stricter RLS, an audit log, and restricting the certificate header edit to admins. Key concern is the Data Privacy Act (RA 10173); use fake data only until this is done.
-
-Questions for the barangay head (prepared earlier): roles and permissions, existing records, certificate types and fees, blotter handling, assistance programs, required reports, internet reliability, and data privacy (DPO, consent, retention, sharing).
-
-Later ideas: dashboard home with counts, blotter, assistance program tracking, reports, AGENTS.md for the coding agent (drafted but not yet confirmed saved).
+### Next up
+Role-based access. Roles: `admin` (developer, top level), `secretary` (full barangay ops), `clerk` (certificates, resident lookup), `captain` (approvals, read-only dashboards/reports), `resident` (own appointments only, later). Steps: auto-create `profiles` row on signup (default role: lowest), stricter RLS by role, audit log, certificate header edit limited to secretary and admin. Spec: Barangay Buga requirements (secretary has full barangay access; only admin manages users and roles).
