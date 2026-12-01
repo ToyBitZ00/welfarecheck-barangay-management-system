@@ -34,6 +34,13 @@ export default async function ResidentsPage({
     ? sector
     : "";
   const showArchived = archived === "true";
+  const returnToParams = new URLSearchParams();
+  if (q) returnToParams.set("q", q);
+  if (validSector) returnToParams.set("sector", validSector);
+  if (validStatus) returnToParams.set("status", validStatus);
+  if (showArchived) returnToParams.set("archived", "true");
+  const returnToQuery = returnToParams.toString();
+  const returnTo = `/dashboard/residents${returnToQuery ? `?${returnToQuery}` : ""}`;
 
   const supabase = await createClient();
   const role = await getCurrentRole();
@@ -105,8 +112,10 @@ export default async function ResidentsPage({
             return (
               <tr key={resident.id} className="border-b">
                 <td className="p-2">
-                  {resident.last_name}, {resident.first_name}
-                  {resident.middle_name && ` ${resident.middle_name}`}
+                  <Link href={`/dashboard/residents/${resident.id}`} className="underline">
+                    {resident.last_name}, {resident.first_name}
+                    {resident.middle_name && ` ${resident.middle_name}`}
+                  </Link>
                 </td>
                 <td className="p-2">{resident.birthdate}</td>
                 <td className="p-2">{resident.sex}</td>
@@ -134,6 +143,16 @@ export default async function ResidentsPage({
                 </td>
                 <td className="p-2">
                   <div className="flex flex-wrap gap-3">
+                    {role &&
+                      ["admin", "secretary", "clerk"].includes(role) &&
+                      !resident.archived_at && (
+                        <Link
+                          href={`/dashboard/certificates/new?${new URLSearchParams({ residentId: resident.id, returnTo })}`}
+                          className="underline"
+                        >
+                          New Certificate
+                        </Link>
+                      )}
                     {role && ["admin", "secretary", "clerk"].includes(role) && (
                       <Link
                         href={`/dashboard/residents/${resident.id}/edit`}
