@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import type { TemplateEditorProps } from "./types";
+import { Button, Checkbox, Input, Textarea } from "@/components/ui/primitives";
 import {
   certificateParagraphs,
   CERTIFICATE_PLACEHOLDERS,
@@ -8,17 +10,6 @@ import {
   renderCertificateTemplate,
   type CertificateValues,
 } from "@/lib/certificates/templates";
-import { saveCertificateType } from "./actions";
-
-type CertificateType = {
-  id: string;
-  code: string;
-  name: string;
-  title: string | null;
-  template_body: string | null;
-  fee: number;
-  is_active: boolean;
-};
 
 const SAMPLE_VALUES: CertificateValues = {
   full_name: "Juan Dela Cruz",
@@ -33,13 +24,12 @@ const SAMPLE_VALUES: CertificateValues = {
   barangay: "Buga",
 };
 
-const input = "w-full rounded border p-2 text-sm";
+const input = "w-full rounded-control border p-control text-sm";
 
 export default function TemplateEditor({
   certificateTypes,
-}: {
-  certificateTypes: CertificateType[];
-}) {
+  saveCertificateType,
+}: TemplateEditorProps) {
   const [values, setValues] = useState<Record<string, string>>(
     Object.fromEntries(
       certificateTypes.map((type) => [
@@ -72,15 +62,14 @@ export default function TemplateEditor({
             key={type.id}
             className="grid gap-4 rounded border p-4"
           >
-            <input type="hidden" name="id" value={type.id} />
+            <Input type="hidden" name="id" value={type.id} />
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 className="font-semibold">{type.name}</h2>
                 <p className="text-xs text-gray-500">{type.code}</p>
               </div>
               <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
+                <Checkbox
                   name="is_active"
                   defaultChecked={type.is_active}
                 />
@@ -90,7 +79,7 @@ export default function TemplateEditor({
 
             <label className="grid gap-1 text-sm">
               Certificate title
-              <input
+              <Input
                 name="title"
                 required
                 maxLength={200}
@@ -107,7 +96,7 @@ export default function TemplateEditor({
 
             <label className="grid gap-1 text-sm">
               Wording
-              <textarea
+              <Textarea
                 name="template_body"
                 required
                 maxLength={10000}
@@ -139,7 +128,7 @@ export default function TemplateEditor({
 
             <label className="grid max-w-xs gap-1 text-sm">
               Fee
-              <input
+              <Input
                 name="fee"
                 type="number"
                 min="0"
@@ -165,12 +154,12 @@ export default function TemplateEditor({
               </article>
             </section>
 
-            <button
+            <Button
               disabled={unknown.length > 0 || !title.trim() || !body.trim()}
-              className="w-fit rounded bg-black px-4 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-fit rounded-control bg-action px-4 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               Save template
-            </button>
+            </Button>
           </form>
         );
       })}

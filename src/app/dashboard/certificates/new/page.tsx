@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
-import CertificateRequestForm from "../request-form";
+import { requestCertificate } from "../actions";
+import CertificateRequestView from "@/components/certificates/certificate-request-view";
 import { validatedReturnTo } from "../return-to";
 
 export default async function NewCertificatePage({
@@ -33,30 +33,28 @@ export default async function NewCertificatePage({
       .eq("is_active", true)
       .order("name"),
   ]);
-  if (residentsError) throw new Error(residentsError.message);
-  if (typesError) throw new Error(typesError.message);
-  if (residentId && !residents?.some((resident) => resident.id === residentId)) {
+  const loadError = residentsError?.message ?? typesError?.message;
+  if (
+    !loadError &&
+    residentId &&
+    !residents?.some((resident) => resident.id === residentId)
+  ) {
     notFound();
   }
-  if (!certificateTypes?.length) {
-    throw new Error("No active certificate types are configured.");
-  }
+  const error =
+    loadError ??
+    (!certificateTypes?.length
+      ? "No active certificate types are configured."
+      : undefined);
 
   return (
-    <div>
-      <Link
-        href={returnTo}
-        className="mb-4 inline-block text-sm underline"
-      >
-        Back
-      </Link>
-      <h1 className="mb-4 text-2xl font-semibold">New Certificate</h1>
-      <CertificateRequestForm
-        residents={residents ?? []}
-        certificateTypes={certificateTypes}
-        selectedResidentId={residentId}
-        returnTo={returnTo}
-      />
-    </div>
+    <CertificateRequestView
+      residents={residents ?? []}
+      certificateTypes={certificateTypes ?? []}
+      selectedResidentId={residentId}
+      returnTo={returnTo}
+      action={requestCertificate}
+      error={error}
+    />
   );
 }
