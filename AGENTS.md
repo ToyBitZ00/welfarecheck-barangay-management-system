@@ -32,18 +32,18 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 - Do not edit files outside the task's scope.
 
 ## Team and ownership
-- Backend owner (database, migrations, Server Actions, auth, RLS): Paul. Do not change these unless the task says so: `supabase/`, `src/lib/`, any `actions.ts`, `middleware`/`proxy`, `next.config.ts`, `.env*`.
-- UI developer: implements the designer's screens in `src/components/ui/` and page layouts/styling. Pages keep calling existing Server Actions and passing the same props. Do not add Supabase calls to components, change function signatures, or add dependencies without asking.
-- Branches: `feature/ui-<name>`, one PR per screen, reviewed by Paul before merge. Never commit to `main`.
-- Fake data only. Never commit keys.
+- Overseer and codebase owner (database, migrations, Server Actions, auth, RLS, feature logic, PR review): Paul. UI developers must not change `supabase/`, `src/lib/`, any `actions.ts`, `next.config.ts`, `.env*`, `.github/` or this file.
+- Designer: works in Figma only, no code.
+- UI developers (two): implement Figma designs in `src/components/` and page layouts/styling. Pages stay server components that fetch data and pass props; presentational components take props and callbacks only and never import Supabase clients or Server Actions. Do not change function signatures, props contracts or add dependencies without asking Paul. Ask before changing a shared primitive in `src/components/ui/`.
+- Branches: `feature/ui-<name>`, one PR per screen, reviewed by Paul. Never commit to `main`. Fake data only. Never commit keys.
 
 ### Done: roles and security
 Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is role-based (migration 004). `profiles` row is auto-created on signup (default `resident`). Role changes are guarded by a DB trigger. `audit_log` is written by triggers only; never insert into it manually. Certificate header edit: admin and secretary only. Hard delete of residents: admin only (everyone else archives). User creation needs `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC`). Always enforce roles in Server Actions too, not only in the UI.
 
-### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006)
-Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render from `certificates.snapshot`, never live data. Only admin and secretary can issue.
+### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006), templates and signatories (007)
+Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render only from `certificates.snapshot` (rendered body, title and signatories stored at issue time), never live data. Only admin and secretary can issue and edit settings. Certificate wording lives in `certificate_types.template_body` (whitelisted {{placeholders}}). Signatories come from `barangay_officials` and `certificate_type_signatories` (edited via the `replace_certificate_signatories` function). Clearance needs in-person confirmation before issue/release.
 
 ### Next up
-Step 4 (migration 007): wording lives in `certificate_types.template_body` (whitelisted {{placeholders}}), signatories come from `barangay_officials` + `certificate_type_signatories` (editable in settings, never hardcoded), snapshot stores rendered body and signatories at issue time. Clearance needs in-person confirmation before issue/release. Admin and secretary only for settings.
-Then: blotter, dashboard home, reports, transfers, programs/ayuda, public page, appointments.
-Spec: Barangay Buga requirements. VERIFY items (Job Seeker and Donation signatories, real certificate wording) stay configurable. Next new migration is 008.
+UI/logic separation refactor (branch `refactor/separate-ui`): `src/components/ui/` primitives, presentational components take props only, design tokens in one place, ESLint import rule, CODEOWNERS, PR template, CI. No visual or behavior changes. UI developers start after it merges.
+In parallel after that: Paul builds features (blotter, dashboard home, reports, transfers, programs/ayuda, public page, appointments) with plain UI from the primitives; UI developers implement the designer's finished screens on merged features. Print views are polished last.
+Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 008.

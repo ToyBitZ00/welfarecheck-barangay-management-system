@@ -1,35 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { saveOfficial, saveSignatories } from "./actions";
+import type { OfficialsEditorProps } from "./types";
+import { Button, Checkbox, Input } from "@/components/ui/primitives";
 
-type Official = {
-  id: string;
-  position_code: string;
-  position_title: string;
-  full_name: string | null;
-  is_active: boolean;
-  sort_order: number;
-};
-
-type CertificateType = { id: string; code: string; name: string };
-type AssignedSignatory = {
-  type_id: string;
-  position_code: string;
-  sort_order: number;
-};
-
-const input = "rounded border p-2 text-sm";
+const input = "rounded-control border p-control text-sm";
 
 export default function OfficialsEditor({
   officials,
   certificateTypes,
   assignedSignatories,
-}: {
-  officials: Official[];
-  certificateTypes: CertificateType[];
-  assignedSignatories: AssignedSignatory[];
-}) {
+  saveOfficial,
+  saveSignatories,
+}: OfficialsEditorProps) {
   const [orderByType, setOrderByType] = useState<Record<string, string[]>>(
     Object.fromEntries(
       certificateTypes.map((type) => [
@@ -87,14 +70,14 @@ export default function OfficialsEditor({
               key={official.id}
               className="flex flex-wrap items-end gap-3 rounded border p-3"
             >
-              <input type="hidden" name="id" value={official.id} />
+              <Input type="hidden" name="id" value={official.id} />
               <div className="min-w-52 flex-1">
                 <p className="mb-1 text-sm font-medium">
                   {official.position_title}
                 </p>
                 <label className="grid gap-1 text-xs">
                   Official name
-                  <input
+                  <Input
                     name="full_name"
                     maxLength={200}
                     defaultValue={official.full_name ?? ""}
@@ -103,16 +86,15 @@ export default function OfficialsEditor({
                 </label>
               </div>
               <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
+                <Checkbox
                   name="is_active"
                   defaultChecked={official.is_active}
                 />
                 Active
               </label>
-              <button className="rounded border px-3 py-2 text-sm">
+              <Button className="rounded border px-3 py-2 text-sm">
                 Save official
-              </button>
+              </Button>
             </form>
           ))}
         </div>
@@ -132,7 +114,7 @@ export default function OfficialsEditor({
                 key={type.id}
                 className="grid gap-3 rounded border p-4"
               >
-                <input type="hidden" name="type_id" value={type.id} />
+                <Input type="hidden" name="type_id" value={type.id} />
                 <h3 className="font-medium">{type.name}</h3>
                 {type.code === "first_time_job_seeker" && (
                   <p className="text-sm text-amber-800">
@@ -157,8 +139,7 @@ export default function OfficialsEditor({
                       key={official.position_code}
                       className="flex items-center gap-2 text-sm"
                     >
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         checked={selected.includes(official.position_code)}
                         onChange={() =>
                           togglePosition(type.id, official.position_code)
@@ -178,7 +159,7 @@ export default function OfficialsEditor({
                         key={code}
                         className="flex items-center gap-2 text-sm"
                       >
-                        <input
+                        <Input
                           type="hidden"
                           name="position_code"
                           value={code}
@@ -187,7 +168,7 @@ export default function OfficialsEditor({
                           {index + 1}.{" "}
                           {official?.position_title ?? code}
                         </span>
-                        <button
+                        <Button
                           type="button"
                           onClick={() => movePosition(type.id, index, -1)}
                           disabled={index === 0}
@@ -195,8 +176,8 @@ export default function OfficialsEditor({
                           className="rounded border px-2 py-1 disabled:opacity-40"
                         >
                           ↑
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           type="button"
                           onClick={() => movePosition(type.id, index, 1)}
                           disabled={index === selected.length - 1}
@@ -204,14 +185,14 @@ export default function OfficialsEditor({
                           className="rounded border px-2 py-1 disabled:opacity-40"
                         >
                           ↓
-                        </button>
+                        </Button>
                       </li>
                     );
                   })}
                 </ol>
-                <button className="w-fit rounded bg-black px-3 py-2 text-sm text-white">
+                <Button className="w-fit rounded-control bg-action px-3 py-2 text-sm text-white">
                   Save signatories
-                </button>
+                </Button>
               </form>
             );
           })}

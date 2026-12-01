@@ -1,0 +1,52 @@
+export type CertificateLogRow = {
+  id: string;
+  type: string | null;
+  type_id: string;
+  purpose: string | null;
+  status: string;
+  created_at: string;
+  issued_at: string | null;
+  issued_by: string | null;
+  issued_by_name: string | null;
+  appearance_verified_at: string | null;
+  print_count: number | null;
+  snapshot: { full_name?: string; body?: string } | null;
+  residents:
+    | { first_name: string; last_name: string }[]
+    | { first_name: string; last_name: string }
+    | null;
+  certificate_types:
+    | { name: string; code: string; requires_appearance: boolean }[]
+    | null;
+  profiles: { full_name: string | null }[] | null;
+};
+
+export type CertificateLogType = { id: string; name: string };
+
+export type CertificateLogFilters = {
+  type?: string;
+  status?: string;
+  from?: string;
+  to?: string;
+};
+
+export type CertificateLogViewProps = {
+  certificateTypes: CertificateLogType[];
+  certificates: CertificateLogRow[];
+  role: string | null;
+  filters: CertificateLogFilters;
+  error?: string;
+  actions: {
+    deleteCertificate: (formData: FormData) => Promise<void>;
+    issueCertificate: (formData: FormData) => Promise<void>;
+    setStatus: (formData: FormData) => Promise<void>;
+    verifyAppearance: (formData: FormData) => Promise<void>;
+  };
+};
+
+export type StatusButtonProps = {
+  id: string;
+  status: string;
+  label: string;
+  setStatus: (formData: FormData) => Promise<void>;
+};

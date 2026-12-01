@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { updateResident } from "../../actions";
-import ResidentForm from "../../resident-form";
+import ResidentFormPage from "@/components/residents/resident-form-page";
 import { getCurrentRole } from "@/lib/auth/roles";
 import { redirect } from "next/navigation";
 
@@ -25,20 +25,37 @@ export default async function EditResidentPage({
     .from("households")
     .select("id, household_no, address")
     .order("household_no");
-  if (residentError && residentError.code !== "PGRST116") {
-    throw new Error(residentError.message);
+  if (
+    residentError &&
+    residentError.code !== "PGRST116"
+  ) {
+    return (
+      <ResidentFormPage
+        title="Edit resident"
+        action={updateResident.bind(null, id)}
+        households={households ?? []}
+        error={residentError.message}
+      />
+    );
   }
-  if (householdError) throw new Error(householdError.message);
+  if (householdError) {
+    return (
+      <ResidentFormPage
+        title="Edit resident"
+        action={updateResident.bind(null, id)}
+        households={households ?? []}
+        error={householdError.message}
+      />
+    );
+  }
   if (!r) notFound();
 
   return (
-    <div className="max-w-md">
-      <h1 className="mb-4 text-2xl font-semibold">Edit resident</h1>
-      <ResidentForm
-        action={updateResident.bind(null, id)}
-        households={households ?? []}
-        resident={r}
-      />
-    </div>
+    <ResidentFormPage
+      title="Edit resident"
+      action={updateResident.bind(null, id)}
+      households={households ?? []}
+      resident={r}
+    />
   );
 }

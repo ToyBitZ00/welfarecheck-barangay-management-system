@@ -2,16 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { requestCertificate } from "./actions";
-
-type ResidentOption = { id: string; first_name: string; last_name: string };
-type CertificateTypeOption = {
-  id: string;
-  name: string;
-  fee: number;
-  code: string;
-  requires_appearance: boolean;
-};
+import type { CertificateRequestFormProps } from "./types";
+import { Button, FormField, Input, Select } from "@/components/ui/primitives";
 
 const PURPOSES = [
   "Medical Assistance",
@@ -21,19 +13,15 @@ const PURPOSES = [
   "Employment",
   "Other",
 ];
-const input = "w-full rounded border p-2 text-sm";
+const input = "w-full rounded-control border p-control text-sm";
 
 export default function CertificateRequestForm({
   residents,
   certificateTypes,
   selectedResidentId,
   returnTo,
-}: {
-  residents: ResidentOption[];
-  certificateTypes: CertificateTypeOption[];
-  selectedResidentId: string;
-  returnTo: string;
-}) {
+  action,
+}: CertificateRequestFormProps) {
   const defaultType =
     certificateTypes.find((type) => type.code === "indigency") ??
     certificateTypes[0];
@@ -52,11 +40,11 @@ export default function CertificateRequestForm({
   }
 
   return (
-    <form action={requestCertificate} className="grid max-w-lg gap-4">
-      <input type="hidden" name="return_to" value={returnTo} />
+    <form action={action} className="grid max-w-lg gap-4">
+      <Input type="hidden" name="return_to" value={returnTo} />
       {selectedResidentId ? (
         <>
-          <input
+          <Input
             type="hidden"
             name="resident_id"
             value={selectedResidentId}
@@ -69,9 +57,8 @@ export default function CertificateRequestForm({
           </p>
         </>
       ) : (
-        <label className="grid gap-1 text-sm">
-          Resident
-          <select name="resident_id" required defaultValue="" className={input}>
+        <FormField label="Resident" className="grid gap-1 text-sm">
+          <Select name="resident_id" required defaultValue="" className={input}>
             <option value="" disabled>
               Select a resident
             </option>
@@ -80,13 +67,12 @@ export default function CertificateRequestForm({
                 {resident.last_name}, {resident.first_name}
               </option>
             ))}
-          </select>
-        </label>
+          </Select>
+        </FormField>
       )}
 
-      <label className="grid gap-1 text-sm">
-        Certificate type
-        <select
+      <FormField label="Certificate type" className="grid gap-1 text-sm">
+        <Select
           name="type_id"
           required
           value={typeId}
@@ -98,8 +84,8 @@ export default function CertificateRequestForm({
               {type.name}
             </option>
           ))}
-        </select>
-      </label>
+        </Select>
+      </FormField>
       {selectedType?.requires_appearance && (
         <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
           Needs in-person release: the resident must appear at the barangay for
@@ -108,9 +94,8 @@ export default function CertificateRequestForm({
         </p>
       )}
 
-      <label className="grid gap-1 text-sm">
-        Purpose
-        <select
+      <FormField label="Purpose" className="grid gap-1 text-sm">
+        <Select
           name="purpose_choice"
           required
           value={purposeChoice}
@@ -125,23 +110,21 @@ export default function CertificateRequestForm({
               {purpose}
             </option>
           ))}
-        </select>
-      </label>
+        </Select>
+      </FormField>
       {purposeChoice === "Other" && (
-        <label className="grid gap-1 text-sm">
-          Specify purpose
-          <input
+        <FormField label="Specify purpose" className="grid gap-1 text-sm">
+          <Input
             name="purpose_other"
             required
             maxLength={200}
             className={input}
           />
-        </label>
+        </FormField>
       )}
 
-      <label className="grid gap-1 text-sm">
-        Fee
-        <input
+      <FormField label="Fee" className="grid gap-1 text-sm">
+        <Input
           name="fee_amount"
           type="number"
           min="0"
@@ -151,12 +134,12 @@ export default function CertificateRequestForm({
           onChange={(event) => setFeeAmount(event.target.value)}
           className={input}
         />
-      </label>
+      </FormField>
 
       <div className="flex items-center gap-4">
-        <button className="rounded bg-black px-4 py-2 text-sm text-white">
+        <Button className="rounded-control bg-action px-4 py-2 text-sm text-white">
           Create request
-        </button>
+        </Button>
         <Link href={returnTo} className="text-sm underline">
           Cancel
         </Link>

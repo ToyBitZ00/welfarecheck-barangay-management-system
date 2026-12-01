@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
-import OfficialsEditor from "./officials-editor";
+import OfficialsEditor from "@/components/settings/officials-settings-view";
+import { saveOfficial, saveSignatories } from "./actions";
 
 export default async function OfficialsSettingsPage() {
   const role = await getCurrentRole();
@@ -28,22 +29,19 @@ export default async function OfficialsSettingsPage() {
       .select("type_id, position_code, sort_order")
       .order("sort_order"),
   ]);
-  if (officialsError) throw new Error(officialsError.message);
-  if (typesError) throw new Error(typesError.message);
-  if (signatoriesError) throw new Error(signatoriesError.message);
+  const error =
+    officialsError?.message ??
+    typesError?.message ??
+    signatoriesError?.message;
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <h1 className="mb-2 text-2xl font-semibold">Officials and signatories</h1>
-      <p className="mb-5 text-sm text-gray-600">
-        Update official names and status, then configure each certificate&apos;s
-        ordered signatory positions.
-      </p>
-      <OfficialsEditor
-        officials={officials ?? []}
-        certificateTypes={certificateTypes ?? []}
-        assignedSignatories={assignedSignatories ?? []}
-      />
-    </div>
+    <OfficialsEditor
+      officials={officials ?? []}
+      certificateTypes={certificateTypes ?? []}
+      assignedSignatories={assignedSignatories ?? []}
+      saveOfficial={saveOfficial}
+      saveSignatories={saveSignatories}
+      error={error}
+    />
   );
 }

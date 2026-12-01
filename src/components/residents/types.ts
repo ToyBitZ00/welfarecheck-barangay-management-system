@@ -1,0 +1,122 @@
+export type HouseholdOption = {
+  id: string;
+  household_no: string;
+  address: string;
+};
+
+export type ResidentValues = {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  birthdate: string;
+  sex: string;
+  civil_status: string;
+  purok: string;
+  is_voter: boolean;
+  is_pwd: boolean;
+  pwd_details: string;
+  is_solo_parent: boolean;
+  solo_parent_child_studying: boolean;
+  is_4ps: boolean;
+  status: string;
+  contact_no: string;
+  household_id: string;
+};
+
+export type ResidentRecord = Partial<ResidentValues> & {
+  first_name: string;
+  last_name: string;
+  birthdate: string;
+  is_voter?: boolean | null;
+  is_pwd?: boolean | null;
+  is_solo_parent?: boolean | null;
+  solo_parent_child_studying?: boolean | null;
+  is_4ps?: boolean | null;
+};
+
+export type ResidentActionState = {
+  error?: string;
+  duplicate?: {
+    id: string;
+    name: string;
+  };
+};
+
+export type ResidentAction = (
+  previousState: ResidentActionState,
+  formData: FormData
+) => Promise<ResidentActionState>;
+
+export type ResidentFormPageProps = {
+  title: string;
+  action: ResidentAction;
+  households: HouseholdOption[];
+  resident?: ResidentRecord;
+  error?: string;
+};
+
+export type ResidentFormProps = {
+  action: ResidentAction;
+  households: HouseholdOption[];
+  resident?: ResidentRecord;
+};
+
+export type ResidentBadgeProps = { label: string };
+
+export type ResidentRow = {
+  id: string;
+  first_name: string;
+  middle_name: string | null;
+  last_name: string;
+  birthdate: string;
+  sex: string | null;
+  contact_no: string | null;
+  is_voter: boolean;
+  is_pwd: boolean;
+  is_solo_parent: boolean;
+  solo_parent_child_studying: boolean | null;
+  is_4ps: boolean;
+  status: string;
+  archived_at: string | null;
+};
+
+export type ResidentFiltersProps = {
+  query: string;
+  sector: string;
+  status: string;
+  showArchived: boolean;
+};
+
+export type ResidentsViewProps = {
+  residents: ResidentRow[];
+  role: string | null;
+  query: string;
+  sector: string;
+  status: string;
+  showArchived: boolean;
+  returnTo: string;
+  error?: string;
+  actions: {
+    archiveResident: (formData: FormData) => Promise<void>;
+    restoreResident: (formData: FormData) => Promise<void>;
+    deleteResident: (formData: FormData) => Promise<void>;
+  };
+};
+
+export type ResidentDetailViewProps = {
+  resident?: {
+    id: string;
+    first_name: string;
+    middle_name: string | null;
+    last_name: string;
+    birthdate: string;
+    sex: string | null;
+    civil_status: string | null;
+    purok: string | null;
+    contact_no: string | null;
+    archived_at: string | null;
+    households: { address: string | null }[] | null;
+  };
+  canCreateCertificate: boolean;
+  error?: string;
+};
