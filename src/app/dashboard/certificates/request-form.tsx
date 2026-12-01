@@ -10,6 +10,7 @@ type CertificateTypeOption = {
   name: string;
   fee: number;
   code: string;
+  requires_appearance: boolean;
 };
 
 const PURPOSES = [
@@ -42,6 +43,7 @@ export default function CertificateRequestForm({
   const [typeId, setTypeId] = useState(defaultType?.id ?? "");
   const [feeAmount, setFeeAmount] = useState(String(defaultType?.fee ?? 0));
   const [purposeChoice, setPurposeChoice] = useState("");
+  const selectedType = certificateTypes.find((type) => type.id === typeId);
 
   function changeType(id: string) {
     setTypeId(id);
@@ -98,6 +100,13 @@ export default function CertificateRequestForm({
           ))}
         </select>
       </label>
+      {selectedType?.requires_appearance && (
+        <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          Needs in-person release: the resident must appear at the barangay for
+          thumbmark and signature verification. This type cannot be issued
+          online.
+        </p>
+      )}
 
       <label className="grid gap-1 text-sm">
         Purpose

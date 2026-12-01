@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
+import {
+  renderCertificateTemplate,
+  type CertificateValues,
+} from "@/lib/certificates/templates";
 import { validatedReturnTo } from "./return-to";
 
 const PURPOSES = [
@@ -35,6 +39,30 @@ type ResidentForSnapshot = {
     | null;
 };
 
+type CertificateTypeForSnapshot = {
+  code: string;
+  name: string;
+  title: string | null;
+  template_body: string | null;
+  requires_appearance: boolean;
+};
+
+type SignatoryAssignment = {
+  sort_order: number;
+  barangay_officials:
+    | {
+        position_title: string;
+        full_name: string | null;
+        is_active: boolean;
+      }[]
+    | {
+        position_title: string;
+        full_name: string | null;
+        is_active: boolean;
+      }
+    | null;
+};
+
 function ageAt(birthdate: string, issuedAt: string) {
   const dateParts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Manila",
@@ -59,22 +87,53 @@ function ageAt(birthdate: string, issuedAt: string) {
 async function getIssueSnapshot(
   supabase: Awaited<ReturnType<typeof createClient>>,
   residentId: string,
+  typeId: string,
+  purpose: string,
   issuedAt: string
 ) {
-  const { data: resident, error } = await supabase
-    .from("residents")
-    .select(
-      "first_name, middle_name, last_name, birthdate, civil_status, purok, households(address)"
-    )
-    .eq("id", residentId)
-    .single();
-  if (error || !resident) {
-    throw new Error(
-      `Could not load resident data for the certificate snapshot${error ? `: ${error.message}` : "."}`
-    );
+  const [
+    { data: resident, error: residentError },
+    { data: certificateType, error: typeError },
+    { data: assignments, error: assignmentsError },
+    { data: settings, error: settingsError },
+  ] = await Promise.all([
+    supabase
+      .from("residents")
+      .select(
+        "first_name, middle_name, last_name, birthdate, civil_status, purok, households(address)"
+      )
+      .eq("id", residentId)
+      .single(),
+    supabase
+      .from("certificate_types")
+      .select("code, name, title, template_body, requires_appearance")
+      .eq("id", typeId)
+      .single(),
+    supabase
+      .from("certificate_type_signatories")
+      .select(
+        "sort_order, barangay_officials(position_title, full_name, is_active)"
+      )
+      .eq("type_id", typeId)
+      .order("sort_order"),
+    supabase
+      .from("barangay_settings")
+      .select("barangay, municipality, province")
+      .eq("id", 1)
+      .maybeSingle(),
+  ]);
+  if (residentError) {
+    throw new Error(`Could not load resident data for the certificate snapshot: ${residentError.message}`);
+  }
+  if (typeError) throw new Error(`Could not load certificate type: ${typeError.message}`);
+  if (assignmentsError) throw new Error(assignmentsError.message);
+  if (settingsError) throw new Error(settingsError.message);
+  if (!resident || !certificateType) {
+    throw new Error("Could not load the data required for the certificate snapshot.");
   }
 
   const record = resident as unknown as ResidentForSnapshot;
+  const type = certificateType as CertificateTypeForSnapshot;
   const fullName = [record.first_name, record.middle_name, record.last_name]
     .filter(Boolean)
     .join(" ");
@@ -88,12 +147,73 @@ async function getIssueSnapshot(
     ? record.households[0]
     : record.households;
 
+  const dateParts = new Intl.DateTimeFormat("en-PH", {
+    timeZone: "Asia/Manila",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).formatToParts(new Date(issuedAt));
+  const datePart = (partType: string) =>
+    dateParts.find((part) => part.type === partType)?.value ?? "";
+  const day = Number(datePart("day"));
+  const lastTwoDigits = day % 100;
+  const dayOrdinal =
+    lastTwoDigits >= 11 && lastTwoDigits <= 13
+      ? `${day}th`
+      : `${day}${["th", "st", "nd", "rd"][day % 10] ?? "th"}`;
+  const barangay = settings?.barangay?.trim() || "Buga";
+  const header = {
+    barangay,
+    municipality: settings?.municipality?.trim() || "________",
+    province: settings?.province?.trim() || "________",
+  };
+  if (!type.template_body) {
+    throw new Error("This certificate type has no wording configured.");
+  }
+
+  const values: CertificateValues = {
+    full_name: fullName,
+    age: String(age),
+    civil_status: record.civil_status ?? "",
+    purok: record.purok ?? "",
+    address: household?.address ?? "",
+    purpose,
+    day_ordinal: dayOrdinal,
+    month: datePart("month"),
+    year: datePart("year"),
+    barangay,
+  };
+  const body = renderCertificateTemplate(type.template_body, values);
+  const signatoryAssignments = (assignments ?? []) as unknown as SignatoryAssignment[];
+  const signatories = signatoryAssignments
+    .map((assignment) => {
+      const official = Array.isArray(assignment.barangay_officials)
+        ? assignment.barangay_officials[0]
+        : assignment.barangay_officials;
+      return official?.is_active
+        ? {
+            name: official.full_name?.trim() ?? "",
+            position: official.position_title,
+          }
+        : null;
+    })
+    .filter((official): official is { name: string; position: string } =>
+      Boolean(official)
+    );
+
   return {
     full_name: fullName,
     age,
     civil_status: record.civil_status ?? "",
     purok: record.purok ?? "",
     address: household?.address ?? "",
+    purpose,
+    issued_at: issuedAt,
+    title: type.title?.trim() || type.name,
+    body,
+    signatories,
+    requires_appearance: type.requires_appearance,
+    header,
   };
 }
 
@@ -162,10 +282,6 @@ export async function requestCertificate(formData: FormData) {
   if (!resident) throw new Error("Select an active resident.");
   if (typeError) throw new Error(typeError.message);
   if (!type) throw new Error("Select an active certificate type.");
-  if (!LEGACY_TYPES.includes(type.code as (typeof LEGACY_TYPES)[number])) {
-    throw new Error("This certificate type is not supported yet.");
-  }
-
   const feeAmount = feeRaw === "" ? Number(type.fee) : Number(feeRaw);
   if (!Number.isFinite(feeAmount) || feeAmount < 0) {
     throw new Error("Enter a valid non-negative certificate fee.");
@@ -173,7 +289,9 @@ export async function requestCertificate(formData: FormData) {
 
   const { error } = await supabase.from("certificates").insert({
     resident_id: residentId,
-    type: type.code,
+    type: LEGACY_TYPES.includes(type.code as (typeof LEGACY_TYPES)[number])
+      ? type.code
+      : null,
     type_id: type.id,
     purpose,
     fee_amount: feeAmount,
@@ -198,20 +316,29 @@ export async function setStatus(formData: FormData) {
   let update: Record<string, unknown> = { status };
   if (status === "released") {
     const issuer = await getIssuer(supabase);
-
     const { data: certificate, error: certificateError } = await supabase
       .from("certificates")
-      .select("resident_id")
+      .select(
+        "resident_id, type_id, purpose, appearance_verified_at, certificate_types(requires_appearance)"
+      )
       .eq("id", id)
       .eq("status", "approved")
       .maybeSingle();
     if (certificateError) throw new Error(certificateError.message);
     if (!certificate) throw new Error("Only approved certificates can be released.");
+    const type = Array.isArray(certificate.certificate_types)
+      ? certificate.certificate_types[0]
+      : certificate.certificate_types;
+    if (type?.requires_appearance && !certificate.appearance_verified_at) {
+      throw new Error("Confirm the resident's in-person appearance before release.");
+    }
 
     const issuedAt = new Date().toISOString();
     const snapshot = await getIssueSnapshot(
       supabase,
       certificate.resident_id,
+      certificate.type_id,
+      certificate.purpose ?? "",
       issuedAt
     );
     update = {
@@ -237,6 +364,60 @@ export async function setStatus(formData: FormData) {
   revalidatePath(`/dashboard/certificates/${id}/print`);
 }
 
+export async function verifyAppearance(formData: FormData) {
+  const role = await getCurrentRole();
+  requireRole(role, ["admin", "secretary", "clerk"]);
+  if (formData.get("confirmed") !== "on") {
+    throw new Error("Confirm the resident appeared in person.");
+  }
+  const id = String(formData.get("id") ?? "");
+  if (!id) throw new Error("A certificate is required.");
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+  if (userError) throw new Error(userError.message);
+  if (!user) throw new Error("You must be signed in to verify an appearance.");
+
+  const { data: certificate, error: certificateError } = await supabase
+    .from("certificates")
+    .select("status, appearance_verified_at, certificate_types(requires_appearance)")
+    .eq("id", id)
+    .maybeSingle();
+  if (certificateError) throw new Error(certificateError.message);
+  const type = Array.isArray(certificate?.certificate_types)
+    ? certificate.certificate_types[0]
+    : certificate?.certificate_types;
+  if (
+    !certificate ||
+    !["pending", "approved"].includes(certificate.status) ||
+    !type?.requires_appearance
+  ) {
+    throw new Error("Only an unreleased certificate requiring appearance can be verified.");
+  }
+  if (certificate.appearance_verified_at) {
+    throw new Error("The resident's appearance has already been verified.");
+  }
+
+  const { data, error } = await supabase
+    .from("certificates")
+    .update({
+      appearance_verified_at: new Date().toISOString(),
+      appearance_verified_by: user.id,
+    })
+    .eq("id", id)
+    .in("status", ["pending", "approved"])
+    .is("appearance_verified_at", null)
+    .select("id")
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error("The certificate changed. Refresh and verify again.");
+
+  revalidatePath(CERTIFICATE_LOG_PATH);
+}
+
 export async function issueCertificate(formData: FormData) {
   requireRole(await getCurrentRole(), ["admin", "secretary"]);
   const id = String(formData.get("id") ?? "");
@@ -245,17 +426,27 @@ export async function issueCertificate(formData: FormData) {
 
   const { data: certificate, error: certificateError } = await supabase
     .from("certificates")
-    .select("resident_id")
+    .select(
+      "resident_id, type_id, purpose, appearance_verified_at, certificate_types(requires_appearance)"
+    )
     .eq("id", id)
     .in("status", ["pending", "approved"])
     .maybeSingle();
   if (certificateError) throw new Error(certificateError.message);
   if (!certificate) throw new Error("Only pending or approved certificates can be issued.");
+  const type = Array.isArray(certificate.certificate_types)
+    ? certificate.certificate_types[0]
+    : certificate.certificate_types;
+  if (type?.requires_appearance && !certificate.appearance_verified_at) {
+    throw new Error("Confirm the resident's in-person appearance before issuing.");
+  }
 
   const issuedAt = new Date().toISOString();
   const snapshot = await getIssueSnapshot(
     supabase,
     certificate.resident_id,
+    certificate.type_id,
+    certificate.purpose ?? "",
     issuedAt
   );
   const { data, error } = await supabase

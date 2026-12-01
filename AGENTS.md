@@ -31,10 +31,19 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 - Formatting: Prettier (`.prettierrc`). Run it before committing.
 - Do not edit files outside the task's scope.
 
+## Team and ownership
+- Backend owner (database, migrations, Server Actions, auth, RLS): Paul. Do not change these unless the task says so: `supabase/`, `src/lib/`, any `actions.ts`, `middleware`/`proxy`, `next.config.ts`, `.env*`.
+- UI developer: implements the designer's screens in `src/components/ui/` and page layouts/styling. Pages keep calling existing Server Actions and passing the same props. Do not add Supabase calls to components, change function signatures, or add dependencies without asking.
+- Branches: `feature/ui-<name>`, one PR per screen, reviewed by Paul before merge. Never commit to `main`.
+- Fake data only. Never commit keys.
+
 ### Done: roles and security
 Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is role-based (migration 004). `profiles` row is auto-created on signup (default `resident`). Role changes are guarded by a DB trigger. `audit_log` is written by triggers only; never insert into it manually. Certificate header edit: admin and secretary only. Hard delete of residents: admin only (everyone else archives). User creation needs `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC`). Always enforce roles in Server Actions too, not only in the UI.
 
+### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006)
+Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render from `certificates.snapshot`, never live data. Only admin and secretary can issue.
+
 ### Next up
-Step 2: residents upgrade (migration 005): sector flags (PWD, solo parent, 4Ps), derived senior badge, status, archive instead of delete, sector filters, duplicate warning on create.
-Then: Certificate of Indigency polished end to end, configurable templates and signatories, blotter, dashboard home.
-Spec: Barangay Buga requirements. Items tagged VERIFY must be built behind configuration, not hardcoded.
+Step 4 (migration 007): wording lives in `certificate_types.template_body` (whitelisted {{placeholders}}), signatories come from `barangay_officials` + `certificate_type_signatories` (editable in settings, never hardcoded), snapshot stores rendered body and signatories at issue time. Clearance needs in-person confirmation before issue/release. Admin and secretary only for settings.
+Then: blotter, dashboard home, reports, transfers, programs/ayuda, public page, appointments.
+Spec: Barangay Buga requirements. VERIFY items (Job Seeker and Donation signatories, real certificate wording) stay configurable. Next new migration is 008.

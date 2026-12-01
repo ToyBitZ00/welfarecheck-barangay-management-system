@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
-import { deleteCertificate, issueCertificate, setStatus } from "./actions";
+import {
+  deleteCertificate,
+  issueCertificate,
+  setStatus,
+  verifyAppearance,
+} from "./actions";
 
 const STATUSES = ["pending", "approved", "released", "rejected", "issued"];
 const LEGACY_LABELS: Record<string, string> = {
@@ -13,7 +18,7 @@ const LEGACY_LABELS: Record<string, string> = {
 
 type CertificateLogRow = {
   id: string;
-  type: string;
+  type: string | null;
   type_id: string;
   purpose: string | null;
   status: string;
@@ -21,13 +26,16 @@ type CertificateLogRow = {
   issued_at: string | null;
   issued_by: string | null;
   issued_by_name: string | null;
+  appearance_verified_at: string | null;
   print_count: number | null;
-  snapshot: { full_name?: string } | null;
+  snapshot: { full_name?: string; body?: string } | null;
   residents:
     | { first_name: string; last_name: string }[]
     | { first_name: string; last_name: string }
     | null;
-  certificate_types: { name: string; code: string }[] | null;
+  certificate_types:
+    | { name: string; code: string; requires_appearance: boolean }[]
+    | null;
   profiles: { full_name: string | null }[] | null;
 };
 
@@ -102,7 +110,7 @@ export default async function CertificatesPage({
       supabase
         .from("certificates")
         .select(
-          "id, type, type_id, purpose, status, created_at, issued_at, issued_by, issued_by_name, print_count, snapshot, residents(first_name, last_name), certificate_types(name, code), profiles(full_name)"
+          "id, type, type_id, purpose, status, created_at, issued_at, issued_by, issued_by_name, appearance_verified_at, print_count, snapshot, residents(first_name, last_name), certificate_types(name, code, requires_appearance), profiles!certificates_issued_by_fkey(full_name)"
         )
         .order("created_at", { ascending: false }),
     ]);
@@ -235,22 +243,37 @@ export default async function CertificatesPage({
               const residentName = isIssued
                 ? snapshotName || joinedName || "—"
                 : joinedName || "—";
+              const requiresAppearance =
+                certificate.certificate_types?.[0]?.requires_appearance ??
+                false;
+              const appearancePending =
+                requiresAppearance && !certificate.appearance_verified_at;
+              const canVerifyAppearance =
+                !!role &&
+                ["admin", "secretary", "clerk"].includes(role) &&
+                appearancePending &&
+                ["pending", "approved"].includes(certificate.status);
               const canReprint =
                 !!certificate.snapshot &&
-                ["issued", "released"].includes(certificate.status) &&
-                (certificate.certificate_types?.[0]?.code ??
-                  certificate.type) === "indigency";
+                ["issued", "released"].includes(certificate.status);
 
               return (
                 <tr key={certificate.id} className="border-b">
                   <td className="p-2">{residentName}</td>
                   <td className="p-2">
                     {certificate.certificate_types?.[0]?.name ??
-                      LEGACY_LABELS[certificate.type] ??
+                      LEGACY_LABELS[certificate.type ?? ""] ??
                       certificate.type}
                   </td>
                   <td className="p-2">{certificate.purpose || "—"}</td>
-                  <td className="p-2 capitalize">{certificate.status}</td>
+                  <td className="p-2">
+                    <span className="capitalize">{certificate.status}</span>
+                    {appearancePending && (
+                    <span className="mt-1 block text-xs font-medium text-amber-800">
+                      Needs in-person release
+                    </span>
+                    )}
+                  </td>
                   <td className="p-2">{displayDate(certificate.issued_at)}</td>
                   <td className="p-2">
                     {certificate.issued_by_name ||
@@ -277,7 +300,8 @@ export default async function CertificatesPage({
                         </>
                       )}
                       {certificate.status === "approved" &&
-                        (role === "admin" || role === "secretary") && (
+                        (role === "admin" || role === "secretary") &&
+                        !appearancePending && (
                           <StatusButton
                             id={certificate.id}
                             status="released"
@@ -285,7 +309,8 @@ export default async function CertificatesPage({
                           />
                         )}
                       {canIssue &&
-                        ["pending", "approved"].includes(certificate.status) && (
+                        ["pending", "approved"].includes(certificate.status) &&
+                        !appearancePending && (
                           <form action={issueCertificate}>
                             <input
                               type="hidden"
@@ -297,6 +322,28 @@ export default async function CertificatesPage({
                             </button>
                           </form>
                         )}
+                      {canVerifyAppearance && (
+                        <form action={verifyAppearance} className="grid gap-1">
+                          <input
+                            type="hidden"
+                            name="id"
+                            value={certificate.id}
+                          />
+                          <label className="flex items-start gap-1 text-xs">
+                            <input
+                              type="checkbox"
+                              name="confirmed"
+                              required
+                              className="mt-0.5"
+                            />
+                            Resident appeared in person (thumbmark and
+                            signature)
+                          </label>
+                          <button className="w-fit font-medium underline">
+                            Confirm appearance
+                          </button>
+                        </form>
+                      )}
                       {canReprint && (
                         <Link
                           href={`/dashboard/certificates/${certificate.id}/print`}
