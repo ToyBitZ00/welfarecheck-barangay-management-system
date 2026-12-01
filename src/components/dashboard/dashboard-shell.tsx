@@ -15,6 +15,9 @@ export default function DashboardShell({
           <Link href="/dashboard/residents">Residents</Link>
           <Link href="/dashboard/households">Households</Link>
           <Link href="/dashboard/certificates">Certificates</Link>
+          {(role === "admin" || role === "secretary" || role === "captain") && (
+            <Link href="/dashboard/blotter">Blotter</Link>
+          )}
           {(role === "admin" || role === "secretary") && (
             <>
               <Link href="/dashboard/settings/templates">Templates</Link>

@@ -49,6 +49,6 @@ Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is 
 Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render only from `certificates.snapshot`. Wording lives in `certificate_types.template_body`; signatories in `barangay_officials` and `certificate_type_signatories`. Presentational components in `src/components/**` take props only and may not import Supabase clients or `actions.ts` (enforced by ESLint).
 
 ### Next up
-Paul: Step 5 blotter (formal complaint vs record-only, non-blocking), then dashboard home, reports, transfers, programs/ayuda, public page, appointments. New features use plain UI built from `src/components/ui/`.
-UI developers: implement the designer's finished screens on merged features, one screen per branch and PR. Order: design tokens and shared primitives first, then screens. Print views last.
-Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 008.
+Step 5 (migration 008): blotter. Tables `blotter_entries`, `blotter_parties`, `blotter_updates` (append-only timeline). Formal complaint vs record-only; record-only starts `closed`. Status changes only via updates. Access: admin and secretary write, captain read, clerk and resident none. Entries are archived, hard delete is admin only. Highly sensitive: never put narratives in URLs, logs or errors. Forms must not block other work (separate tabs).
+Then: dashboard home, reports, transfers, programs/ayuda, public page, appointments. UI developers implement finished screens in parallel.
+Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 009.
