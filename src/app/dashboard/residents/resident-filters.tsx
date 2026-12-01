@@ -1,0 +1,93 @@
+"use client";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
+export default function ResidentFilters({
+  query,
+  sector,
+  status,
+  showArchived,
+}: {
+  query: string;
+  sector: string;
+  status: string;
+  showArchived: boolean;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [term, setTerm] = useState(query);
+
+  useEffect(() => {
+    if (term.trim() === query) return;
+    const timer = setTimeout(() => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (term.trim()) params.set("q", term.trim());
+      else params.delete("q");
+      const suffix = params.toString();
+      router.replace(suffix ? `${pathname}?${suffix}` : pathname, {
+        scroll: false,
+      });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [pathname, query, router, searchParams, term]);
+
+  function updateFilter(key: string, value: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (term.trim()) params.set("q", term.trim());
+    else params.delete("q");
+    if (value) params.set(key, value);
+    else params.delete(key);
+    const suffix = params.toString();
+    router.replace(suffix ? `${pathname}?${suffix}` : pathname, {
+      scroll: false,
+    });
+  }
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <input
+        name="q"
+        value={term}
+        onChange={(event) => setTerm(event.target.value)}
+        placeholder="Search name"
+        aria-label="Search residents by name"
+        className="w-64 rounded border p-2 text-sm"
+      />
+      <select
+        aria-label="Filter by sector"
+        value={sector}
+        onChange={(event) => updateFilter("sector", event.target.value)}
+        className="rounded border p-2 text-sm"
+      >
+        <option value="">All sectors</option>
+        <option value="pwd">PWD</option>
+        <option value="solo_parent">Solo parent</option>
+        <option value="senior">Senior citizen</option>
+        <option value="4ps">4Ps</option>
+      </select>
+      <select
+        aria-label="Filter by status"
+        value={status}
+        onChange={(event) => updateFilter("status", event.target.value)}
+        className="rounded border p-2 text-sm"
+      >
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="transferred_out">Transferred out</option>
+        <option value="deceased">Deceased</option>
+      </select>
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={showArchived}
+          onChange={(event) =>
+            updateFilter("archived", event.target.checked ? "true" : "")
+          }
+        />
+        Show archived
+      </label>
+    </div>
+  );
+}

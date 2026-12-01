@@ -15,7 +15,7 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 ### Structure
 - Routes: `src/app/auth` and `src/app/dashboard` (no parentheses). URLs are `/auth/login` and `/dashboard/...`. Do not rename.
 - Supabase clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server).
-- Migrations: `supabase/migrations/` (numbered, next is 004). Never edit an applied migration; add a new one.
+- Migrations: `supabase/migrations/` (numbered, next is 005). Never edit an applied migration; add a new one.
 - Tables: `profiles`, `households`, `residents`, `certificates`, `barangay_settings`.
 
 ### Rules
@@ -31,5 +31,10 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 - Formatting: Prettier (`.prettierrc`). Run it before committing.
 - Do not edit files outside the task's scope.
 
+### Done: roles and security
+Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is role-based (migration 004). `profiles` row is auto-created on signup (default `resident`). Role changes are guarded by a DB trigger. `audit_log` is written by triggers only; never insert into it manually. Certificate header edit: admin and secretary only. Hard delete of residents: admin only (everyone else archives). User creation needs `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC`). Always enforce roles in Server Actions too, not only in the UI.
+
 ### Next up
-Role-based access. Roles: `admin` (developer, top level), `secretary` (full barangay ops), `clerk` (certificates, resident lookup), `captain` (approvals, read-only dashboards/reports), `resident` (own appointments only, later). Steps: auto-create `profiles` row on signup (default role: lowest), stricter RLS by role, audit log, certificate header edit limited to secretary and admin. Spec: Barangay Buga requirements (secretary has full barangay access; only admin manages users and roles).
+Step 2: residents upgrade (migration 005): sector flags (PWD, solo parent, 4Ps), derived senior badge, status, archive instead of delete, sector filters, duplicate warning on create.
+Then: Certificate of Indigency polished end to end, configurable templates and signatories, blotter, dashboard home.
+Spec: Barangay Buga requirements. Items tagged VERIFY must be built behind configuration, not hardcoded.
