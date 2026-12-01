@@ -31,6 +31,11 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 - Formatting: Prettier (`.prettierrc`). Run it before committing.
 - Do not edit files outside the task's scope.
 
+
+## Response style
+Keep all responses short. The first line is the answer or the next action. No preamble, no recap, no "hope this helps". Additional items get one line at the end. State errors plainly: cause, then fix. If asked to explain further, go longer if needed. Otherwise stay short.
+
+
 ## Team and ownership
 - Overseer and codebase owner (database, migrations, Server Actions, auth, RLS, feature logic, PR review): Paul. UI developers must not change `supabase/`, `src/lib/`, any `actions.ts`, `next.config.ts`, `.env*`, `.github/` or this file.
 - Designer: works in Figma only, no code.

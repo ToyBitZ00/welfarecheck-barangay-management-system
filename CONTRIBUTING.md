@@ -118,6 +118,43 @@ Tips:
 - If the agent wants to edit a file on the off-limits list, stop and ask Paul.
 - After the agent finishes, run the app and click through every state yourself.
 
+### Footer for every prompt
+
+Paste this at the bottom of every prompt, after your task:
+
+```
+Scope: only <screen>, using the attached Figma frame. Allowed files: src/components/** and
+this page's layout/styling. Do not change actions.ts, src/lib, supabase/, next.config.ts,
+routes, prop contracts or dependencies; if the design needs any of those, stop and tell me
+instead. Use existing src/components/ui primitives and design tokens, no hardcoded colors.
+Keep role-based visibility and the loading, empty and error states working. Before editing,
+list the files you plan to change. After editing, run npm run lint, npx tsc --noEmit and
+npm run build, and list every file you changed.
+```
+
+### Heads-ups before sending any prompt
+
+- One task per prompt, one screen per branch. Start a fresh agent chat for each screen so old context doesn't leak in.
+- Always attach the Figma frame (link or exported image). Without it, the agent invents the design.
+- Review the diff before committing. Run `git status` and check nothing under `supabase/`, `src/lib/` or any `actions.ts` changed. If it did, undo it.
+- Never let the agent run migrations, add dependencies, or "fix" the database. Those go to Paul.
+- If the agent says the design needs new data or behavior, stop and ask Paul. Don't let it build backend code to make the UI work.
+- For bugs, paste the exact error text and ask for the root cause before any change.
+- Never put keys or real resident data in a prompt or screenshot.
+- Print views: tell the agent to keep the print CSS and one-page layout, and test with Ctrl+P.
+- Test as each role that can see the screen after every change.
+
+### Agent response style
+
+Your agent should follow this (it is also in `AGENTS.md`):
+
+```
+Keep all responses short. The first line is the answer or the next action. No preamble,
+no recap, no "hope this helps". Additional items get one line at the end. State errors
+plainly: cause, then fix. If asked to explain further, go longer if needed. Otherwise
+stay short.
+```
+
 ## 9. Work order
 
 **Step 1: Developer A, tokens and shared components (merges first).**
