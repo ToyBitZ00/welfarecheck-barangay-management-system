@@ -25,3 +25,33 @@ export async function saveHeader(id: string, formData: FormData) {
   revalidatePath(path);
   redirect(path);
 }
+
+export async function recordPrint(id: string) {
+  const role = await getCurrentRole();
+  if (!role || !["admin", "secretary", "clerk", "captain"].includes(role)) {
+    throw new Error("You are not authorized to print certificates.");
+  }
+
+  const supabase = await createClient();
+  const { data: certificate, error: certificateError } = await supabase
+    .from("certificates")
+    .select("status, snapshot")
+    .eq("id", id)
+    .maybeSingle();
+  if (certificateError) throw new Error(certificateError.message);
+  if (
+    !certificate ||
+    !["issued", "released"].includes(certificate.status) ||
+    !certificate.snapshot
+  ) {
+    throw new Error("Only issued certificates can be printed.");
+  }
+
+  const { error } = await supabase.rpc("increment_certificate_print_count", {
+    p_certificate_id: id,
+  });
+  if (error) throw new Error(error.message);
+
+  revalidatePath("/dashboard/certificates");
+  revalidatePath(`/dashboard/certificates/${id}/print`);
+}

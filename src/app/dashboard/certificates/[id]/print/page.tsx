@@ -1,25 +1,66 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentRole } from "@/lib/auth/roles";
 import PrintButton from "./print-button";
 import { saveHeader } from "./actions";
-import Link from "next/link";
-import { getCurrentRole } from "@/lib/auth/roles";
+import {
+  INDIGENCY_CERTIFICATE_TEMPLATE,
+  SHORT_BOND_PAGE_SIZE,
+} from "../../indigency-template";
 
-const TITLES: Record<string, string> = {
-  clearance: "BARANGAY CLEARANCE",
-  indigency: "CERTIFICATE OF INDIGENCY",
-  residency: "CERTIFICATE OF RESIDENCY",
-  business_clearance: "BUSINESS CLEARANCE",
+type CertificateSnapshot = {
+  full_name: string;
+  age: number;
+  civil_status: string;
+  purok: string;
+  address: string;
 };
 
-type Resident = {
-  first_name: string;
-  middle_name: string | null;
-  last_name: string;
-  birthdate: string;
-  civil_status: string | null;
-  households: { address: string } | null;
-};
+function isCertificateSnapshot(value: unknown): value is CertificateSnapshot {
+  if (!value || typeof value !== "object") return false;
+  const snapshot = value as Record<string, unknown>;
+  return (
+    typeof snapshot.full_name === "string" &&
+    typeof snapshot.age === "number" &&
+    typeof snapshot.civil_status === "string" &&
+    typeof snapshot.purok === "string" &&
+    typeof snapshot.address === "string"
+  );
+}
+
+function ordinal(day: number) {
+  const lastTwoDigits = day % 100;
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return `${day}th`;
+
+  switch (day % 10) {
+    case 1:
+      return `${day}st`;
+    case 2:
+      return `${day}nd`;
+    case 3:
+      return `${day}rd`;
+    default:
+      return `${day}th`;
+  }
+}
+
+function issuedDateParts(value: string) {
+  const date = new Date(value);
+  const parts = new Intl.DateTimeFormat("en-PH", {
+    timeZone: "Asia/Manila",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).formatToParts(date);
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value ?? "";
+  return {
+    day: ordinal(Number(part("day"))),
+    month: part("month"),
+    year: part("year"),
+  };
+}
 
 export default async function PrintPage({
   params,
@@ -28,62 +69,76 @@ export default async function PrintPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
-  const { id } = await params;
-  const { error } = await searchParams;
-  const supabase = await createClient();
-  const role = await getCurrentRole();
-
-  const { data: c } = await supabase
+  const [{ id }, { error: saveError }, supabase, role] = await Promise.all([
+    params,
+    searchParams,
+    createClient(),
+    getCurrentRole(),
+  ]);
+  const { data: certificate, error: certificateError } = await supabase
     .from("certificates")
-    .select(
-      "type, purpose, status, issued_at, residents(first_name, middle_name, last_name, birthdate, civil_status, households(address))"
-    )
+    .select("type, purpose, status, issued_at, snapshot, certificate_types(code)")
     .eq("id", id)
-    .single();
-  if (!c || (c.status !== "approved" && c.status !== "released")) notFound();
+    .maybeSingle();
+  if (certificateError) throw new Error(certificateError.message);
+  if (
+    !certificate ||
+    !["issued", "released"].includes(certificate.status) ||
+    !certificate.issued_at ||
+    !isCertificateSnapshot(certificate.snapshot) ||
+    (certificate.certificate_types?.[0]?.code ?? certificate.type) !==
+      "indigency"
+  ) {
+    notFound();
+  }
 
-  const { data: s } = await supabase
+  const { data: settings, error: settingsError } = await supabase
     .from("barangay_settings")
-    .select("*")
+    .select("barangay, municipality, province, punong_barangay")
     .eq("id", 1)
-    .single();
-  const BARANGAY = s?.barangay ? `Barangay ${s.barangay}` : "Barangay ______";
-  const MUNICIPALITY = s?.municipality
-    ? `Municipality of ${s.municipality}, Province of ${s.province}`
-    : "Municipality of ______";
+    .maybeSingle();
+  if (settingsError) throw new Error(settingsError.message);
 
-  const r = c.residents as unknown as Resident;
-  const name = [r.first_name, r.middle_name, r.last_name]
-    .filter(Boolean)
-    .join(" ")
-    .toUpperCase();
-  const age = c.issued_at
-    ? Math.floor(
-        (new Date(c.issued_at).getTime() - new Date(r.birthdate).getTime()) /
-          31557600000
-      )
-    : null;
-  const address = r.households?.address ?? "this barangay";
-  const date = c.issued_at
-    ? new Date(c.issued_at).toLocaleDateString("en-PH", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "________";
-
+  const barangay = settings?.barangay || "Buga";
+  const barangayLabel = `Barangay ${barangay}`;
+  const municipality = settings?.municipality || "________";
+  const province = settings?.province || "________";
+  const signatory = settings?.punong_barangay?.trim();
+  const dateParts = issuedDateParts(certificate.issued_at);
+  const snapshot = certificate.snapshot;
+  const substitutions: Record<string, string> = {
+    "{FULL NAME}": snapshot.full_name.toUpperCase(),
+    "{age}": String(snapshot.age),
+    "{civil status}": snapshot.civil_status || "civil status not recorded",
+    "{purok}": snapshot.purok || "an unspecified purok",
+    "{purpose}": certificate.purpose || "unspecified",
+    "{day}": dateParts.day,
+    "{month}": dateParts.month,
+    "{year}": dateParts.year,
+  };
+  const certificateText = Object.entries(substitutions).reduce(
+    (text, [token, value]) => text.replace(token, value),
+    INDIGENCY_CERTIFICATE_TEMPLATE
+  );
+  const canEditHeader = role === "admin" || role === "secretary";
   const input = "w-full rounded border p-2 text-sm";
+
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-3xl">
+      <style>{`@page { size: ${SHORT_BOND_PAGE_SIZE}; margin: 0.6in; }
+        @media print {
+          button, nav { display: none !important; }
+          .certificate-sheet { box-shadow: none !important; margin: 0 !important; max-width: none !important; }
+        }`}</style>
       <Link
         href="/dashboard/certificates"
         className="mb-4 inline-block text-sm underline print:hidden"
       >
-        ← Back to certificates
+        Back to certificate log
       </Link>
-      {(role === "admin" || role === "secretary") && (
+      {canEditHeader && (
         <details
-          open={!s?.barangay || !!error}
+          open={!settings?.barangay || !!saveError}
           className="mb-6 rounded border p-4 print:hidden"
         >
           <summary className="cursor-pointer text-sm font-medium">
@@ -92,35 +147,37 @@ export default async function PrintPage({
           <p className="mt-2 text-xs text-gray-500">
             Applies to all certificates.
           </p>
-          {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+          {saveError && (
+            <p className="mt-2 text-sm text-red-600">{saveError}</p>
+          )}
           <form
             action={saveHeader.bind(null, id)}
             className="mt-3 grid grid-cols-2 gap-2"
           >
             <input
               name="barangay"
-              defaultValue={s?.barangay ?? ""}
+              defaultValue={settings?.barangay ?? ""}
               placeholder="Barangay name"
               required
               className={input}
             />
             <input
               name="municipality"
-              defaultValue={s?.municipality ?? ""}
+              defaultValue={settings?.municipality ?? ""}
               placeholder="Municipality / City"
               required
               className={input}
             />
             <input
               name="province"
-              defaultValue={s?.province ?? ""}
+              defaultValue={settings?.province ?? ""}
               placeholder="Province"
               required
               className={input}
             />
             <input
               name="punong_barangay"
-              defaultValue={s?.punong_barangay ?? ""}
+              defaultValue={settings?.punong_barangay ?? ""}
               placeholder="Punong Barangay"
               className={input}
             />
@@ -131,42 +188,27 @@ export default async function PrintPage({
         </details>
       )}
 
-      <div className="bg-white p-10 text-black">
-        <div className="mb-8 text-center">
+      <article className="certificate-sheet mx-auto min-h-[9.8in] max-w-[7.3in] bg-white p-10 text-black">
+        <header className="mb-12 text-center">
           <p>Republic of the Philippines</p>
-          <p>{MUNICIPALITY}</p>
-          <p className="font-semibold">{BARANGAY}</p>
-          <h1 className="mt-6 text-xl font-bold underline">{TITLES[c.type]}</h1>
-        </div>
+          <p>Province of {province}</p>
+          <p>Municipality of {municipality}</p>
+          <p className="font-semibold">{barangayLabel}</p>
+          <h1 className="mt-8 text-xl font-bold underline">
+            CERTIFICATE OF INDIGENCY
+          </h1>
+        </header>
 
-        <p className="mb-4">TO WHOM IT MAY CONCERN:</p>
-        <p className="mb-4 indent-10 leading-7">
-          This is to certify that <strong>{name}</strong>
-          {age !== null ? `, ${age} years old` : ""}
-          {r.civil_status ? `, ${r.civil_status.toLowerCase()}` : ""}, is a bona
-          fide resident of {address}, {BARANGAY}.
-        </p>
-        {c.purpose && (
-          <p className="mb-4 indent-10 leading-7">
-            This certification is issued upon request for{" "}
-            <strong>{c.purpose}</strong>.
-          </p>
-        )}
-        <p className="mb-12 indent-10">Issued this {date}.</p>
+        <p className="indent-10 leading-8">{certificateText}</p>
 
-        <div className="ml-auto w-64 text-center">
-          <div className="border-t border-black pt-1">
-            {s?.punong_barangay ? (
-              <strong>{s.punong_barangay.toUpperCase()}</strong>
-            ) : null}
-            <div>Punong Barangay</div>
-          </div>
+        <div className="ml-auto mt-24 w-64 text-center">
+          <p className="mb-12 font-semibold">{signatory?.toUpperCase() || ""}</p>
+          <div className="border-t border-black pt-1">Punong Barangay</div>
         </div>
-
-        <div className="mt-10">
-          <PrintButton />
+        <div className="mt-10 print:hidden">
+          <PrintButton certificateId={id} />
         </div>
-      </div>
+      </article>
     </div>
   );
 }

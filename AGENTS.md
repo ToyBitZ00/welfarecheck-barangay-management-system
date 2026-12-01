@@ -15,7 +15,7 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 ### Structure
 - Routes: `src/app/auth` and `src/app/dashboard` (no parentheses). URLs are `/auth/login` and `/dashboard/...`. Do not rename.
 - Supabase clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server).
-- Migrations: `supabase/migrations/` (numbered, next is 005). Never edit an applied migration; add a new one.
+- Migrations: `supabase/migrations/` (numbered, next is 006). Never edit an applied migration; add a new one.
 - Tables: `profiles`, `households`, `residents`, `certificates`, `barangay_settings`.
 
 ### Rules

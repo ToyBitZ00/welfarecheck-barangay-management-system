@@ -1,17 +1,66 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { requestCertificate, setStatus } from "./actions";
 import { getCurrentRole } from "@/lib/auth/roles";
-import { deleteCertificate } from "./actions";
+import { deleteCertificate, issueCertificate, setStatus } from "./actions";
 
-export const CERT_LABELS: Record<string, string> = {
+const STATUSES = ["pending", "approved", "released", "rejected", "issued"];
+const LEGACY_LABELS: Record<string, string> = {
   clearance: "Barangay Clearance",
   indigency: "Certificate of Indigency",
   residency: "Certificate of Residency",
   business_clearance: "Business Clearance",
 };
 
-type Person = { first_name: string; last_name: string } | null;
+type CertificateLogRow = {
+  id: string;
+  type: string;
+  type_id: string;
+  purpose: string | null;
+  status: string;
+  created_at: string;
+  issued_at: string | null;
+  issued_by: string | null;
+  issued_by_name: string | null;
+  print_count: number | null;
+  snapshot: { full_name?: string } | null;
+  residents:
+    | { first_name: string; last_name: string }[]
+    | { first_name: string; last_name: string }
+    | null;
+  certificate_types: { name: string; code: string }[] | null;
+  profiles: { full_name: string | null }[] | null;
+};
+
+function isDateInput(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
+}
+
+function issuedLocalDate(value: string) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(value));
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function displayDate(value: string | null) {
+  if (!value) return "—";
+  return new Date(value).toLocaleDateString("en-PH", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "Asia/Manila",
+  });
+}
 
 function StatusButton({
   id,
@@ -34,133 +83,250 @@ function StatusButton({
 export default async function CertificatesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{
+    type?: string;
+    status?: string;
+    from?: string;
+    to?: string;
+  }>;
 }) {
-  const { error } = await searchParams;
+  const filters = await searchParams;
   const supabase = await createClient();
   const role = await getCurrentRole();
+  const [{ data: certificateTypes, error: typeError }, { data: certs, error }] =
+    await Promise.all([
+      supabase
+        .from("certificate_types")
+        .select("id, name")
+        .order("name"),
+      supabase
+        .from("certificates")
+        .select(
+          "id, type, type_id, purpose, status, created_at, issued_at, issued_by, issued_by_name, print_count, snapshot, residents(first_name, last_name), certificate_types(name, code), profiles(full_name)"
+        )
+        .order("created_at", { ascending: false }),
+    ]);
+  if (typeError) throw new Error(typeError.message);
+  if (error) throw new Error(error.message);
 
-  const { data: certs } = await supabase
-    .from("certificates")
-    .select(
-      "id, type, purpose, status, created_at, residents(first_name, last_name)"
-    )
-    .order("created_at", { ascending: false });
-  const { data: residents } = await supabase
-    .from("residents")
-    .select("id, first_name, last_name")
-    .order("last_name");
+  const selectedType = certificateTypes?.some((type) => type.id === filters.type)
+    ? filters.type
+    : "";
+  const selectedStatus = STATUSES.includes(filters.status ?? "")
+    ? filters.status
+    : "";
+  const from = filters.from && isDateInput(filters.from) ? filters.from : "";
+  const to = filters.to && isDateInput(filters.to) ? filters.to : "";
+  const invalidRange = !!from && !!to && from > to;
 
+  let rows = (certs ?? []) as CertificateLogRow[];
+  if (selectedType) rows = rows.filter((certificate) => certificate.type_id === selectedType);
+  if (selectedStatus) rows = rows.filter((certificate) => certificate.status === selectedStatus);
+  if (from)
+    rows = rows.filter(
+      (certificate) =>
+        !!certificate.issued_at && issuedLocalDate(certificate.issued_at) >= from
+    );
+  if (to)
+    rows = rows.filter(
+      (certificate) =>
+        !!certificate.issued_at && issuedLocalDate(certificate.issued_at) <= to
+    );
+  if (invalidRange) rows = [];
+
+  const canCreate = !!role && ["admin", "secretary", "clerk"].includes(role);
+  const canIssue = role === "admin" || role === "secretary";
+  const canApprove =
+    role === "admin" || role === "secretary" || role === "captain";
   const input = "rounded border p-2 text-sm";
+
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-semibold">Certificates</h1>
-      {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Certificate log</h1>
+        {canCreate && (
+          <Link
+            href="/dashboard/certificates/new"
+            className="rounded bg-black px-3 py-2 text-sm text-white"
+          >
+            New Certificate
+          </Link>
+        )}
+      </div>
 
-      {(role === "admin" || role === "secretary" || role === "clerk") && (
-        <form action={requestCertificate} className="mb-6 flex flex-wrap gap-2">
-          <select name="resident_id" required defaultValue="" className={input}>
-            <option value="" disabled>
-              Resident
-            </option>
-            {residents?.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.last_name}, {r.first_name}
+      <form method="get" className="mb-4 flex flex-wrap items-end gap-2">
+        <label className="grid gap-1 text-xs">
+          Type
+          <select name="type" defaultValue={selectedType} className={input}>
+            <option value="">All types</option>
+            {certificateTypes?.map((type) => (
+              <option key={type.id} value={type.id}>
+                {type.name}
               </option>
             ))}
           </select>
-          <select name="type" required defaultValue="" className={input}>
-            <option value="" disabled>
-              Type
-            </option>
-            {Object.entries(CERT_LABELS).map(([v, l]) => (
-              <option key={v} value={v}>
-                {l}
+        </label>
+        <label className="grid gap-1 text-xs">
+          Status
+          <select name="status" defaultValue={selectedStatus} className={input}>
+            <option value="">All statuses</option>
+            {STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {status}
               </option>
             ))}
           </select>
+        </label>
+        <label className="grid gap-1 text-xs">
+          Issued from
           <input
-            name="purpose"
-            placeholder="Purpose"
-            className={`${input} w-64`}
+            type="date"
+            name="from"
+            defaultValue={from}
+            className={input}
           />
-          <button className="rounded bg-black px-3 py-2 text-sm text-white">
-            Request
-          </button>
-        </form>
+        </label>
+        <label className="grid gap-1 text-xs">
+          Issued to
+          <input type="date" name="to" defaultValue={to} className={input} />
+        </label>
+        <button className="rounded border px-3 py-2 text-sm">Filter</button>
+        {(selectedType || selectedStatus || from || to) && (
+          <Link href="/dashboard/certificates" className="px-2 py-2 text-sm underline">
+            Clear
+          </Link>
+        )}
+      </form>
+      {invalidRange && (
+        <p className="mb-3 text-sm text-red-600">
+          The start date must be on or before the end date.
+        </p>
       )}
 
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b">
-            <th className="p-2">Resident</th>
-            <th className="p-2">Type</th>
-            <th className="p-2">Purpose</th>
-            <th className="p-2">Status</th>
-            <th className="p-2" />
-          </tr>
-        </thead>
-        <tbody>
-          {certs?.map((c) => {
-            const r = c.residents as unknown as Person;
-            return (
-              <tr key={c.id} className="border-b">
-                <td className="p-2">
-                  {r ? `${r.last_name}, ${r.first_name}` : "-"}
-                </td>
-                <td className="p-2">{CERT_LABELS[c.type]}</td>
-                <td className="p-2">{c.purpose}</td>
-                <td className="p-2 capitalize">{c.status}</td>
-                <td className="flex gap-3 p-2">
-                  {c.status === "pending" &&
-                    (role === "admin" ||
-                      role === "secretary" ||
-                      role === "captain") && (
-                      <>
-                        <StatusButton
-                          id={c.id}
-                          status="approved"
-                          label="Approve"
-                        />
-                        {(role === "admin" || role === "secretary") && (
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b">
+              <th className="p-2">Resident</th>
+              <th className="p-2">Type</th>
+              <th className="p-2">Purpose</th>
+              <th className="p-2">Status</th>
+              <th className="p-2">Issued date</th>
+              <th className="p-2">Issued by</th>
+              <th className="p-2">Prints</th>
+              <th className="p-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((certificate) => {
+              const resident = Array.isArray(certificate.residents)
+                ? certificate.residents[0]
+                : certificate.residents;
+              const joinedName = resident
+                ? `${resident.last_name}, ${resident.first_name}`.trim()
+                : "";
+              const snapshotName =
+                typeof certificate.snapshot?.full_name === "string"
+                  ? certificate.snapshot.full_name.trim()
+                  : "";
+              const isIssued = ["issued", "released"].includes(
+                certificate.status
+              );
+              const residentName = isIssued
+                ? snapshotName || joinedName || "—"
+                : joinedName || "—";
+              const canReprint =
+                !!certificate.snapshot &&
+                ["issued", "released"].includes(certificate.status) &&
+                (certificate.certificate_types?.[0]?.code ??
+                  certificate.type) === "indigency";
+
+              return (
+                <tr key={certificate.id} className="border-b">
+                  <td className="p-2">{residentName}</td>
+                  <td className="p-2">
+                    {certificate.certificate_types?.[0]?.name ??
+                      LEGACY_LABELS[certificate.type] ??
+                      certificate.type}
+                  </td>
+                  <td className="p-2">{certificate.purpose || "—"}</td>
+                  <td className="p-2 capitalize">{certificate.status}</td>
+                  <td className="p-2">{displayDate(certificate.issued_at)}</td>
+                  <td className="p-2">
+                    {certificate.issued_by_name ||
+                      certificate.profiles?.[0]?.full_name ||
+                      "—"}
+                  </td>
+                  <td className="p-2">{certificate.print_count ?? 0}</td>
+                  <td className="p-2">
+                    <div className="flex flex-wrap gap-3">
+                      {certificate.status === "pending" && canApprove && (
+                        <>
                           <StatusButton
-                            id={c.id}
-                            status="rejected"
-                            label="Reject"
+                            id={certificate.id}
+                            status="approved"
+                            label="Approve"
+                          />
+                          {(role === "admin" || role === "secretary") && (
+                            <StatusButton
+                              id={certificate.id}
+                              status="rejected"
+                              label="Reject"
+                            />
+                          )}
+                        </>
+                      )}
+                      {certificate.status === "approved" &&
+                        (role === "admin" || role === "secretary") && (
+                          <StatusButton
+                            id={certificate.id}
+                            status="released"
+                            label="Mark released"
                           />
                         )}
-                      </>
-                    )}
-                  {c.status === "approved" &&
-                    (role === "admin" || role === "secretary") && (
-                      <StatusButton
-                        id={c.id}
-                        status="released"
-                        label="Mark released"
-                      />
-                    )}
-                  {(c.status === "approved" || c.status === "released") && (
-                    <Link
-                      href={`/dashboard/certificates/${c.id}/print`}
-                      className="underline"
-                    >
-                      Print
-                    </Link>
-                  )}
-                  {(role === "admin" || role === "secretary") && (
-                    <form action={deleteCertificate}>
-                      <input type="hidden" name="id" value={c.id} />
-                      <button className="text-red-600 underline">Delete</button>
-                    </form>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      {!certs?.length && (
-        <p className="mt-4 text-gray-500">No certificates yet.</p>
+                      {canIssue &&
+                        ["pending", "approved"].includes(certificate.status) && (
+                          <form action={issueCertificate}>
+                            <input
+                              type="hidden"
+                              name="id"
+                              value={certificate.id}
+                            />
+                            <button className="font-medium underline">
+                              Issue
+                            </button>
+                          </form>
+                        )}
+                      {canReprint && (
+                        <Link
+                          href={`/dashboard/certificates/${certificate.id}/print`}
+                          className="underline"
+                        >
+                          Reprint
+                        </Link>
+                      )}
+                      {(role === "admin" || role === "secretary") && (
+                        <form action={deleteCertificate}>
+                          <input
+                            type="hidden"
+                            name="id"
+                            value={certificate.id}
+                          />
+                          <button className="text-red-600 underline">
+                            Delete
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {!rows.length && (
+        <p className="mt-4 text-gray-500">No certificates found.</p>
       )}
     </div>
   );

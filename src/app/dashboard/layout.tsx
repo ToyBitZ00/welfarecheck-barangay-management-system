@@ -33,7 +33,7 @@ export default async function DashboardLayout({
           <button className="text-sm underline">Log out</button>
         </form>
       </header>
-      <div className="p-6">{children}</div>
+      <div className="p-6 print:p-0">{children}</div>
     </div>
   );
 }
