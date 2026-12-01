@@ -29,7 +29,7 @@ export default async function NewCertificatePage({
       .order("last_name"),
     supabase
       .from("certificate_types")
-      .select("id, code, name, fee")
+      .select("id, code, name, fee, requires_appearance")
       .eq("is_active", true)
       .order("name"),
   ]);

@@ -26,7 +26,11 @@ export default async function DashboardLayout({
           <Link href="/dashboard/households">Households</Link>
           <Link href="/dashboard/certificates">Certificates</Link>
           {(role === "admin" || role === "secretary") && (
-            <Link href="/dashboard/users">Users</Link>
+            <>
+              <Link href="/dashboard/settings/templates">Templates</Link>
+              <Link href="/dashboard/settings/officials">Officials</Link>
+              <Link href="/dashboard/users">Users</Link>
+            </>
           )}
         </nav>
         <form action={logout}>
