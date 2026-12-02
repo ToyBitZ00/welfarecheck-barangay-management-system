@@ -85,6 +85,7 @@ export type ResidentFiltersProps = {
   sector: string;
   status: string;
   showArchived: boolean;
+  focusSearch?: boolean;
 };
 
 export type ResidentsViewProps = {
@@ -94,6 +95,7 @@ export type ResidentsViewProps = {
   sector: string;
   status: string;
   showArchived: boolean;
+  focusSearch?: boolean;
   returnTo: string;
   error?: string;
   actions: {

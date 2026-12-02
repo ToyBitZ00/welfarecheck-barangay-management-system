@@ -24,6 +24,7 @@ export default function ResidentsView({
   sector,
   status,
   showArchived,
+  focusSearch = false,
   returnTo,
   actions,
   error,
@@ -43,11 +44,12 @@ export default function ResidentsView({
           titleClassName="text-2xl font-semibold"
           actions={
             <ResidentFilters
-              key={query}
+              key={`${query}-${focusSearch}`}
               query={query}
               sector={sector}
               status={status}
               showArchived={showArchived}
+              focusSearch={focusSearch}
             />
           }
         >
