@@ -65,7 +65,7 @@ export async function addResident(
   if (!firstName || !lastName || !birthdate) {
     return { error: "First name, last name, and birthdate are required." };
   }
-  if (!["active", "transferred_out", "deceased"].includes(values.status)) {
+  if (!["active", "deceased"].includes(values.status)) {
     return { error: "Select a valid resident status." };
   }
 
@@ -113,8 +113,57 @@ export async function updateResident(
   requireResidentEditor(role);
   const supabase = await createClient();
   const values = residentValues(formData);
-  if (!["active", "transferred_out", "deceased"].includes(values.status)) {
+  const firstName = values.first_name;
+  const middleName = values.middle_name;
+  const lastName = values.last_name;
+  const birthdate = values.birthdate;
+
+  if (!firstName || !lastName || !birthdate) {
+    return { error: "First name, last name, and birthdate are required." };
+  }
+
+  const { data: existing, error: existingError } = await supabase
+    .from("residents")
+    .select("status")
+    .eq("id", id)
+    .maybeSingle();
+  if (existingError) return { error: existingError.message };
+  if (!existing) return { error: "Resident not found." };
+
+  // transferred_out is set only by endorse_transfer; preserve it on edit.
+  if (existing.status === "transferred_out") {
+    values.status = "transferred_out";
+  } else if (!["active", "deceased"].includes(values.status)) {
     return { error: "Select a valid resident status." };
+  }
+
+  if (formData.get("save_anyway") !== "true") {
+    let duplicateQuery = supabase
+      .from("residents")
+      .select("id, first_name, middle_name, last_name")
+      .eq("first_name", firstName)
+      .eq("last_name", lastName)
+      .eq("birthdate", birthdate)
+      .neq("id", id);
+
+    duplicateQuery = middleName
+      ? duplicateQuery.eq("middle_name", middleName)
+      : duplicateQuery.is("middle_name", null);
+
+    const { data: duplicate, error: duplicateError } = await duplicateQuery
+      .limit(1)
+      .maybeSingle();
+    if (duplicateError) return { error: duplicateError.message };
+    if (duplicate) {
+      return {
+        duplicate: {
+          id: duplicate.id,
+          name: [duplicate.first_name, duplicate.middle_name, duplicate.last_name]
+            .filter(Boolean)
+            .join(" "),
+        },
+      };
+    }
   }
 
   const { error } = await supabase
@@ -124,6 +173,7 @@ export async function updateResident(
 
   if (error) return { error: error.message };
   revalidatePath("/dashboard/residents");
+  revalidatePath(`/dashboard/residents/${id}`);
   redirect("/dashboard/residents");
 }
 

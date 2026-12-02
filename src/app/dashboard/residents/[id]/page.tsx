@@ -32,7 +32,29 @@ export default async function ResidentDetailPage({
 
   const canCreateCertificate =
     !!role && ["admin", "secretary", "clerk"].includes(role);
+  const canManageTransfers =
+    !!role && ["admin", "secretary"].includes(role);
+
+  let openTransferId: string | null = null;
+  if (role && ["admin", "secretary", "captain"].includes(role)) {
+    const { data: openTransfer } = await supabase
+      .from("resident_transfers")
+      .select("id")
+      .eq("resident_id", id)
+      .eq("direction", "out")
+      .in("status", ["pending", "endorsed"])
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    openTransferId = openTransfer?.id ?? null;
+  }
+
   return (
-    <ResidentDetailView resident={resident} canCreateCertificate={canCreateCertificate} />
+    <ResidentDetailView
+      resident={resident}
+      canCreateCertificate={canCreateCertificate}
+      canManageTransfers={canManageTransfers}
+      openTransferId={openTransferId}
+    />
   );
 }
