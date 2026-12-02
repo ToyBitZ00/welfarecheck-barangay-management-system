@@ -15,7 +15,7 @@ export default async function EditBlotterPage({
   }
   const { id } = await params;
   const supabase = await createClient();
-  const [entryResult, partiesResult] = await Promise.all([
+  const [entryResult, partiesResult, categoriesResult] = await Promise.all([
     supabase
       .from("blotter_entries")
       .select(
@@ -28,6 +28,10 @@ export default async function EditBlotterPage({
       .select("id, resident_id, role, full_name, address, contact_number")
       .eq("entry_id", id)
       .order("created_at"),
+    supabase
+      .from("blotter_categories")
+      .select("code, name, is_active")
+      .order("sort_order"),
   ]);
   if (entryResult.error) {
     return (
@@ -47,6 +51,7 @@ export default async function EditBlotterPage({
         action={action}
         entry={entryResult.data}
         parties={partiesResult.data ?? []}
+        categories={categoriesResult.data ?? []}
         defaultIncidentAt=""
         searchResidents={searchBlotterResidents}
       />

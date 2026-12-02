@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
 import BlotterForm from "@/components/blotter/blotter-form";
 import { createBlotterEntry, searchBlotterResidents } from "../actions";
@@ -22,11 +23,18 @@ export default async function NewBlotterPage() {
     parts.find((part) => part.type === type)?.value ?? "";
   const defaultIncidentAt = `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
 
+  const supabase = await createClient();
+  const { data: categories } = await supabase
+    .from("blotter_categories")
+    .select("code, name, is_active")
+    .order("sort_order");
+
   return (
     <div>
       <h1 className="mb-4 text-2xl font-semibold">New Blotter</h1>
       <BlotterForm
         action={createBlotterEntry}
+        categories={categories ?? []}
         defaultIncidentAt={defaultIncidentAt}
         searchResidents={searchBlotterResidents}
       />
