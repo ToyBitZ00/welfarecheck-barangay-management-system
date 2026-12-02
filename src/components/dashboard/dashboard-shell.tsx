@@ -12,6 +12,7 @@ export default function DashboardShell({
       <header className="flex items-center justify-between border-b px-6 py-3 print:hidden">
         <span className="font-semibold">WelfareCheck</span>
         <nav className="flex gap-4 text-sm">
+          <Link href="/dashboard">Dashboard</Link>
           <Link href="/dashboard/residents">Residents</Link>
           <Link href="/dashboard/households">Households</Link>
           <Link href="/dashboard/certificates">Certificates</Link>

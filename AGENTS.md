@@ -45,10 +45,10 @@ Keep all responses short. The first line is the answer or the next action. No pr
 ### Done: roles and security
 Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is role-based (migration 004). `profiles` row is auto-created on signup (default `resident`). Role changes are guarded by a DB trigger. `audit_log` is written by triggers only; never insert into it manually. Certificate header edit: admin and secretary only. Hard delete of residents: admin only (everyone else archives). User creation needs `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC`). Always enforce roles in Server Actions too, not only in the UI.
 
-### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006), templates and signatories (007), UI/logic separation refactor
-Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render only from `certificates.snapshot`. Wording lives in `certificate_types.template_body`; signatories in `barangay_officials` and `certificate_type_signatories`. Presentational components in `src/components/**` take props only and may not import Supabase clients or `actions.ts` (enforced by ESLint).
+### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006), templates and signatories (007), blotter (008), UI/logic separation refactor
+Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render only from `certificates.snapshot`. Wording lives in `certificate_types.template_body`; signatories in `barangay_officials` and `certificate_type_signatories`. Blotter: admin and secretary write, captain read, clerk and resident none; status changes only through `add_blotter_update`; narratives never go in URLs, logs or errors. Presentational components in `src/components/**` take props only and may not import Supabase clients or `actions.ts` (ESLint enforces this).
 
 ### Next up
-Step 5 (migration 008): blotter. Tables `blotter_entries`, `blotter_parties`, `blotter_updates` (append-only timeline). Formal complaint vs record-only; record-only starts `closed`. Status changes only via updates. Access: admin and secretary write, captain read, clerk and resident none. Entries are archived, hard delete is admin only. Highly sensitive: never put narratives in URLs, logs or errors. Forms must not block other work (separate tabs).
-Then: dashboard home, reports, transfers, programs/ayuda, public page, appointments. UI developers implement finished screens in parallel.
-Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 009.
+Step 6 (migration 009): dashboard home at /dashboard. One RPC, `get_dashboard_stats()`, returns counts; blotter count is null for roles without blotter access. Lists show no blotter narratives or party names. Quick actions depend on role.
+Then: reports, transfers and duplicate detection, programs/ayuda, public page, appointments. UI developers implement finished screens in parallel.
+Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 010.

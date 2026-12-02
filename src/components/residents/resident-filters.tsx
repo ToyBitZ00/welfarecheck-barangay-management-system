@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Checkbox, Input, Select } from "@/components/ui/primitives";
 import type { ResidentFiltersProps } from "./types";
 
@@ -10,16 +10,24 @@ export default function ResidentFilters({
   sector,
   status,
   showArchived,
+  focusSearch = false,
 }: ResidentFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [term, setTerm] = useState(query);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!focusSearch) return;
+    searchRef.current?.focus();
+  }, [focusSearch]);
 
   useEffect(() => {
     if (term.trim() === query) return;
     const timer = setTimeout(() => {
       const params = new URLSearchParams(searchParams.toString());
+      params.delete("focus");
       if (term.trim()) params.set("q", term.trim());
       else params.delete("q");
       const suffix = params.toString();
@@ -32,6 +40,7 @@ export default function ResidentFilters({
 
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("focus");
     if (term.trim()) params.set("q", term.trim());
     else params.delete("q");
     if (value) params.set(key, value);
@@ -45,6 +54,7 @@ export default function ResidentFilters({
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Input
+        ref={searchRef}
         name="q"
         value={term}
         onChange={(event) => setTerm(event.target.value)}
@@ -59,6 +69,7 @@ export default function ResidentFilters({
         className="rounded-control border p-control text-sm"
       >
         <option value="">All sectors</option>
+        <option value="voter">Registered voter</option>
         <option value="pwd">PWD</option>
         <option value="solo_parent">Solo parent</option>
         <option value="senior">Senior citizen</option>
