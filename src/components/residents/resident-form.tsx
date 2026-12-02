@@ -232,16 +232,28 @@ export default function ResidentForm({
           4Ps
         </label>
       </fieldset>
-      <Select
-        name="status"
-        value={values.status}
-        onChange={(event) => setText("status", event.target.value)}
-        className={input}
-      >
-        <option value="active">Active</option>
-        <option value="transferred_out">Transferred out</option>
-        <option value="deceased">Deceased</option>
-      </Select>
+      {values.status === "transferred_out" ? (
+        <div className="space-y-1 text-sm">
+          <p>
+            Status: <span className="font-medium">Transferred out</span> (set
+            by transfer endorsement)
+          </p>
+          <input type="hidden" name="status" value="transferred_out" />
+          <Link href="/dashboard/transfers" className="inline-block underline">
+            View transfers
+          </Link>
+        </div>
+      ) : (
+        <Select
+          name="status"
+          value={values.status === "deceased" ? "deceased" : "active"}
+          onChange={(event) => setText("status", event.target.value)}
+          className={input}
+        >
+          <option value="active">Active</option>
+          <option value="deceased">Deceased</option>
+        </Select>
+      )}
       <Input
         name="contact_no"
         placeholder="Contact no. (09XXXXXXXXX)"
