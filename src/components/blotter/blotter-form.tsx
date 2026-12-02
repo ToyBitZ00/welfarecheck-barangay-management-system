@@ -21,6 +21,7 @@ export default function BlotterForm({
   action,
   entry,
   parties: initialParties,
+  categories,
   defaultIncidentAt,
   searchResidents,
 }: BlotterFormProps) {
@@ -48,7 +49,17 @@ export default function BlotterForm({
     entry ? toManilaDatetime(entry.incident_at) : defaultIncidentAt
   );
   const [location, setLocation] = useState(entry?.incident_location ?? "");
-  const [category, setCategory] = useState(entry?.category ?? "");
+  const activeCategories = categories.filter((item) => item.is_active);
+  const currentCategory = entry?.category
+    ? categories.find((item) => item.code === entry.category)
+    : undefined;
+  const selectableCategories =
+    currentCategory && !currentCategory.is_active
+      ? [...activeCategories, currentCategory]
+      : activeCategories;
+  const [category, setCategory] = useState(
+    entry?.category ?? selectableCategories[0]?.code ?? ""
+  );
   const [narrative, setNarrative] = useState(entry?.narrative ?? "");
 
   const snapshot = useMemo(
@@ -164,17 +175,29 @@ export default function BlotterForm({
         </FormField>
       </div>
       <FormField
-        label="Category (optional)"
+        label="Category"
         htmlFor="category"
+        error={state.fields?.category}
         className="grid gap-1 text-sm"
       >
-        <Input
+        <Select
           id="category"
           name="category"
+          required
           value={category}
           onChange={(event) => setCategory(event.target.value)}
           className={input}
-        />
+        >
+          <option value="" disabled>
+            Select a category
+          </option>
+          {selectableCategories.map((option) => (
+            <option key={option.code} value={option.code}>
+              {option.name}
+              {!option.is_active ? " (inactive)" : ""}
+            </option>
+          ))}
+        </Select>
       </FormField>
       <FormField
         label="Narrative"

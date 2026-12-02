@@ -17,12 +17,18 @@ export default function DashboardShell({
           <Link href="/dashboard/households">Households</Link>
           <Link href="/dashboard/certificates">Certificates</Link>
           {(role === "admin" || role === "secretary" || role === "captain") && (
-            <Link href="/dashboard/blotter">Blotter</Link>
+            <>
+              <Link href="/dashboard/blotter">Blotter</Link>
+              <Link href="/dashboard/reports">Reports</Link>
+            </>
           )}
           {(role === "admin" || role === "secretary") && (
             <>
               <Link href="/dashboard/settings/templates">Templates</Link>
               <Link href="/dashboard/settings/officials">Officials</Link>
+              <Link href="/dashboard/settings/blotter-categories">
+                Blotter categories
+              </Link>
               <Link href="/dashboard/users">Users</Link>
             </>
           )}

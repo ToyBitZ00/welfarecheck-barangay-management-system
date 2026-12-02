@@ -146,18 +146,29 @@ export async function createBlotterEntry(
   if (!incidentAt) fields.incident_at = "Incident date and time are required.";
   if (!location) fields.incident_location = "Location is required.";
   if (!narrative) fields.narrative = "Narrative is required.";
+  if (!category) fields.category = "Category is required.";
   const partyErrors = validateParties(entryType, parties);
   if (partyErrors) Object.assign(fields, partyErrors);
   if (Object.keys(fields).length) return { fields };
 
   const supabase = await createClient();
+  const { data: categoryRow } = await supabase
+    .from("blotter_categories")
+    .select("code")
+    .eq("code", category)
+    .eq("is_active", true)
+    .maybeSingle();
+  if (!categoryRow) {
+    return { fields: { category: "Select a valid active category." } };
+  }
+
   const recordedBy = await getRecordedBy(supabase);
   const { data: entry, error } = await supabase
     .from("blotter_entries")
     .insert({
       entry_type: entryType,
       status: entryType === "record_only" ? "closed" : "open",
-      category: category || null,
+      category,
       incident_at: incidentAt,
       incident_location: location,
       narrative,
@@ -215,15 +226,33 @@ export async function updateBlotterEntry(
   if (!incidentAt) fields.incident_at = "Incident date and time are required.";
   if (!location) fields.incident_location = "Location is required.";
   if (!narrative) fields.narrative = "Narrative is required.";
+  if (!category) fields.category = "Category is required.";
   const partyErrors = validateParties(entryType, parties);
   if (partyErrors) Object.assign(fields, partyErrors);
   if (Object.keys(fields).length) return { fields };
 
   const supabase = await createClient();
+  const { data: existing } = await supabase
+    .from("blotter_entries")
+    .select("category")
+    .eq("id", id)
+    .maybeSingle();
+  const { data: categoryRow } = await supabase
+    .from("blotter_categories")
+    .select("code, is_active")
+    .eq("code", category)
+    .maybeSingle();
+  const categoryAllowed =
+    !!categoryRow &&
+    (categoryRow.is_active || categoryRow.code === existing?.category);
+  if (!categoryAllowed) {
+    return { fields: { category: "Select a valid category." } };
+  }
+
   const { error } = await supabase
     .from("blotter_entries")
     .update({
-      category: category || null,
+      category,
       incident_at: incidentAt,
       incident_location: location,
       narrative,

@@ -1,11 +1,6 @@
 export type BlotterType = "formal_complaint" | "record_only";
 export type BlotterStatus =
-  | "open"
-  | "under_mediation"
-  | "settled"
-  | "endorsed"
-  | "dismissed"
-  | "closed";
+  "open" | "under_mediation" | "settled" | "endorsed" | "dismissed" | "closed";
 export type BlotterPartyRole = "complainant" | "respondent" | "witness";
 
 export type BlotterParty = {
@@ -68,10 +63,17 @@ export type BlotterListProps = {
   showArchived: boolean;
 };
 
+export type BlotterCategoryOption = {
+  code: string;
+  name: string;
+  is_active: boolean;
+};
+
 export type BlotterFormProps = {
   action: BlotterAction;
   entry?: BlotterEntryRow;
   parties?: BlotterParty[];
+  categories: BlotterCategoryOption[];
   defaultIncidentAt: string;
   searchResidents: (query: string) => Promise<ResidentSearchResult[]>;
 };
