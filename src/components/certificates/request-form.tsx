@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { CertificateRequestFormProps } from "./types";
 import { Button, FormField, Input, Select } from "@/components/ui/primitives";
@@ -13,7 +13,6 @@ const PURPOSES = [
   "Employment",
   "Other",
 ];
-const input = "w-full rounded-control border p-control text-sm";
 
 export default function CertificateRequestForm({
   residents,
@@ -21,6 +20,8 @@ export default function CertificateRequestForm({
   selectedResidentId,
   returnTo,
   action,
+  onCancel,
+  onDirtyChange,
 }: CertificateRequestFormProps) {
   const defaultType =
     certificateTypes.find((type) => type.code === "indigency") ??
@@ -31,16 +32,26 @@ export default function CertificateRequestForm({
   const [typeId, setTypeId] = useState(defaultType?.id ?? "");
   const [feeAmount, setFeeAmount] = useState(String(defaultType?.fee ?? 0));
   const [purposeChoice, setPurposeChoice] = useState("");
+  const [dirty, setDirty] = useState(false);
   const selectedType = certificateTypes.find((type) => type.id === typeId);
+
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+
+  function markDirty() {
+    setDirty(true);
+  }
 
   function changeType(id: string) {
     setTypeId(id);
     const type = certificateTypes.find((item) => item.id === id);
     setFeeAmount(String(type?.fee ?? 0));
+    markDirty();
   }
 
   return (
-    <form action={action} className="grid max-w-lg gap-4">
+    <form action={action} className="wc-form-stack w-full">
       <Input type="hidden" name="return_to" value={returnTo} />
       {selectedResidentId ? (
         <>
@@ -49,7 +60,7 @@ export default function CertificateRequestForm({
             name="resident_id"
             value={selectedResidentId}
           />
-          <p className="text-sm">
+          <p className="text-base" style={{ color: "var(--ink)" }}>
             Resident:{" "}
             {selectedResident
               ? `${selectedResident.last_name}, ${selectedResident.first_name}`
@@ -57,8 +68,17 @@ export default function CertificateRequestForm({
           </p>
         </>
       ) : (
-        <FormField label="Resident" className="grid gap-1 text-sm">
-          <Select name="resident_id" required defaultValue="" className={input}>
+        <FormField
+          label="Resident"
+          className="grid gap-1 text-base font-medium"
+        >
+          <Select
+            name="resident_id"
+            required
+            defaultValue=""
+            className="wc-select"
+            onChange={markDirty}
+          >
             <option value="" disabled>
               Select a resident
             </option>
@@ -71,13 +91,16 @@ export default function CertificateRequestForm({
         </FormField>
       )}
 
-      <FormField label="Certificate type" className="grid gap-1 text-sm">
+      <FormField
+        label="Certificate type"
+        className="grid gap-1 text-base font-medium"
+      >
         <Select
           name="type_id"
           required
           value={typeId}
           onChange={(event) => changeType(event.target.value)}
-          className={input}
+          className="wc-select"
         >
           {certificateTypes.map((type) => (
             <option key={type.id} value={type.id}>
@@ -87,20 +110,30 @@ export default function CertificateRequestForm({
         </Select>
       </FormField>
       {selectedType?.requires_appearance && (
-        <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <p
+          className="rounded-control px-3 py-3 text-sm"
+          style={{
+            border: "1px solid color-mix(in srgb, var(--accent) 55%, transparent)",
+            background: "var(--accent-muted)",
+            color: "var(--ink)",
+          }}
+        >
           Needs in-person release: the resident must appear at the barangay for
           thumbmark and signature verification. This type cannot be issued
           online.
         </p>
       )}
 
-      <FormField label="Purpose" className="grid gap-1 text-sm">
+      <FormField label="Purpose" className="grid gap-1 text-base font-medium">
         <Select
           name="purpose_choice"
           required
           value={purposeChoice}
-          onChange={(event) => setPurposeChoice(event.target.value)}
-          className={input}
+          onChange={(event) => {
+            setPurposeChoice(event.target.value);
+            markDirty();
+          }}
+          className="wc-select"
         >
           <option value="" disabled>
             Select a purpose
@@ -113,17 +146,21 @@ export default function CertificateRequestForm({
         </Select>
       </FormField>
       {purposeChoice === "Other" && (
-        <FormField label="Specify purpose" className="grid gap-1 text-sm">
+        <FormField
+          label="Specify purpose"
+          className="grid gap-1 text-base font-medium"
+        >
           <Input
             name="purpose_other"
             required
             maxLength={200}
-            className={input}
+            className="wc-field"
+            onChange={markDirty}
           />
         </FormField>
       )}
 
-      <FormField label="Fee" className="grid gap-1 text-sm">
+      <FormField label="Fee" className="grid gap-1 text-base font-medium">
         <Input
           name="fee_amount"
           type="number"
@@ -131,18 +168,31 @@ export default function CertificateRequestForm({
           step="0.01"
           required
           value={feeAmount}
-          onChange={(event) => setFeeAmount(event.target.value)}
-          className={input}
+          onChange={(event) => {
+            setFeeAmount(event.target.value);
+            markDirty();
+          }}
+          className="wc-field"
         />
       </FormField>
 
-      <div className="flex items-center gap-4">
-        <Button className="rounded-control bg-action px-4 py-2 text-sm text-white">
+      <div className="mt-2 flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+        <Button type="submit" className="wc-btn wc-btn-primary wc-btn-row">
           Create request
         </Button>
-        <Link href={returnTo} className="text-sm underline">
-          Cancel
-        </Link>
+        {onCancel ? (
+          <Button
+            type="button"
+            className="wc-btn wc-btn-secondary wc-btn-row"
+            onClick={onCancel}
+          >
+            Cancel
+          </Button>
+        ) : (
+          <Link href={returnTo} className="wc-link-action justify-center sm:justify-start">
+            Cancel
+          </Link>
+        )}
       </div>
     </form>
   );

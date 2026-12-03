@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type CertificateLogRow = {
   id: string;
   type: string | null;
@@ -30,12 +32,43 @@ export type CertificateLogFilters = {
   to?: string;
 };
 
+/** Presentational props for live URL filters (new). */
+export type CertificateLogFiltersProps = {
+  certificateTypes: CertificateLogType[];
+  selectedType: string;
+  selectedStatus: string;
+  from: string;
+  to: string;
+  /** Presentational: e.g. New Certificate button on the toolbar row. */
+  trailing?: ReactNode;
+};
+
+export type CertificateLogCreateForm = {
+  action: (formData: FormData) => Promise<void>;
+  residents: {
+    id: string;
+    first_name: string;
+    last_name: string;
+  }[];
+  certificateTypes: {
+    id: string;
+    name: string;
+    fee: number;
+    code: string;
+    requires_appearance: boolean;
+  }[];
+  returnTo: string;
+  error?: string;
+};
+
 export type CertificateLogViewProps = {
   certificateTypes: CertificateLogType[];
   certificates: CertificateLogRow[];
   role: string | null;
   filters: CertificateLogFilters;
   error?: string;
+  /** Presentational: opens New Certificate modal when provided. */
+  createForm?: CertificateLogCreateForm;
   actions: {
     deleteCertificate: (formData: FormData) => Promise<void>;
     issueCertificate: (formData: FormData) => Promise<void>;
