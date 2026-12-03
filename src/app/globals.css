@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 /*
-  WelfareCheck tokens — Soft UI Evolution + Nature Distilled (ui-ux-pro-max).
-  Keeps designer warm earth palette; improves contrast, depth, and focus.
+  WelfareCheck — Soft UI Evolution + Nature Distilled (ui-ux-pro-max)
+  Warm earth palette from the designer frame. Light-only (no OS dark flip).
 */
 :root {
-  /* Surfaces — Nature Distilled cream / sand */
+  color-scheme: light;
+
   --background: #f5f0e1;
   --foreground: #3f2a1e;
   --surface: #fffdf8;
@@ -15,7 +16,6 @@
   --border: #c4a882;
   --border-strong: #8b6b45;
 
-  /* Accents — warm clay + gold CTA */
   --accent: #e8b15a;
   --accent-hover: #d9a04a;
   --accent-muted: #f0d9a8;
@@ -25,7 +25,6 @@
   --danger-soft: #f5d0d0;
   --focus-ring: #b8843a;
 
-  /* Sector badges */
   --badge-senior: #f3c97a;
   --badge-pwd: #a67c52;
   --badge-solo: #e8d4b8;
@@ -34,7 +33,6 @@
   --badge-ink: #3f2a1e;
   --badge-ink-on-dark: #fff8ee;
 
-  /* Legacy action aliases */
   --action: #e8b15a;
   --action-hover: #d9a04a;
   --action-hover-light: #f0d9a8;
@@ -45,16 +43,16 @@
   --action-border-light: rgb(255 255 255 / 18%);
   --action-subtle-hover: rgb(63 42 30 / 4%);
 
-  /* Soft UI Evolution shadows (multi-layer, clearer than pure neumorphism) */
-  --elev-soft:
-    0 1px 2px rgb(63 42 30 / 6%), 0 4px 12px rgb(63 42 30 / 10%);
-  --elev-raised:
-    0 2px 4px rgb(63 42 30 / 8%), 0 8px 20px rgb(63 42 30 / 14%);
-  --elev-inset: inset 0 1px 2px rgb(63 42 30 / 10%);
+  /* Single-layer shadows — commas in @theme break Tailwind token parsing */
+  --elev-soft: 0 4px 14px rgb(63 42 30 / 0.12);
+  --elev-raised: 0 6px 18px rgb(63 42 30 / 0.16);
+  --elev-inset: inset 0 1px 2px rgb(63 42 30 / 0.1);
 
-  --motion-fast: 150ms;
+  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-pill: 9999px;
+  --touch: 2.75rem;
   --motion: 200ms;
-  --motion-slow: 300ms;
 }
 
 @theme inline {
@@ -101,9 +99,9 @@
   --radius-panel: 1rem;
   --radius-pill: 9999px;
 
-  --shadow-soft: var(--elev-soft);
-  --shadow-raised: var(--elev-raised);
-  --shadow-inset: var(--elev-inset);
+  --shadow-soft: 0 4px 14px rgb(63 42 30 / 0.12);
+  --shadow-raised: 0 6px 18px rgb(63 42 30 / 0.16);
+  --shadow-inset: inset 0 1px 2px rgb(63 42 30 / 0.1);
 
   --spacing-control: 0.625rem;
   --spacing-logo: 100px;
@@ -113,12 +111,361 @@
   --text-code: 0.9em;
 }
 
+html {
+  color-scheme: light;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
   line-height: 1.5;
   font-size: 1rem;
+}
+
+/* Reliable utilities (do not depend on Tailwind generating every token) */
+.wc-panel {
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elev-soft);
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .wc-panel {
+    padding: 1.25rem;
+  }
+}
+
+.wc-table-head {
+  background: var(--surface-header);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.wc-btn {
+  display: inline-flex;
+  min-height: var(--touch);
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: var(--elev-raised);
+  transition:
+    background-color var(--motion) ease,
+    box-shadow var(--motion) ease,
+    transform var(--motion) ease;
+}
+
+.wc-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--elev-raised),
+    0 0 0 3px color-mix(in srgb, var(--focus-ring) 45%, transparent);
+}
+
+.wc-btn:active {
+  transform: scale(0.98);
+}
+
+.wc-btn-primary {
+  background: var(--accent);
+}
+
+.wc-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.wc-btn-secondary {
+  background: var(--surface-header);
+}
+
+.wc-btn-secondary:hover {
+  background: var(--accent-muted);
+}
+
+.wc-field {
+  min-height: var(--touch);
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 0.5rem 0.875rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  box-shadow: var(--elev-soft);
+  outline: none;
+  transition:
+    border-color var(--motion) ease,
+    box-shadow var(--motion) ease;
+}
+
+.wc-field:focus-visible {
+  border-color: var(--border-strong);
+  box-shadow:
+    var(--elev-soft),
+    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+/* Search: icon needs dedicated left padding (Tailwind pl-* loses to .wc-field padding) */
+.wc-field-search {
+  padding-left: 2.75rem;
+}
+
+.wc-search-icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.9rem;
+  z-index: 1;
+  display: flex;
+  width: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--ink-muted);
+}
+
+.wc-search-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Modern select — Soft UI Evolution: 8–10px radius, not pill-shaped */
+.wc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  width: 100%;
+  min-width: 10.5rem;
+  cursor: pointer;
+  border-radius: 0.625rem;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface-muted);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%233f2a1e' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+  background-position: right 0.85rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+  padding: 0.625rem 2.75rem 0.625rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  transition:
+    border-color var(--motion) ease,
+    background-color var(--motion) ease,
+    box-shadow var(--motion) ease;
+}
+
+.wc-select:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface);
+  box-shadow: var(--elev-soft);
+}
+
+.wc-select:focus-visible {
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow:
+    var(--elev-soft),
+    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-select option {
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.wc-badge {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--elev-soft);
+}
+
+.wc-badge-senior {
+  background: var(--badge-senior);
+  color: var(--badge-ink);
+}
+.wc-badge-pwd {
+  background: var(--badge-pwd);
+  color: var(--badge-ink-on-dark);
+}
+.wc-badge-solo {
+  background: var(--badge-solo);
+  color: var(--badge-ink);
+}
+.wc-badge-4ps {
+  background: var(--badge-4ps);
+  color: var(--badge-ink);
+}
+.wc-badge-recheck {
+  background: var(--badge-recheck);
+  color: var(--badge-ink-on-dark);
+}
+.wc-badge-default {
+  background: var(--accent-muted);
+  color: var(--badge-ink);
+}
+
+.wc-link-action {
+  display: inline-flex;
+  min-height: var(--touch);
+  cursor: pointer;
+  align-items: center;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--motion) ease;
+}
+
+.wc-link-action:hover {
+  color: var(--ink-muted);
+}
+
+.wc-link-action:focus-visible {
+  outline: none;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-row:hover {
+  background: color-mix(in srgb, var(--surface-hover) 70%, transparent);
+}
+
+/* Soft UI Evolution modal — portaled to body, fixed header, scrollable body */
+.wc-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgb(63 42 30 / 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wc-modal {
+  position: relative;
+  display: flex;
+  width: min(100%, 36rem);
+  max-height: min(88vh, 46rem);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, white);
+  background: var(--surface);
+  box-shadow:
+    0 4px 6px rgb(63 42 30 / 0.08),
+    0 24px 48px rgb(63 42 30 / 0.22);
+  color: var(--ink);
+}
+
+.wc-modal-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  background: var(--surface);
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.wc-modal-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wc-modal-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.wc-modal-close {
+  display: inline-flex;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--ink-muted);
+  transition:
+    background-color var(--motion) ease,
+    color var(--motion) ease;
+}
+
+.wc-modal-close:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.wc-modal-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-modal-body {
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--surface-muted) 55%, var(--surface));
+}
+
+.wc-modal-body .wc-field,
+.wc-modal-body .wc-select {
+  margin: 0;
+}
+
+.wc-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wc-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--surface-muted);
+}
+
+.wc-fieldset legend {
+  padding: 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

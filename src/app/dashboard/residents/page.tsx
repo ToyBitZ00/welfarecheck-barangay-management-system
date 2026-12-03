@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import {
+  addResident,
   archiveResident,
   deleteResident,
   restoreResident,
@@ -67,7 +68,16 @@ export default async function ResidentsPage({
   if (validSector === "4ps") query = query.eq("is_4ps", true);
   if (validSector === "voter") query = query.eq("is_voter", true);
 
-  const { data: residents, error } = await query;
+  const [{ data: residents, error }, householdsResult] = await Promise.all([
+    query,
+    supabase
+      .from("households")
+      .select("id, household_no, address")
+      .order("household_no"),
+  ]);
+  const canCreate =
+    !!role && ["admin", "secretary", "clerk"].includes(role);
+
   return (
     <ResidentsView
       residents={residents ?? []}
@@ -79,6 +89,15 @@ export default async function ResidentsPage({
       focusSearch={focusSearch}
       returnTo={returnTo}
       actions={{ archiveResident, deleteResident, restoreResident }}
+      createForm={
+        canCreate
+          ? {
+              action: addResident,
+              households: householdsResult.data ?? [],
+              error: householdsResult.error?.message,
+            }
+          : undefined
+      }
       error={error?.message}
     />
   );
