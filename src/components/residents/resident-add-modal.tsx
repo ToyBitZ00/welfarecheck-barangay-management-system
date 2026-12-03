@@ -17,6 +17,13 @@ export default function ResidentAddModal({
   const closeRef = useRef<HTMLButtonElement>(null);
   const [dirty, setDirty] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [openState, setOpenState] = useState(open);
+
+  if (open !== openState) {
+    setOpenState(open);
+    setDirty(false);
+    setConfirmDiscard(false);
+  }
 
   function requestClose() {
     if (dirty) setConfirmDiscard(true);
@@ -30,20 +37,19 @@ export default function ResidentAddModal({
   }
 
   useEffect(() => {
-    if (!open) {
-      setDirty(false);
-      setConfirmDiscard(false);
-      return;
-    }
+    if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        if (confirmDiscard) setConfirmDiscard(false);
-        else requestClose();
+      if (event.key !== "Escape") return;
+      if (confirmDiscard) {
+        setConfirmDiscard(false);
+        return;
       }
+      if (dirty) setConfirmDiscard(true);
+      else onClose();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => {

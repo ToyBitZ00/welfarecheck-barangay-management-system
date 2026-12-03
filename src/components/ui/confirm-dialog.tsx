@@ -1,26 +1,25 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { ConfirmDialogProps } from "./types";
+
+function subscribe() {
+  return () => {};
+}
 
 export function ConfirmDialog({
   children,
   confirmation,
   onClick,
-  type: _type,
   ...props
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const titleId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -47,9 +46,7 @@ export function ConfirmDialog({
     setOpen(false);
   }
 
-  function confirmAction(
-    event: React.MouseEvent<HTMLButtonElement>
-  ) {
+  function confirmAction(event: React.MouseEvent<HTMLButtonElement>) {
     closeDialog();
     onClick?.(event);
     formRef.current?.requestSubmit();
@@ -57,12 +54,7 @@ export function ConfirmDialog({
 
   return (
     <>
-      <button
-        {...props}
-        ref={triggerRef}
-        type="button"
-        onClick={openDialog}
-      >
+      <button {...props} ref={triggerRef} type="button" onClick={openDialog}>
         {children}
       </button>
       {mounted &&
@@ -87,10 +79,7 @@ export function ConfirmDialog({
                   <h2 id={titleId} className="wc-modal-title">
                     Confirm
                   </h2>
-                  <p
-                    id={`${titleId}-desc`}
-                    className="wc-modal-subtitle"
-                  >
+                  <p id={`${titleId}-desc`} className="wc-modal-subtitle">
                     {confirmation}
                   </p>
                 </div>
