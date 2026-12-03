@@ -48,6 +48,13 @@ export type ResidentAction = (
   formData: FormData
 ) => Promise<ResidentActionState>;
 
+/** Server Action shape for updateResident(id, prev, formData). */
+export type ResidentUpdateAction = (
+  id: string,
+  previousState: ResidentActionState,
+  formData: FormData
+) => Promise<ResidentActionState>;
+
 export type ResidentFormPageProps = {
   title: string;
   action: ResidentAction;
@@ -62,6 +69,8 @@ export type ResidentFormProps = {
   resident?: ResidentRecord;
   /** Presentational — when set, Cancel closes instead of navigating. */
   onCancel?: () => void;
+  /** Presentational — parent modals sync dirty state for X / Escape / overlay. */
+  onDirtyChange?: (dirty: boolean) => void;
 };
 
 export type ResidentBadgeVariant =
@@ -85,7 +94,11 @@ export type ResidentRow = {
   last_name: string;
   birthdate: string;
   sex: string | null;
+  civil_status: string | null;
+  purok: string | null;
   contact_no: string | null;
+  pwd_details: string | null;
+  household_id: string | null;
   is_voter: boolean;
   is_pwd: boolean;
   is_solo_parent: boolean;
@@ -124,6 +137,11 @@ export type ResidentsViewProps = {
     households: HouseholdOption[];
     error?: string;
   };
+  /** Presentational — powers Edit Resident modal with existing values. */
+  editForm?: {
+    action: ResidentUpdateAction;
+    households: HouseholdOption[];
+  };
 };
 
 export type ResidentAddModalProps = {
@@ -132,6 +150,14 @@ export type ResidentAddModalProps = {
   action: ResidentAction;
   households: HouseholdOption[];
   error?: string;
+};
+
+export type ResidentEditModalProps = {
+  open: boolean;
+  onClose: () => void;
+  action: ResidentUpdateAction;
+  households: HouseholdOption[];
+  resident: ResidentRecord & { id: string };
 };
 
 export type ResidentDetailViewProps = {

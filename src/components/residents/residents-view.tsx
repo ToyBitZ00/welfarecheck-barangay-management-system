@@ -15,6 +15,7 @@ import {
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import ResidentAddButton from "./resident-add-button";
 import ResidentBadge from "./resident-badge";
+import ResidentEditButton from "./resident-edit-button";
 import ResidentFilters from "./resident-filters";
 import { isSenior } from "./resident-utils";
 import type { ResidentsViewProps } from "./types";
@@ -30,6 +31,7 @@ export default function ResidentsView({
   returnTo,
   actions,
   createForm,
+  editForm,
   error,
 }: ResidentsViewProps) {
   if (error) {
@@ -264,14 +266,41 @@ export default function ResidentsView({
                               New Certificate
                             </Link>
                           )}
-                          {canManage && (
-                            <Link
-                              href={`/dashboard/residents/${resident.id}/edit`}
-                              className="wc-link-action"
-                            >
-                              Edit
-                            </Link>
-                          )}
+                          {canManage &&
+                            (editForm ? (
+                              <ResidentEditButton
+                                action={editForm.action}
+                                households={editForm.households}
+                                resident={{
+                                  id: resident.id,
+                                  first_name: resident.first_name,
+                                  middle_name: resident.middle_name ?? "",
+                                  last_name: resident.last_name,
+                                  birthdate: resident.birthdate,
+                                  sex: resident.sex ?? "",
+                                  civil_status: resident.civil_status ?? "",
+                                  purok: resident.purok ?? "",
+                                  contact_no: resident.contact_no ?? "",
+                                  pwd_details: resident.pwd_details ?? "",
+                                  household_id: resident.household_id ?? "",
+                                  is_voter: resident.is_voter,
+                                  is_pwd: resident.is_pwd,
+                                  is_solo_parent: resident.is_solo_parent,
+                                  solo_parent_child_studying:
+                                    resident.solo_parent_child_studying ??
+                                    false,
+                                  is_4ps: resident.is_4ps,
+                                  status: resident.status,
+                                }}
+                              />
+                            ) : (
+                              <Link
+                                href={`/dashboard/residents/${resident.id}/edit`}
+                                className="wc-link-action"
+                              >
+                                Edit
+                              </Link>
+                            ))}
                           {canManage &&
                             (resident.archived_at ? (
                               <form action={actions.restoreResident}>
