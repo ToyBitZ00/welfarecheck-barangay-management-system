@@ -40,6 +40,7 @@ export default function ResidentForm({
   action,
   households,
   resident,
+  onCancel,
 }: ResidentFormProps) {
   const [state, formAction, pending] = useActionState<ResidentActionState, FormData>(
     action,
@@ -62,18 +63,30 @@ export default function ResidentForm({
     contact_no: resident?.contact_no ?? "",
     household_id: resident?.household_id ?? "",
   });
-  const input = "w-full rounded-control border p-control";
-  const setText = (field: keyof ResidentValues, value: string) =>
-    setValues((current) => ({ ...current, [field]: value }));
-  const setChecked = (field: keyof ResidentValues, checked: boolean) =>
-    setValues((current) => ({ ...current, [field]: checked }));
+  const field = "wc-field";
+  const selectField = "wc-select";
+  const setText = (fieldName: keyof ResidentValues, value: string) =>
+    setValues((current) => ({ ...current, [fieldName]: value }));
+  const setChecked = (fieldName: keyof ResidentValues, checked: boolean) =>
+    setValues((current) => ({ ...current, [fieldName]: checked }));
   const senior = isSenior(values.birthdate);
 
   return (
-    <form action={formAction} className="space-y-3">
-      {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+    <form action={formAction} className="wc-form-stack">
+      {state.error && (
+        <p className="text-base" style={{ color: "var(--danger)" }} role="alert">
+          {state.error}
+        </p>
+      )}
       {state.duplicate && (
-        <div className="rounded border border-amber-500 bg-amber-50 p-3 text-sm text-amber-950">
+        <div
+          className="rounded-control p-3 text-base"
+          style={{
+            border: "1px solid var(--badge-recheck)",
+            background: "var(--accent-muted)",
+            color: "var(--ink)",
+          }}
+        >
           <p>
             A resident with the same name and birthdate already exists:{" "}
             <Link
@@ -88,7 +101,7 @@ export default function ResidentForm({
             name="save_anyway"
             value="true"
             disabled={pending}
-            className="mt-2 rounded-control bg-amber-800 px-3 py-1.5 text-white disabled:opacity-50"
+            className="wc-btn wc-btn-primary mt-2 disabled:opacity-50"
           >
             Save anyway
           </Button>
@@ -100,14 +113,14 @@ export default function ResidentForm({
         required
         value={values.first_name}
         onChange={(event) => setText("first_name", event.target.value)}
-        className={input}
+        className={field}
       />
       <Input
         name="middle_name"
         placeholder="Middle name"
         value={values.middle_name}
         onChange={(event) => setText("middle_name", event.target.value)}
-        className={input}
+        className={field}
       />
       <Input
         name="last_name"
@@ -115,9 +128,9 @@ export default function ResidentForm({
         required
         value={values.last_name}
         onChange={(event) => setText("last_name", event.target.value)}
-        className={input}
+        className={field}
       />
-      <label className="block space-y-1 text-sm">
+      <label className="block space-y-1 text-base">
         <span>Birthdate</span>
         <Input
           name="birthdate"
@@ -125,18 +138,16 @@ export default function ResidentForm({
           required
           value={values.birthdate}
           onChange={(event) => setText("birthdate", event.target.value)}
-          className={input}
+          className={field}
         />
       </label>
-      {senior && (
-        <ResidentBadge label="Senior" />
-      )}
+      {senior && <ResidentBadge label="Senior" variant="senior" />}
       <Select
         name="sex"
         required
         value={values.sex}
         onChange={(event) => setText("sex", event.target.value)}
-        className={input}
+        className={selectField}
       >
         <option value="" disabled>
           Sex
@@ -148,7 +159,7 @@ export default function ResidentForm({
         name="civil_status"
         value={values.civil_status}
         onChange={(event) => setText("civil_status", event.target.value)}
-        className={input}
+        className={selectField}
       >
         <option value="">Civil status</option>
         <option value="single">Single</option>
@@ -161,9 +172,9 @@ export default function ResidentForm({
         placeholder="Purok"
         value={values.purok}
         onChange={(event) => setText("purok", event.target.value)}
-        className={input}
+        className={field}
       />
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-2 text-base">
         <Checkbox
           name="is_voter"
           value="true"
@@ -172,9 +183,9 @@ export default function ResidentForm({
         />
         Registered voter
       </label>
-      <fieldset className="space-y-2 rounded border p-3">
-        <legend className="px-1 text-sm font-medium">Sectors</legend>
-        <label className="flex items-center gap-2 text-sm">
+      <fieldset className="wc-fieldset space-y-2">
+        <legend>Sectors</legend>
+        <label className="flex items-center gap-2 text-base">
           <Checkbox
             name="is_pwd"
             value="true"
@@ -184,18 +195,18 @@ export default function ResidentForm({
           PWD
         </label>
         {values.is_pwd && (
-          <label className="block space-y-1 text-sm">
+          <label className="block space-y-1 text-base">
             <span>PWD details</span>
             <Textarea
               name="pwd_details"
               value={values.pwd_details}
               onChange={(event) => setText("pwd_details", event.target.value)}
-              className={input}
+              className={field}
               rows={3}
             />
           </label>
         )}
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-base">
           <Checkbox
             name="is_solo_parent"
             value="true"
@@ -207,7 +218,7 @@ export default function ResidentForm({
           Solo parent
         </label>
         {values.is_solo_parent && (
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex items-center gap-2 text-base">
             <Checkbox
               name="solo_parent_child_studying"
               value="true"
@@ -222,7 +233,7 @@ export default function ResidentForm({
             Has a child currently studying
           </label>
         )}
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-base">
           <Checkbox
             name="is_4ps"
             value="true"
@@ -233,7 +244,7 @@ export default function ResidentForm({
         </label>
       </fieldset>
       {values.status === "transferred_out" ? (
-        <div className="space-y-1 text-sm">
+        <div className="space-y-1 text-base">
           <p>
             Status: <span className="font-medium">Transferred out</span> (set
             by transfer endorsement)
@@ -248,7 +259,7 @@ export default function ResidentForm({
           name="status"
           value={values.status === "deceased" ? "deceased" : "active"}
           onChange={(event) => setText("status", event.target.value)}
-          className={input}
+          className={selectField}
         >
           <option value="active">Active</option>
           <option value="deceased">Deceased</option>
@@ -263,13 +274,13 @@ export default function ResidentForm({
         title="11 digits, starting with 09"
         value={values.contact_no}
         onChange={(event) => setText("contact_no", event.target.value)}
-        className={input}
+        className={field}
       />
       <Select
         name="household_id"
         value={values.household_id}
         onChange={(event) => setText("household_id", event.target.value)}
-        className={input}
+        className={selectField}
       >
         <option value="">No household</option>
         {households.map((household) => (
@@ -278,16 +289,26 @@ export default function ResidentForm({
           </option>
         ))}
       </Select>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap items-center gap-3 pt-1">
         <Button
           disabled={pending}
-          className="rounded-control bg-action px-4 py-2 text-white disabled:opacity-50"
+          className="wc-btn wc-btn-primary w-auto min-w-[7rem] disabled:opacity-50"
         >
           {pending ? "Saving..." : "Save"}
         </Button>
-        <Link href="/dashboard/residents" className="px-4 py-2 underline">
-          Cancel
-        </Link>
+        {onCancel ? (
+          <Button
+            type="button"
+            onClick={onCancel}
+            className="wc-link-action border-0 bg-transparent px-2"
+          >
+            Cancel
+          </Button>
+        ) : (
+          <Link href="/dashboard/residents" className="wc-link-action px-2">
+            Cancel
+          </Link>
+        )}
       </div>
     </form>
   );

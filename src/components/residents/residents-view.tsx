@@ -13,13 +13,11 @@ import {
   TableRow,
 } from "@/components/ui/primitives";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import ResidentAddButton from "./resident-add-button";
 import ResidentBadge from "./resident-badge";
 import ResidentFilters from "./resident-filters";
 import { isSenior } from "./resident-utils";
 import type { ResidentsViewProps } from "./types";
-
-const actionLinkClassName =
-  "inline-flex min-h-touch cursor-pointer items-center font-normal text-ink underline underline-offset-2 transition-colors duration-200 hover:text-ink-muted focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/40";
 
 export default function ResidentsView({
   residents,
@@ -31,13 +29,19 @@ export default function ResidentsView({
   focusSearch = false,
   returnTo,
   actions,
+  createForm,
   error,
 }: ResidentsViewProps) {
   if (error) {
     return (
       <div
         role="alert"
-        className="rounded-panel border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger shadow-soft"
+        className="rounded-panel px-4 py-3 text-base shadow-soft"
+        style={{
+          border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
+          background: "var(--danger-soft)",
+          color: "var(--danger)",
+        }}
       >
         {error}
       </div>
@@ -51,19 +55,22 @@ export default function ResidentsView({
 
   const canManage =
     !!role && ["admin", "secretary", "clerk"].includes(role);
+  const canTransfer =
+    !!role && ["admin", "secretary"].includes(role);
 
   return (
-    <div className="w-full max-w-full">
+    <div className="w-full max-w-full" style={{ color: "var(--ink)" }}>
       <div className="mb-8 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:items-center lg:gap-x-8 lg:gap-y-0">
         <PageHeader
           title="Residents"
-          titleClassName="font-sans text-4xl font-extrabold leading-none tracking-tight text-ink"
+          titleClassName="font-sans text-4xl font-extrabold leading-none tracking-tight text-[color:var(--ink)]"
         />
         <div className="min-w-0 w-full lg:justify-self-stretch">
           <Suspense
             fallback={
               <div
-                className="flex min-h-touch w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
+                className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
+                style={{ minHeight: "var(--touch)" }}
                 aria-hidden
               />
             }
@@ -78,50 +85,60 @@ export default function ResidentsView({
             />
           </Suspense>
         </div>
-        {canManage && (
+        {(canManage || canTransfer) && (
           <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row lg:w-48 lg:flex-col">
-            {/* Route intentionally unset — Paul will wire transfers. */}
-            <Button
-              type="button"
-              className="inline-flex min-h-touch w-full cursor-pointer items-center justify-center rounded-pill bg-accent px-4 text-sm font-medium text-ink shadow-raised transition-[background-color,box-shadow,transform] duration-200 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/50 active:scale-[0.98]"
-            >
-              Transfer Resident
-            </Button>
-            <Link
-              href="/dashboard/residents/new"
-              className="inline-flex min-h-touch w-full cursor-pointer items-center justify-center rounded-pill bg-surface-header px-4 text-center text-sm font-medium text-ink shadow-raised transition-[background-color,box-shadow,transform] duration-200 hover:bg-accent-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/50 active:scale-[0.98]"
-            >
-              Add Resident
-            </Link>
+            {canTransfer && (
+              <Link
+                href="/dashboard/transfers/new/out"
+                className="wc-btn wc-btn-primary"
+              >
+                Transfer Resident
+              </Link>
+            )}
+            {canManage &&
+              (createForm ? (
+                <ResidentAddButton
+                  action={createForm.action}
+                  households={createForm.households}
+                  error={createForm.error}
+                />
+              ) : (
+                <Link
+                  href="/dashboard/residents/new"
+                  className="wc-btn wc-btn-secondary"
+                >
+                  Add Resident
+                </Link>
+              ))}
           </div>
         )}
       </div>
 
-      <div className="overflow-hidden rounded-panel bg-surface p-4 shadow-soft sm:p-5">
+      <div className="wc-panel">
         {residentRows.length ? (
           <div className="overflow-x-auto">
-            <Table className="w-full min-w-[56rem] border-separate border-spacing-0 text-left text-sm leading-normal text-ink">
+            <Table className="w-full min-w-[56rem] border-separate border-spacing-0 text-left text-base leading-normal">
               <TableHead>
-                <TableRow className="bg-surface-header">
-                  <TableHeaderCell className="rounded-l-panel px-4 py-3 text-sm font-extrabold text-ink first:pl-5">
+                <TableRow className="wc-table-head">
+                  <TableHeaderCell className="rounded-l-panel px-4 py-3 text-base first:pl-5">
                     Name
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-sm font-extrabold text-ink">
+                  <TableHeaderCell className="px-4 py-3 text-base">
                     Birthdate
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-sm font-extrabold text-ink">
+                  <TableHeaderCell className="px-4 py-3 text-base">
                     Sex
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-sm font-extrabold text-ink">
+                  <TableHeaderCell className="px-4 py-3 text-base">
                     Contact
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-sm font-extrabold text-ink">
+                  <TableHeaderCell className="px-4 py-3 text-base">
                     Status
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-sm font-extrabold text-ink">
+                  <TableHeaderCell className="px-4 py-3 text-base">
                     Sector
                   </TableHeaderCell>
-                  <TableHeaderCell className="rounded-r-panel px-4 py-3 text-sm font-extrabold text-ink last:pr-5">
+                  <TableHeaderCell className="rounded-r-panel px-4 py-3 text-base last:pr-5">
                     Actions
                   </TableHeaderCell>
                 </TableRow>
@@ -133,14 +150,17 @@ export default function ResidentsView({
                     !resident.solo_parent_child_studying;
 
                   return (
-                    <TableRow
-                      key={resident.id}
-                      className="transition-colors duration-200 hover:bg-surface-hover/70"
-                    >
-                      <TableCell className="border-b border-border/40 px-4 py-3 first:pl-5">
+                    <TableRow key={resident.id} className="wc-row">
+                      <TableCell
+                        className="px-4 py-3 first:pl-5"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         <Link
                           href={`/dashboard/residents/${resident.id}`}
-                          className="cursor-pointer font-normal text-ink underline decoration-border-strong/50 underline-offset-2 transition-colors duration-200 hover:text-ink-muted focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/40"
+                          className="wc-link-action"
                         >
                           <span className="line-clamp-1">
                             {resident.last_name}, {resident.first_name}
@@ -148,24 +168,57 @@ export default function ResidentsView({
                           </span>
                         </Link>
                       </TableCell>
-                      <TableCell className="border-b border-border/40 px-4 py-3 font-normal whitespace-nowrap">
+                      <TableCell
+                        className="whitespace-nowrap px-4 py-3 font-normal"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         {resident.birthdate}
                       </TableCell>
-                      <TableCell className="border-b border-border/40 px-4 py-3 font-normal">
+                      <TableCell
+                        className="px-4 py-3 font-normal capitalize"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         {resident.sex}
                       </TableCell>
-                      <TableCell className="border-b border-border/40 px-4 py-3 font-normal whitespace-nowrap">
+                      <TableCell
+                        className="whitespace-nowrap px-4 py-3 font-normal"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         {resident.contact_no}
                       </TableCell>
-                      <TableCell className="border-b border-border/40 px-4 py-3 font-normal capitalize">
+                      <TableCell
+                        className="px-4 py-3 font-normal capitalize"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         {resident.status.replace("_", " ")}
                         {resident.archived_at && (
-                          <span className="ml-1 text-ink-muted">
+                          <span
+                            className="ml-1"
+                            style={{ color: "var(--ink-muted)" }}
+                          >
                             (archived)
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="border-b border-border/40 px-4 py-3">
+                      <TableCell
+                        className="px-4 py-3"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         <div className="flex flex-col items-start gap-1">
                           <div className="flex flex-wrap gap-2">
                             {isSenior(resident.birthdate) && (
@@ -195,12 +248,18 @@ export default function ResidentsView({
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="border-b border-border/40 px-4 py-3 last:pr-5">
+                      <TableCell
+                        className="px-4 py-3 last:pr-5"
+                        style={{
+                          borderBottom:
+                            "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        }}
+                      >
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           {canManage && !resident.archived_at && (
                             <Link
                               href={`/dashboard/certificates/new?${new URLSearchParams({ residentId: resident.id, returnTo })}`}
-                              className={actionLinkClassName}
+                              className="wc-link-action"
                             >
                               New Certificate
                             </Link>
@@ -208,7 +267,7 @@ export default function ResidentsView({
                           {canManage && (
                             <Link
                               href={`/dashboard/residents/${resident.id}/edit`}
-                              className={actionLinkClassName}
+                              className="wc-link-action"
                             >
                               Edit
                             </Link>
@@ -221,7 +280,7 @@ export default function ResidentsView({
                                   name="id"
                                   value={resident.id}
                                 />
-                                <Button className={actionLinkClassName}>
+                                <Button className="wc-link-action">
                                   Restore
                                 </Button>
                               </form>
@@ -232,7 +291,7 @@ export default function ResidentsView({
                                   name="id"
                                   value={resident.id}
                                 />
-                                <Button className={actionLinkClassName}>
+                                <Button className="wc-link-action">
                                   Archive
                                 </Button>
                               </form>
@@ -246,7 +305,8 @@ export default function ResidentsView({
                               />
                               <ConfirmDialog
                                 confirmation={`Delete ${resident.first_name} ${resident.last_name}? This cannot be undone.`}
-                                className="inline-flex min-h-touch cursor-pointer items-center font-normal text-danger underline underline-offset-2 transition-colors duration-200 hover:opacity-80 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring/40"
+                                className="wc-link-action"
+                                style={{ color: "var(--danger)" }}
                               >
                                 Delete
                               </ConfirmDialog>
@@ -261,7 +321,7 @@ export default function ResidentsView({
             </Table>
           </div>
         ) : (
-          <EmptyState className="px-4 py-10 text-center text-sm text-ink-muted">
+          <EmptyState className="px-4 py-10 text-center text-base text-[color:var(--ink-muted)]">
             No residents found.
           </EmptyState>
         )}

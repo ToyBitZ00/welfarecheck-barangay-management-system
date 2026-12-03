@@ -60,6 +60,8 @@ export type ResidentFormProps = {
   action: ResidentAction;
   households: HouseholdOption[];
   resident?: ResidentRecord;
+  /** Presentational — when set, Cancel closes instead of navigating. */
+  onCancel?: () => void;
 };
 
 export type ResidentBadgeVariant =
@@ -116,6 +118,20 @@ export type ResidentsViewProps = {
     restoreResident: (formData: FormData) => Promise<void>;
     deleteResident: (formData: FormData) => Promise<void>;
   };
+  /** Presentational — powers Add Resident modal without leaving the list. */
+  createForm?: {
+    action: ResidentAction;
+    households: HouseholdOption[];
+    error?: string;
+  };
+};
+
+export type ResidentAddModalProps = {
+  open: boolean;
+  onClose: () => void;
+  action: ResidentAction;
+  households: HouseholdOption[];
+  error?: string;
 };
 
 export type ResidentDetailViewProps = {
