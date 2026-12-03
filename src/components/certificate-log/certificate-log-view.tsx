@@ -1,11 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   Button,
   Checkbox,
   EmptyState,
   Input,
   PageHeader,
-  Select,
   Table,
   TableBody,
   TableCell,
@@ -13,6 +13,8 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/ui/primitives";
+import CertificateAddButton from "@/components/certificates/certificate-add-button";
+import CertificateLogFilters from "./certificate-log-filters";
 import type {
   CertificateLogRow,
   CertificateLogViewProps,
@@ -68,7 +70,12 @@ function StatusButton({
     <form action={setStatus}>
       <Input type="hidden" name="id" value={id} />
       <Input type="hidden" name="status" value={status} />
-      <Button className="underline">{label}</Button>
+      <Button
+        type="submit"
+        className="wc-link-action border-0 bg-transparent p-0"
+      >
+        {label}
+      </Button>
     </form>
   );
 }
@@ -79,13 +86,22 @@ export default function CertificateLogView({
   role,
   filters,
   actions,
+  createForm,
   error,
 }: CertificateLogViewProps) {
   if (error) {
     return (
-      <p role="alert" className="text-sm text-red-600">
+      <div
+        role="alert"
+        className="rounded-panel px-4 py-3 text-base shadow-soft"
+        style={{
+          border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
+          background: "var(--danger-soft)",
+          color: "var(--danger)",
+        }}
+      >
         {error}
-      </p>
+      </div>
     );
   }
 
@@ -120,256 +136,310 @@ export default function CertificateLogView({
   const canIssue = role === "admin" || role === "secretary";
   const canApprove =
     role === "admin" || role === "secretary" || role === "captain";
-  const input = "rounded-control border p-control text-sm";
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div className="w-full max-w-full" style={{ color: "var(--ink)" }}>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <PageHeader
-          title="Certificate log"
-          titleClassName="text-2xl font-semibold"
-          actions={
-            canCreate && (
-              <Link
-                href="/dashboard/certificates/new"
-                className="rounded-control bg-action px-3 py-2 text-sm text-white"
-              >
-                New Certificate
-              </Link>
-            )
-          }
+          title="Certificate Log"
+          titleClassName="font-sans text-3xl font-extrabold leading-none tracking-tight text-[color:var(--ink)] sm:text-4xl"
         />
-      </div>
-
-      <form method="get" className="mb-4 flex flex-wrap items-end gap-2">
-        <label className="grid gap-1 text-xs">
-          Type
-          <Select name="type" defaultValue={selectedType} className={input}>
-            <option value="">All types</option>
-            {certificateTypes.map((type) => (
-              <option key={type.id} value={type.id}>
-                {type.name}
-              </option>
-            ))}
-          </Select>
-        </label>
-        <label className="grid gap-1 text-xs">
-          Status
-          <Select name="status" defaultValue={selectedStatus} className={input}>
-            <option value="">All statuses</option>
-            {STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </Select>
-        </label>
-        <label className="grid gap-1 text-xs">
-          Issued from
-          <Input
-            type="date"
-            name="from"
-            defaultValue={from}
-            className={input}
-          />
-        </label>
-        <label className="grid gap-1 text-xs">
-          Issued to
-          <Input type="date" name="to" defaultValue={to} className={input} />
-        </label>
-        <Button className="rounded border px-3 py-2 text-sm">Filter</Button>
-        {(selectedType || selectedStatus || from || to) && (
-          <Link
-            href="/dashboard/certificates"
-            className="px-2 py-2 text-sm underline"
+        <div className="pt-6 sm:pt-10">
+          <Suspense
+            fallback={
+              <div
+                className="flex shrink-0 items-center justify-end gap-2"
+                style={{ minHeight: "var(--touch)" }}
+                aria-hidden
+              />
+            }
           >
-            Clear
-          </Link>
-        )}
-      </form>
+            <CertificateLogFilters
+              certificateTypes={certificateTypes}
+              selectedType={selectedType ?? ""}
+              selectedStatus={selectedStatus ?? ""}
+              from={from}
+              to={to}
+              trailing={
+                canCreate ? (
+                  createForm ? (
+                    <CertificateAddButton
+                      action={createForm.action}
+                      residents={createForm.residents}
+                      certificateTypes={createForm.certificateTypes}
+                      returnTo={createForm.returnTo}
+                      error={createForm.error}
+                      className="wc-btn wc-btn-primary"
+                    />
+                  ) : (
+                    <Link
+                      href="/dashboard/certificates/new"
+                      className="wc-btn wc-btn-primary"
+                    >
+                      New Certificate
+                    </Link>
+                  )
+                ) : undefined
+              }
+            />
+          </Suspense>
+        </div>
+      </div>
       {invalidRange && (
-        <p className="mb-3 text-sm text-red-600">
+        <p
+          className="mb-3 text-base"
+          role="alert"
+          style={{ color: "var(--danger)" }}
+        >
           The start date must be on or before the end date.
         </p>
       )}
 
-      <div className="overflow-x-auto">
-        <Table className="w-full text-left text-sm">
-          <TableHead>
-            <TableRow className="border-b">
-              <TableHeaderCell className="p-2">Resident</TableHeaderCell>
-              <TableHeaderCell className="p-2">Type</TableHeaderCell>
-              <TableHeaderCell className="p-2">Purpose</TableHeaderCell>
-              <TableHeaderCell className="p-2">Status</TableHeaderCell>
-              <TableHeaderCell className="p-2">Issued date</TableHeaderCell>
-              <TableHeaderCell className="p-2">Issued by</TableHeaderCell>
-              <TableHeaderCell className="p-2">Prints</TableHeaderCell>
-              <TableHeaderCell className="p-2">Actions</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map((certificate: CertificateLogRow) => {
-              const resident = Array.isArray(certificate.residents)
-                ? certificate.residents[0]
-                : certificate.residents;
-              const joinedName = resident
-                ? `${resident.last_name}, ${resident.first_name}`.trim()
-                : "";
-              const snapshotName =
-                typeof certificate.snapshot?.full_name === "string"
-                  ? certificate.snapshot.full_name.trim()
-                  : "";
-              const isIssued = ["issued", "released"].includes(
-                certificate.status
-              );
-              const residentName = isIssued
-                ? snapshotName || joinedName || "—"
-                : joinedName || "—";
-              const requiresAppearance =
-                certificate.certificate_types?.[0]?.requires_appearance ??
-                false;
-              const appearancePending =
-                requiresAppearance && !certificate.appearance_verified_at;
-              const canVerifyAppearance =
-                !!role &&
-                ["admin", "secretary", "clerk"].includes(role) &&
-                appearancePending &&
-                ["pending", "approved"].includes(certificate.status);
-              const canReprint =
-                !!certificate.snapshot &&
-                ["issued", "released"].includes(certificate.status);
-
-              return (
-                <TableRow key={certificate.id} className="border-b">
-                  <TableCell className="p-2">{residentName}</TableCell>
-                  <TableCell className="p-2">
-                    {certificate.certificate_types?.[0]?.name ??
-                      LEGACY_LABELS[certificate.type ?? ""] ??
-                      certificate.type}
-                  </TableCell>
-                  <TableCell className="p-2">
-                    {certificate.purpose || "—"}
-                  </TableCell>
-                  <TableCell className="p-2">
-                    <span className="capitalize">{certificate.status}</span>
-                    {appearancePending && (
-                      <span className="mt-1 block text-xs font-medium text-amber-800">
-                        Needs in-person release
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="p-2">
-                    {displayDate(certificate.issued_at)}
-                  </TableCell>
-                  <TableCell className="p-2">
-                    {certificate.issued_by_name ||
-                      certificate.profiles?.[0]?.full_name ||
-                      "—"}
-                  </TableCell>
-                  <TableCell className="p-2">
-                    {certificate.print_count ?? 0}
-                  </TableCell>
-                  <TableCell className="p-2">
-                    <div className="flex flex-wrap gap-3">
-                      {certificate.status === "pending" && canApprove && (
-                        <>
-                          <StatusButton
-                            id={certificate.id}
-                            status="approved"
-                            label="Approve"
-                            setStatus={actions.setStatus}
-                          />
-                          {(role === "admin" || role === "secretary") && (
-                            <StatusButton
-                              id={certificate.id}
-                              status="rejected"
-                              label="Reject"
-                              setStatus={actions.setStatus}
-                            />
-                          )}
-                        </>
-                      )}
-                      {certificate.status === "approved" &&
-                        (role === "admin" || role === "secretary") &&
-                        !appearancePending && (
-                          <StatusButton
-                            id={certificate.id}
-                            status="released"
-                            label="Mark released"
-                            setStatus={actions.setStatus}
-                          />
-                        )}
-                      {canIssue &&
-                        ["pending", "approved"].includes(certificate.status) &&
-                        !appearancePending && (
-                          <form action={actions.issueCertificate}>
-                            <Input
-                              type="hidden"
-                              name="id"
-                              value={certificate.id}
-                            />
-                            <Button className="font-medium underline">
-                              Issue
-                            </Button>
-                          </form>
-                        )}
-                      {canVerifyAppearance && (
-                        <form
-                          action={actions.verifyAppearance}
-                          className="grid gap-1"
-                        >
-                          <Input
-                            type="hidden"
-                            name="id"
-                            value={certificate.id}
-                          />
-                          <label className="flex items-start gap-1 text-xs">
-                            <Checkbox
-                              name="confirmed"
-                              required
-                              className="mt-0.5"
-                            />
-                            Resident appeared in person (thumbmark and
-                            signature)
-                          </label>
-                          <Button className="w-fit font-medium underline">
-                            Confirm appearance
-                          </Button>
-                        </form>
-                      )}
-                      {canReprint && (
-                        <Link
-                          href={`/dashboard/certificates/${certificate.id}/print`}
-                          className="underline"
-                        >
-                          Reprint
-                        </Link>
-                      )}
-                      {(role === "admin" || role === "secretary") && (
-                        <form action={actions.deleteCertificate}>
-                          <Input
-                            type="hidden"
-                            name="id"
-                            value={certificate.id}
-                          />
-                          <Button className="text-red-600 underline">
-                            Delete
-                          </Button>
-                        </form>
-                      )}
-                    </div>
-                  </TableCell>
+      <div className="wc-panel">
+        {rows.length ? (
+          <div className="-mx-1 overflow-x-auto overscroll-x-contain px-1 sm:mx-0 sm:px-0">
+            <Table className="w-full min-w-[64rem] border-separate border-spacing-0 text-left text-base leading-normal">
+              <TableHead>
+                <TableRow className="wc-table-head">
+                  <TableHeaderCell className="rounded-l-panel px-4 py-3 text-base first:pl-5">
+                    Resident
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Type
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Purpose
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Status
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Issued date
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Issued by
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Prints
+                  </TableHeaderCell>
+                  <TableHeaderCell className="rounded-r-panel px-4 py-3 text-base last:pr-5">
+                    Actions
+                  </TableHeaderCell>
                 </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+              </TableHead>
+              <TableBody>
+                {rows.map((certificate: CertificateLogRow) => {
+                  const resident = Array.isArray(certificate.residents)
+                    ? certificate.residents[0]
+                    : certificate.residents;
+                  const joinedName = resident
+                    ? `${resident.last_name}, ${resident.first_name}`.trim()
+                    : "";
+                  const snapshotName =
+                    typeof certificate.snapshot?.full_name === "string"
+                      ? certificate.snapshot.full_name.trim()
+                      : "";
+                  const isIssued = ["issued", "released"].includes(
+                    certificate.status
+                  );
+                  const residentName = isIssued
+                    ? snapshotName || joinedName || "—"
+                    : joinedName || "—";
+                  const requiresAppearance =
+                    certificate.certificate_types?.[0]?.requires_appearance ??
+                    false;
+                  const appearancePending =
+                    requiresAppearance && !certificate.appearance_verified_at;
+                  const canVerifyAppearance =
+                    !!role &&
+                    ["admin", "secretary", "clerk"].includes(role) &&
+                    appearancePending &&
+                    ["pending", "approved"].includes(certificate.status);
+                  const canReprint =
+                    !!certificate.snapshot &&
+                    ["issued", "released"].includes(certificate.status);
+                  const cellBorder = {
+                    borderBottom:
+                      "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                  } as const;
+
+                  return (
+                    <TableRow key={certificate.id} className="wc-row">
+                      <TableCell
+                        className="px-4 py-3 first:pl-5 font-normal"
+                        style={cellBorder}
+                      >
+                        {residentName}
+                      </TableCell>
+                      <TableCell
+                        className="px-4 py-3 font-normal"
+                        style={cellBorder}
+                      >
+                        {certificate.certificate_types?.[0]?.name ??
+                          LEGACY_LABELS[certificate.type ?? ""] ??
+                          certificate.type}
+                      </TableCell>
+                      <TableCell
+                        className="px-4 py-3 font-normal"
+                        style={cellBorder}
+                      >
+                        {certificate.purpose || "—"}
+                      </TableCell>
+                      <TableCell
+                        className="px-4 py-3 font-normal"
+                        style={cellBorder}
+                      >
+                        <span className="capitalize">{certificate.status}</span>
+                        {appearancePending && (
+                          <span
+                            className="mt-1 block text-sm font-medium"
+                            style={{ color: "var(--action-hover-dark)" }}
+                          >
+                            Needs in-person release
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell
+                        className="whitespace-nowrap px-4 py-3 font-normal"
+                        style={cellBorder}
+                      >
+                        {displayDate(certificate.issued_at)}
+                      </TableCell>
+                      <TableCell
+                        className="px-4 py-3 font-normal"
+                        style={cellBorder}
+                      >
+                        {certificate.issued_by_name ||
+                          certificate.profiles?.[0]?.full_name ||
+                          "—"}
+                      </TableCell>
+                      <TableCell
+                        className="px-4 py-3 font-normal"
+                        style={cellBorder}
+                      >
+                        {certificate.print_count ?? 0}
+                      </TableCell>
+                      <TableCell
+                        className="px-4 py-3 last:pr-5"
+                        style={cellBorder}
+                      >
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          {certificate.status === "pending" && canApprove && (
+                            <>
+                              <StatusButton
+                                id={certificate.id}
+                                status="approved"
+                                label="Approve"
+                                setStatus={actions.setStatus}
+                              />
+                              {(role === "admin" || role === "secretary") && (
+                                <StatusButton
+                                  id={certificate.id}
+                                  status="rejected"
+                                  label="Reject"
+                                  setStatus={actions.setStatus}
+                                />
+                              )}
+                            </>
+                          )}
+                          {certificate.status === "approved" &&
+                            (role === "admin" || role === "secretary") &&
+                            !appearancePending && (
+                              <StatusButton
+                                id={certificate.id}
+                                status="released"
+                                label="Mark released"
+                                setStatus={actions.setStatus}
+                              />
+                            )}
+                          {canIssue &&
+                            ["pending", "approved"].includes(
+                              certificate.status
+                            ) &&
+                            !appearancePending && (
+                              <form action={actions.issueCertificate}>
+                                <Input
+                                  type="hidden"
+                                  name="id"
+                                  value={certificate.id}
+                                />
+                                <Button
+                                  type="submit"
+                                  className="wc-link-action border-0 bg-transparent p-0"
+                                >
+                                  Issue
+                                </Button>
+                              </form>
+                            )}
+                          {canVerifyAppearance && (
+                            <form
+                              action={actions.verifyAppearance}
+                              className="grid gap-1"
+                            >
+                              <Input
+                                type="hidden"
+                                name="id"
+                                value={certificate.id}
+                              />
+                              <label
+                                className="flex cursor-pointer items-start gap-2 text-sm"
+                                style={{ color: "var(--ink-muted)" }}
+                              >
+                                <Checkbox
+                                  name="confirmed"
+                                  required
+                                  className="mt-0.5 size-4"
+                                  style={{ accentColor: "var(--accent)" }}
+                                />
+                                Resident appeared in person (thumbmark and
+                                signature)
+                              </label>
+                              <Button
+                                type="submit"
+                                className="wc-link-action w-fit border-0 bg-transparent p-0"
+                              >
+                                Confirm appearance
+                              </Button>
+                            </form>
+                          )}
+                          {canReprint && (
+                            <Link
+                              href={`/dashboard/certificates/${certificate.id}/print`}
+                              className="wc-link-action"
+                            >
+                              Reprint
+                            </Link>
+                          )}
+                          {(role === "admin" || role === "secretary") && (
+                            <form action={actions.deleteCertificate}>
+                              <Input
+                                type="hidden"
+                                name="id"
+                                value={certificate.id}
+                              />
+                              <Button
+                                type="submit"
+                                className="wc-link-action border-0 bg-transparent p-0"
+                                style={{ color: "var(--danger)" }}
+                              >
+                                Delete
+                              </Button>
+                            </form>
+                          )}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        ) : (
+          <EmptyState className="px-4 py-10 text-center text-base text-[color:var(--ink-muted)]">
+            No certificates found.
+          </EmptyState>
+        )}
       </div>
-      {!rows.length && (
-        <EmptyState className="mt-4 text-gray-500">
-          No certificates found.
-        </EmptyState>
-      )}
     </div>
   );
 }
