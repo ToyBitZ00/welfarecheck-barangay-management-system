@@ -24,6 +24,7 @@ export type ResidentValues = {
 };
 
 export type ResidentRecord = Partial<ResidentValues> & {
+  id?: string;
   first_name: string;
   last_name: string;
   birthdate: string;
@@ -97,6 +98,7 @@ export type ResidentFiltersProps = {
   sector: string;
   status: string;
   showArchived: boolean;
+  focusSearch?: boolean;
 };
 
 export type ResidentsViewProps = {
@@ -106,6 +108,7 @@ export type ResidentsViewProps = {
   sector: string;
   status: string;
   showArchived: boolean;
+  focusSearch?: boolean;
   returnTo: string;
   error?: string;
   actions: {
@@ -126,9 +129,12 @@ export type ResidentDetailViewProps = {
     civil_status: string | null;
     purok: string | null;
     contact_no: string | null;
+    status: string;
     archived_at: string | null;
     households: { address: string | null }[] | null;
   };
   canCreateCertificate: boolean;
+  canManageTransfers?: boolean;
+  openTransferId?: string | null;
   error?: string;
 };

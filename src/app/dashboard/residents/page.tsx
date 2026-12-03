@@ -17,19 +17,25 @@ export default async function ResidentsPage({
     sector?: string;
     status?: string;
     archived?: string;
+    focus?: string;
   }>;
 }) {
-  const { q, sector, status, archived } = await searchParams;
+  const { q, sector, status, archived, focus } = await searchParams;
   const term = (q ?? "").replace(/[,()%]/g, "").trim();
   const validStatus = statuses.includes(status as (typeof statuses)[number])
     ? status
     : "";
-  const validSector = ["pwd", "solo_parent", "senior", "4ps"].includes(
-    sector ?? ""
-  )
+  const validSector = [
+    "pwd",
+    "solo_parent",
+    "senior",
+    "4ps",
+    "voter",
+  ].includes(sector ?? "")
     ? sector
     : "";
   const showArchived = archived === "true";
+  const focusSearch = focus === "search";
   const returnToParams = new URLSearchParams();
   if (q) returnToParams.set("q", q);
   if (validSector) returnToParams.set("sector", validSector);
@@ -59,6 +65,7 @@ export default async function ResidentsPage({
   if (validSector === "solo_parent")
     query = query.eq("is_solo_parent", true);
   if (validSector === "4ps") query = query.eq("is_4ps", true);
+  if (validSector === "voter") query = query.eq("is_voter", true);
 
   const { data: residents, error } = await query;
   return (
@@ -69,6 +76,7 @@ export default async function ResidentsPage({
       sector={validSector ?? ""}
       status={validStatus ?? ""}
       showArchived={showArchived}
+      focusSearch={focusSearch}
       returnTo={returnTo}
       actions={{ archiveResident, deleteResident, restoreResident }}
       error={error?.message}

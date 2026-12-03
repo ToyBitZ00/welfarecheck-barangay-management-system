@@ -28,6 +28,7 @@ export default function ResidentsView({
   sector,
   status,
   showArchived,
+  focusSearch = false,
   returnTo,
   actions,
   error,
@@ -68,11 +69,12 @@ export default function ResidentsView({
             }
           >
             <ResidentFilters
-              key={query}
+              key={`${query}-${focusSearch}`}
               query={query}
               sector={sector}
               status={status}
               showArchived={showArchived}
+              focusSearch={focusSearch}
             />
           </Suspense>
         </div>

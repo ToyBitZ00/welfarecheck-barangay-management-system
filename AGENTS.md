@@ -15,8 +15,8 @@ Barangay Management System (Philippines). Next.js 16 (App Router, TypeScript, Ta
 ### Structure
 - Routes: `src/app/auth` and `src/app/dashboard` (no parentheses). URLs are `/auth/login` and `/dashboard/...`. Do not rename.
 - Supabase clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server).
-- Migrations: `supabase/migrations/` (numbered, next is 006). Never edit an applied migration; add a new one.
-- Tables: `profiles`, `households`, `residents`, `certificates`, `barangay_settings`.
+- Migrations: `supabase/migrations/` (numbered, next is 012). Never edit an applied migration; add a new one.
+- Tables: `profiles`, `households`, `residents`, `certificates`, `barangay_settings`, `resident_transfers`.
 
 ### Rules
 - Do NOT add `cacheComponents` or `partialPrefetching` to `next.config.ts`. They caused blocking-route errors.
@@ -45,10 +45,9 @@ Keep all responses short. The first line is the answer or the next action. No pr
 ### Done: roles and security
 Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is role-based (migration 004). `profiles` row is auto-created on signup (default `resident`). Role changes are guarded by a DB trigger. `audit_log` is written by triggers only; never insert into it manually. Certificate header edit: admin and secretary only. Hard delete of residents: admin only (everyone else archives). User creation needs `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC`). Always enforce roles in Server Actions too, not only in the UI.
 
-### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006), templates and signatories (007), UI/logic separation refactor
-Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render only from `certificates.snapshot`. Wording lives in `certificate_types.template_body`; signatories in `barangay_officials` and `certificate_type_signatories`. Presentational components in `src/components/**` take props only and may not import Supabase clients or `actions.ts` (enforced by ESLint).
+### Done: roles and security (004), resident sectors (005), Certificate of Indigency (006), templates and signatories (007), blotter (008), dashboard home (009), reports (010), UI/logic separation refactor, transfers (011)
+Hard delete of residents is admin only. Senior status is derived by `isSenior()`, never stored. Reprints render only from `certificates.snapshot`. Blotter: admin and secretary write, captain read, clerk and resident none; status changes only through `add_blotter_update`; narratives never go in URLs, logs or errors. Dashboard stats come from one RPC, `get_dashboard_stats()`. Reports are aggregate-only; submitted `report_submissions.snapshot` is frozen/read-only. Presentational components in `src/components/**` take props only and may not import Supabase clients or `actions.ts` (ESLint enforces this). Transfers: admin and secretary write, captain read, clerk/resident none; status only via `endorse_transfer` / `accept_transfer` / `cancel_transfer`; endorse out sets `transferred_out` and stores `endorsement_snapshot`; print endorsement from snapshot only.
 
 ### Next up
-Paul: Step 5 blotter (formal complaint vs record-only, non-blocking), then dashboard home, reports, transfers, programs/ayuda, public page, appointments. New features use plain UI built from `src/components/ui/`.
-UI developers: implement the designer's finished screens on merged features, one screen per branch and PR. Order: design tokens and shared primitives first, then screens. Print views last.
-Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 008.
+Programs/ayuda, public page, appointments. UI developers implement finished screens in parallel.
+Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 012.
