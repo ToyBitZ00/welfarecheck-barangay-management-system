@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { Checkbox, Input, Select } from "@/components/ui/primitives";
 import type { ResidentFiltersProps } from "./types";
 
+const fieldClassName =
+  "min-h-touch rounded-control border border-border bg-surface px-3 text-sm font-normal text-ink shadow-soft outline-none transition-[border-color,box-shadow] duration-200 focus-visible:border-border-strong focus-visible:ring-2 focus-visible:ring-focus-ring/40";
+
 export default function ResidentFilters({
   query,
   sector,
@@ -93,8 +96,48 @@ export default function ResidentFilters({
             updateFilter("archived", event.target.checked ? "true" : "")
           }
         />
-        Show archived
       </label>
+      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+        <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
+          <span className="sr-only">All Sectors</span>
+          <Select
+            aria-label="Filter by sector"
+            value={sector}
+            onChange={(event) => updateFilter("sector", event.target.value)}
+            className={`${fieldClassName} w-full cursor-pointer sm:min-w-[9rem]`}
+          >
+            <option value="">All Sectors</option>
+            <option value="pwd">PWD</option>
+            <option value="solo_parent">Solo parent</option>
+            <option value="senior">Senior citizen</option>
+            <option value="4ps">4Ps</option>
+          </Select>
+        </label>
+        <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
+          <span className="sr-only">All Statuses</span>
+          <Select
+            aria-label="Filter by status"
+            value={status}
+            onChange={(event) => updateFilter("status", event.target.value)}
+            className={`${fieldClassName} w-full cursor-pointer sm:min-w-[9rem]`}
+          >
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="transferred_out">Transferred out</option>
+            <option value="deceased">Deceased</option>
+          </Select>
+        </label>
+        <label className="flex min-h-touch cursor-pointer items-center gap-2 text-sm font-normal text-ink-muted">
+          <Checkbox
+            checked={showArchived}
+            onChange={(event) =>
+              updateFilter("archived", event.target.checked ? "true" : "")
+            }
+            className="size-4 accent-accent"
+          />
+          Show Archived
+        </label>
+      </div>
     </div>
   );
 }

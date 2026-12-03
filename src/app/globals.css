@@ -1,43 +1,133 @@
 @import "tailwindcss";
 
+/*
+  WelfareCheck tokens — Soft UI Evolution + Nature Distilled (ui-ux-pro-max).
+  Keeps designer warm earth palette; improves contrast, depth, and focus.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surfaces — Nature Distilled cream / sand */
+  --background: #f5f0e1;
+  --foreground: #3f2a1e;
+  --surface: #fffdf8;
+  --surface-muted: #f7f1e8;
+  --surface-header: #d4c4a8;
+  --surface-hover: #f0e6d4;
+  --border: #c4a882;
+  --border-strong: #8b6b45;
+
+  /* Accents — warm clay + gold CTA */
+  --accent: #e8b15a;
+  --accent-hover: #d9a04a;
+  --accent-muted: #f0d9a8;
+  --ink: #3f2a1e;
+  --ink-muted: #5c4336;
+  --danger: #9b2c2c;
+  --danger-soft: #f5d0d0;
+  --focus-ring: #b8843a;
+
+  /* Sector badges */
+  --badge-senior: #f3c97a;
+  --badge-pwd: #a67c52;
+  --badge-solo: #e8d4b8;
+  --badge-4ps: #c9b896;
+  --badge-recheck: #e09a3e;
+  --badge-ink: #3f2a1e;
+  --badge-ink-on-dark: #fff8ee;
+
+  /* Legacy action aliases */
+  --action: #e8b15a;
+  --action-hover: #d9a04a;
+  --action-hover-light: #f0d9a8;
+  --action-hover-dark: #b8843a;
+  --action-subtle: rgb(63 42 30 / 6%);
+  --action-subtle-light: rgb(255 255 255 / 12%);
+  --action-border: rgb(63 42 30 / 12%);
+  --action-border-light: rgb(255 255 255 / 18%);
+  --action-subtle-hover: rgb(63 42 30 / 4%);
+
+  /* Soft UI Evolution shadows (multi-layer, clearer than pure neumorphism) */
+  --elev-soft:
+    0 1px 2px rgb(63 42 30 / 6%), 0 4px 12px rgb(63 42 30 / 10%);
+  --elev-raised:
+    0 2px 4px rgb(63 42 30 / 8%), 0 8px 20px rgb(63 42 30 / 14%);
+  --elev-inset: inset 0 1px 2px rgb(63 42 30 / 10%);
+
+  --motion-fast: 150ms;
+  --motion: 200ms;
+  --motion-slow: 300ms;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-header: var(--surface-header);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus-ring: var(--focus-ring);
+  --color-badge-senior: var(--badge-senior);
+  --color-badge-pwd: var(--badge-pwd);
+  --color-badge-solo: var(--badge-solo);
+  --color-badge-4ps: var(--badge-4ps);
+  --color-badge-recheck: var(--badge-recheck);
+  --color-badge-ink: var(--badge-ink);
+  --color-badge-ink-on-dark: var(--badge-ink-on-dark);
+
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-hover-light: var(--action-hover-light);
+  --color-action-hover-dark: var(--action-hover-dark);
+  --color-action-subtle: var(--action-subtle);
+  --color-action-subtle-light: var(--action-subtle-light);
+  --color-action-border: var(--action-border);
+  --color-action-border-light: var(--action-border-light);
+  --color-action-subtle-hover: var(--action-subtle-hover);
+
+  --font-sans: var(--font-geist-sans), "Segoe UI", Tahoma, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --color-action: #000000;
-  --color-action-hover: #383838;
-  --color-action-hover-light: #cccccc;
-  --color-action-hover-dark: #1a1a1a;
-  --color-action-subtle: rgb(0 0 0 / 6%);
-  --color-action-subtle-light: rgb(255 255 255 / 8%);
-  --color-action-border: rgb(0 0 0 / 8%);
-  --color-action-border-light: rgb(255 255 255 / 14.5%);
-  --color-action-subtle-hover: rgb(0 0 0 / 4%);
-  --font-body: Arial, Helvetica, sans-serif;
-  --radius-control: 0.25rem;
-  --radius-panel: 0.5rem;
-  --spacing-control: 0.5rem;
+  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+
+  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-pill: 9999px;
+
+  --shadow-soft: var(--elev-soft);
+  --shadow-raised: var(--elev-raised);
+  --shadow-inset: var(--elev-inset);
+
+  --spacing-control: 0.625rem;
   --spacing-logo: 100px;
   --spacing-vercel-mark: 14px;
   --spacing-home-action-width: 158px;
+  --spacing-touch: 2.75rem;
   --text-code: 0.9em;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

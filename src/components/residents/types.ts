@@ -62,7 +62,19 @@ export type ResidentFormProps = {
   resident?: ResidentRecord;
 };
 
-export type ResidentBadgeProps = { label: string };
+export type ResidentBadgeVariant =
+  | "senior"
+  | "pwd"
+  | "solo_parent"
+  | "4ps"
+  | "recheck"
+  | "default";
+
+export type ResidentBadgeProps = {
+  label: string;
+  /** Presentational only — sector color from the design. */
+  variant?: ResidentBadgeVariant;
+};
 
 export type ResidentRow = {
   id: string;
