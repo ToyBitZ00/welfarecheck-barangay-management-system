@@ -1,7 +1,5 @@
 import {
-  Button,
   EmptyState,
-  Input,
   PageHeader,
   Table,
   TableBody,
@@ -10,10 +8,9 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/ui/primitives";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import HouseholdAddButton from "./household-add-button";
+import HouseholdDeleteButton from "./household-delete-button";
 import type { HouseholdsViewProps } from "./types";
-
-const input = "rounded-control border p-control text-sm";
 
 export default function HouseholdsView({
   households,
@@ -23,73 +20,124 @@ export default function HouseholdsView({
   deleteHousehold,
 }: HouseholdsViewProps) {
   return (
-    <div>
-      <PageHeader
-        title="Households"
-        titleClassName="mb-4 text-2xl font-semibold"
-      />
-      {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
-      {role !== "captain" && (
-        <form action={addHousehold} className="mb-6 flex flex-wrap gap-2">
-          <Input
-            name="household_no"
-            placeholder="Household no."
-            required
-            className={input}
-          />
-          <Input
-            name="address"
-            placeholder="Address"
-            required
-            className={`${input} w-72`}
-          />
-          <Input name="purok" placeholder="Purok" className={input} />
-          <Button className="rounded-control bg-action px-3 py-2 text-sm text-white">
-            Add household
-          </Button>
-        </form>
-      )}
-      <Table className="w-full text-left text-sm">
-        <TableHead>
-          <TableRow className="border-b">
-            <TableHeaderCell className="p-2">No.</TableHeaderCell>
-            <TableHeaderCell className="p-2">Address</TableHeaderCell>
-            <TableHeaderCell className="p-2">Purok</TableHeaderCell>
-            <TableHeaderCell className="p-2">Members</TableHeaderCell>
-            <TableHeaderCell className="p-2" />
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {households.map((household) => (
-            <TableRow key={household.id} className="border-b">
-              <TableCell className="p-2">{household.household_no}</TableCell>
-              <TableCell className="p-2">{household.address}</TableCell>
-              <TableCell className="p-2">{household.purok}</TableCell>
-              <TableCell className="p-2">
-                {household.residents?.[0]?.count ?? 0}
-              </TableCell>
-              <TableCell className="p-2">
-                {(role === "admin" || role === "secretary") && (
-                  <form action={deleteHousehold}>
-                    <Input type="hidden" name="id" value={household.id} />
-                    <ConfirmDialog
-                      confirmation={`Delete household ${household.household_no}? This cannot be undone.`}
-                      className="text-red-600 underline"
+    <div className="w-full max-w-full" style={{ color: "var(--ink)" }}>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:gap-8">
+        <PageHeader
+          title="Households"
+          titleClassName="font-sans text-3xl font-extrabold leading-none tracking-tight text-[color:var(--ink)] sm:text-4xl"
+        />
+        {role !== "captain" && (
+          <div className="flex w-full shrink-0 sm:w-48">
+            <HouseholdAddButton action={addHousehold} />
+          </div>
+        )}
+      </div>
+      {error ? (
+        <div
+          role="alert"
+          className="mb-6 rounded-panel px-4 py-3 text-base shadow-soft"
+          style={{
+            border:
+              "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
+            background: "var(--danger-soft)",
+            color: "var(--danger)",
+          }}
+        >
+          {error}
+        </div>
+      ) : null}
+
+      <div className="wc-panel">
+        {households.length ? (
+          <div className="overflow-x-auto">
+            <Table className="w-full min-w-[40rem] border-separate border-spacing-0 text-left text-base leading-normal">
+              <TableHead>
+                <TableRow className="wc-table-head">
+                  <TableHeaderCell className="rounded-l-panel px-4 py-3 text-base first:pl-5">
+                    No.
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Address
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Purok
+                  </TableHeaderCell>
+                  <TableHeaderCell className="px-4 py-3 text-base">
+                    Members
+                  </TableHeaderCell>
+                  <TableHeaderCell className="rounded-r-panel px-4 py-3 text-base last:pr-5">
+                    Actions
+                  </TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {households.map((household) => (
+                  <TableRow key={household.id} className="wc-row">
+                    <TableCell
+                      className="px-4 py-3 first:pl-5 font-normal"
+                      style={{
+                        borderBottom:
+                          "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                      }}
                     >
-                      Delete
-                    </ConfirmDialog>
-                  </form>
-                )}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-      {!households.length && (
-        <EmptyState className="mt-4 text-gray-500">
-          No households yet.
-        </EmptyState>
-      )}
+                      {household.household_no}
+                    </TableCell>
+                    <TableCell
+                      className="px-4 py-3 font-normal"
+                      style={{
+                        borderBottom:
+                          "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                      }}
+                    >
+                      {household.address}
+                    </TableCell>
+                    <TableCell
+                      className="px-4 py-3 font-normal"
+                      style={{
+                        borderBottom:
+                          "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                        color: household.purok
+                          ? undefined
+                          : "var(--ink-muted)",
+                      }}
+                    >
+                      {household.purok || "—"}
+                    </TableCell>
+                    <TableCell
+                      className="px-4 py-3 font-normal"
+                      style={{
+                        borderBottom:
+                          "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                      }}
+                    >
+                      {household.residents?.[0]?.count ?? 0}
+                    </TableCell>
+                    <TableCell
+                      className="px-4 py-3 last:pr-5"
+                      style={{
+                        borderBottom:
+                          "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
+                      }}
+                    >
+                      {(role === "admin" || role === "secretary") && (
+                        <HouseholdDeleteButton
+                          action={deleteHousehold}
+                          householdId={household.id}
+                          householdNo={household.household_no}
+                        />
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        ) : (
+          <EmptyState className="px-4 py-10 text-center text-base text-[color:var(--ink-muted)]">
+            No households yet.
+          </EmptyState>
+        )}
+      </div>
     </div>
   );
 }
