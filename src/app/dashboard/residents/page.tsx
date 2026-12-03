@@ -4,6 +4,7 @@ import {
   archiveResident,
   deleteResident,
   restoreResident,
+  updateResident,
 } from "./actions";
 import { getCurrentRole } from "@/lib/auth/roles";
 import ResidentsView from "@/components/residents/residents-view";
@@ -50,7 +51,7 @@ export default async function ResidentsPage({
   let query = supabase
     .from("residents")
     .select(
-      "id, first_name, middle_name, last_name, birthdate, sex, contact_no, is_voter, is_pwd, is_solo_parent, solo_parent_child_studying, is_4ps, status, archived_at"
+      "id, first_name, middle_name, last_name, birthdate, sex, civil_status, purok, contact_no, pwd_details, household_id, is_voter, is_pwd, is_solo_parent, solo_parent_child_studying, is_4ps, status, archived_at"
     )
     .order("last_name")
     .order("first_name");
@@ -95,6 +96,14 @@ export default async function ResidentsPage({
               action: addResident,
               households: householdsResult.data ?? [],
               error: householdsResult.error?.message,
+            }
+          : undefined
+      }
+      editForm={
+        canCreate
+          ? {
+              action: updateResident,
+              households: householdsResult.data ?? [],
             }
           : undefined
       }

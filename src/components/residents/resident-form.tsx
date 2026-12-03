@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 import {
   Button,
   Checkbox,
@@ -15,40 +16,17 @@ import type {
   ResidentValues,
 } from "./types";
 import ResidentBadge from "./resident-badge";
+import ResidentDiscardDialog from "./resident-discard-dialog";
 import { isSenior } from "./resident-utils";
 
-const emptyValues: ResidentValues = {
-  first_name: "",
-  middle_name: "",
-  last_name: "",
-  birthdate: "",
-  sex: "",
-  civil_status: "",
-  purok: "",
-  is_voter: false,
-  is_pwd: false,
-  pwd_details: "",
-  is_solo_parent: false,
-  solo_parent_child_studying: false,
-  is_4ps: false,
-  status: "active",
-  contact_no: "",
-  household_id: "",
-};
-
-export default function ResidentForm({
-  action,
-  households,
-  resident,
-  onCancel,
-}: ResidentFormProps) {
-  const [state, formAction, pending] = useActionState<ResidentActionState, FormData>(
-    action,
-    {}
-  );
-  const [values, setValues] = useState<ResidentValues>({
-    ...emptyValues,
-    ...resident,
+function buildInitialValues(
+  resident: ResidentFormProps["resident"]
+): ResidentValues {
+  return {
+    first_name: resident?.first_name ?? "",
+    middle_name: resident?.middle_name ?? "",
+    last_name: resident?.last_name ?? "",
+    birthdate: resident?.birthdate ?? "",
     sex: resident?.sex ?? "",
     civil_status: resident?.civil_status?.toLowerCase() ?? "",
     purok: resident?.purok ?? "",
@@ -62,16 +40,56 @@ export default function ResidentForm({
     status: resident?.status ?? "active",
     contact_no: resident?.contact_no ?? "",
     household_id: resident?.household_id ?? "",
-  });
+  };
+}
+
+export default function ResidentForm({
+  action,
+  households,
+  resident,
+  onCancel,
+  onDirtyChange,
+}: ResidentFormProps) {
+  const router = useRouter();
+  const [state, formAction, pending] = useActionState<ResidentActionState, FormData>(
+    action,
+    {}
+  );
+  const [values, setValues] = useState<ResidentValues>(() =>
+    buildInitialValues(resident)
+  );
+  const [dirty, setDirty] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const field = "wc-field";
   const selectField = "wc-select";
-  const setText = (fieldName: keyof ResidentValues, value: string) =>
+  const setText = (fieldName: keyof ResidentValues, value: string) => {
+    setDirty(true);
     setValues((current) => ({ ...current, [fieldName]: value }));
-  const setChecked = (fieldName: keyof ResidentValues, checked: boolean) =>
+  };
+  const setChecked = (fieldName: keyof ResidentValues, checked: boolean) => {
+    setDirty(true);
     setValues((current) => ({ ...current, [fieldName]: checked }));
+  };
   const senior = isSenior(values.birthdate);
 
+  function leaveForm() {
+    setDirty(false);
+    setConfirmDiscard(false);
+    if (onCancel) onCancel();
+    else router.push("/dashboard/residents");
+  }
+
+  function requestCancel() {
+    if (dirty) setConfirmDiscard(true);
+    else leaveForm();
+  }
+
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+
   return (
+    <>
     <form action={formAction} className="wc-form-stack">
       {state.error && (
         <p className="text-base" style={{ color: "var(--danger)" }} role="alert">
@@ -289,27 +307,27 @@ export default function ResidentForm({
           </option>
         ))}
       </Select>
-      <div className="flex flex-wrap items-center gap-3 pt-1">
+      <div className="flex flex-row items-center gap-3 pt-1">
         <Button
           disabled={pending}
-          className="wc-btn wc-btn-primary w-auto min-w-[7rem] disabled:opacity-50"
+          className="wc-btn wc-btn-primary wc-btn-row disabled:opacity-50"
         >
           {pending ? "Saving..." : "Save"}
         </Button>
-        {onCancel ? (
-          <Button
-            type="button"
-            onClick={onCancel}
-            className="wc-link-action border-0 bg-transparent px-2"
-          >
-            Cancel
-          </Button>
-        ) : (
-          <Link href="/dashboard/residents" className="wc-link-action px-2">
-            Cancel
-          </Link>
-        )}
+        <Button
+          type="button"
+          onClick={requestCancel}
+          className="wc-btn wc-btn-secondary wc-btn-row"
+        >
+          Cancel
+        </Button>
       </div>
     </form>
+    <ResidentDiscardDialog
+      open={confirmDiscard}
+      onKeepEditing={() => setConfirmDiscard(false)}
+      onDiscard={leaveForm}
+    />
+    </>
   );
 }

@@ -189,6 +189,22 @@ body {
   background: var(--accent-muted);
 }
 
+.wc-btn-danger {
+  background: var(--danger);
+  color: #fff8ee;
+}
+
+.wc-btn-danger:hover {
+  background: color-mix(in srgb, var(--danger) 88%, black);
+}
+
+/* Side-by-side action buttons — overrides default full width */
+.wc-btn-row {
+  width: auto;
+  min-width: 7rem;
+  flex: 1 1 0;
+}
+
 .wc-field {
   min-height: var(--touch);
   width: 100%;
@@ -365,6 +381,11 @@ body {
   -webkit-backdrop-filter: blur(8px);
 }
 
+/* Nested confirm over an open form modal */
+.wc-modal-overlay-nested {
+  z-index: 1100 !important;
+}
+
 .wc-modal {
   position: relative;
   display: flex;
@@ -379,6 +400,11 @@ body {
     0 4px 6px rgb(63 42 30 / 0.08),
     0 24px 48px rgb(63 42 30 / 0.22);
   color: var(--ink);
+}
+
+.wc-modal-confirm {
+  width: min(100%, 26rem);
+  max-height: none;
 }
 
 .wc-modal-header {
