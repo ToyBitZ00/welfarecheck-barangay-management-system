@@ -109,6 +109,10 @@ function buildQuickActions(role: DashboardRole): DashboardQuickAction[] {
         external: true,
       },
       {
+        label: "Appointments",
+        href: "/dashboard/appointments?status=pending",
+      },
+      {
         label: "Find Resident",
         href: "/dashboard/residents?focus=search",
       },
@@ -117,6 +121,10 @@ function buildQuickActions(role: DashboardRole): DashboardQuickAction[] {
   if (role === "clerk") {
     return [
       { label: "New Certificate", href: "/dashboard/certificates/new" },
+      {
+        label: "Appointments",
+        href: "/dashboard/appointments?status=pending",
+      },
       {
         label: "Find Resident",
         href: "/dashboard/residents?focus=search",
@@ -128,6 +136,10 @@ function buildQuickActions(role: DashboardRole): DashboardQuickAction[] {
       {
         label: "Pending approvals",
         href: "/dashboard/certificates?status=pending",
+      },
+      {
+        label: "Appointments",
+        href: "/dashboard/appointments",
       },
     ];
   }

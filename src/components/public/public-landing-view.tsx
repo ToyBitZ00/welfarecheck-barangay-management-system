@@ -29,12 +29,22 @@ export default function PublicLandingView({
             <p className="text-lg font-semibold leading-tight">{name}</p>
             {place ? <p className="text-sm text-stone-600">{place}</p> : null}
           </div>
-          <Link
-            href="/auth/login"
-            className="shrink-0 rounded-md border border-emerald-900/20 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-50"
-          >
-            Staff login
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            {info?.appointments_enabled !== false ? (
+              <Link
+                href="/appointments"
+                className="rounded-md border border-emerald-900/20 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-50"
+              >
+                Request appointment
+              </Link>
+            ) : null}
+            <Link
+              href="/auth/login"
+              className="rounded-md border border-emerald-900/20 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-50"
+            >
+              Staff login
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -46,18 +56,26 @@ export default function PublicLandingView({
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-700">
             {intro}
           </p>
-          {info?.facebook_url ? (
-            <p className="mt-4">
+          <div className="mt-4 flex flex-wrap gap-3">
+            {info?.appointments_enabled !== false ? (
+              <Link
+                href="/appointments"
+                className="inline-flex rounded-md bg-emerald-900 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-950"
+              >
+                Request a document appointment
+              </Link>
+            ) : null}
+            {info?.facebook_url ? (
               <a
                 href={info.facebook_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex text-sm font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
+                className="inline-flex items-center text-sm font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
               >
                 Visit barangay Facebook page
               </a>
-            </p>
-          ) : null}
+            ) : null}
+          </div>
         </section>
 
         <section>
