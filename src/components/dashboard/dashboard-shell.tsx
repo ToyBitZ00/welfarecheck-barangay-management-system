@@ -20,7 +20,10 @@ export default function DashboardShell({
             role === "secretary" ||
             role === "clerk" ||
             role === "captain") && (
-            <Link href="/dashboard/programs">Programs</Link>
+            <>
+              <Link href="/dashboard/appointments">Appointments</Link>
+              <Link href="/dashboard/programs">Programs</Link>
+            </>
           )}
           {(role === "admin" || role === "secretary" || role === "captain") && (
             <>

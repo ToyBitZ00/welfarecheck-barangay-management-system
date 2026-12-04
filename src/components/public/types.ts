@@ -6,6 +6,8 @@ export type PublicBarangayInfo = {
   province: string;
   facebook_url: string | null;
   public_intro: string | null;
+  appointments_enabled?: boolean | null;
+  appointments_note?: string | null;
 };
 
 export type PublicPostImage = {
