@@ -22,10 +22,7 @@ export default function HouseholdsView({
   return (
     <div className="w-full max-w-full" style={{ color: "var(--ink)" }}>
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:gap-8">
-        <PageHeader
-          title="Households"
-          titleClassName="font-sans text-3xl font-extrabold leading-none tracking-tight text-[color:var(--ink)] sm:text-4xl"
-        />
+        <PageHeader title="Households" titleClassName="wc-page-title" />
         {role !== "captain" && (
           <div className="flex w-full shrink-0 sm:w-48">
             <HouseholdAddButton action={addHousehold} />
