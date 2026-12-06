@@ -8,6 +8,15 @@
   color-scheme: light;
 
   --background: #f5f0e1;
+  --login-bg: #f9f0dc;
+  --login-card: #ffffff;
+  --login-green: #1b4d3e;
+  --login-green-mid: #2f6b52;
+  --login-green-deep: #0f3a2e;
+  --login-gold: #e8b15a;
+  --login-field-border: #d4d0c8;
+  --login-seal-size: 480px;
+  --login-seal-opacity: 0.35;
   --foreground: #3f2a1e;
   --surface: #fffdf8;
   --surface-muted: #f7f1e8;
@@ -57,7 +66,12 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-login: var(--login-bg);
+  --color-login-card: var(--login-card);
+  --color-login-green: var(--login-green);
+  --color-login-gold: var(--login-gold);
   --color-foreground: var(--foreground);
+  --spacing-login-seal: var(--login-seal-size);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-surface-header: var(--surface-header);
@@ -121,6 +135,228 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   font-size: 1rem;
+}
+
+/* Login — cream page, corner waves, faded seals (opacity on seal layer only) */
+.wc-login-page {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--login-bg);
+  padding: 1.25rem;
+}
+
+.wc-login-seals {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wc-login-seal {
+  position: absolute;
+  top: 50%;
+  width: var(--login-seal-size);
+  height: auto;
+  max-width: none;
+  opacity: var(--login-seal-opacity);
+}
+
+.wc-login-seal-left {
+  left: 0;
+  transform: translate(-22%, -50%);
+}
+
+.wc-login-seal-right {
+  right: 0;
+  transform: translate(22%, -50%);
+}
+
+.wc-login-corner {
+  position: absolute;
+  z-index: 1;
+  width: min(42vw, 18rem);
+  height: auto;
+  pointer-events: none;
+}
+
+.wc-login-corner-tl {
+  top: 0;
+  left: 0;
+}
+
+.wc-login-corner-br {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.wc-login-back {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1.5px solid var(--login-gold);
+  border-radius: 1.75rem;
+  background: var(--login-card);
+  color: var(--login-green);
+  box-shadow: var(--elev-raised);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0 0.9rem 0 0.7rem;
+  transition:
+    background-color var(--motion) ease,
+    box-shadow var(--motion) ease;
+}
+
+.wc-login-back:hover {
+  background: color-mix(in srgb, var(--login-gold) 18%, var(--login-card));
+  box-shadow: var(--elev-raised);
+}
+
+.wc-login-back:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--elev-soft),
+    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-login-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(100%, 28rem);
+  flex-direction: column;
+  gap: 1.25rem;
+  border: 1.5px solid var(--login-gold);
+  border-radius: 1.75rem;
+  background: var(--login-card);
+  box-shadow: var(--elev-raised);
+  padding: 2.5rem 2rem 2rem;
+}
+
+.wc-login-card .wc-btn-primary {
+  font-weight: 700;
+  color: var(--badge-ink-on-dark);
+}
+
+.wc-login-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--login-green);
+}
+
+.wc-login-field {
+  position: relative;
+}
+
+.wc-login-field-icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.9rem;
+  z-index: 1;
+  display: flex;
+  width: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--ink-muted);
+}
+
+.wc-login-field-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.wc-login-field .wc-field {
+  border-color: var(--login-field-border);
+  background: var(--login-card);
+  padding-left: 2.75rem;
+  box-shadow: none;
+}
+
+.wc-login-field-has-toggle .wc-field {
+  padding-right: 2.75rem;
+}
+
+.wc-login-field-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color var(--motion) ease;
+}
+
+.wc-login-field-toggle:hover {
+  color: var(--ink);
+}
+
+.wc-login-field-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-login-field-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (max-width: 768px) {
+  .wc-login-seal {
+    width: 17.5rem;
+  }
+
+  .wc-login-seal-left {
+    transform: translate(-28%, -50%);
+  }
+
+  .wc-login-seal-right {
+    transform: translate(28%, -50%);
+  }
+
+  .wc-login-corner {
+    width: min(48vw, 12rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .wc-login-seal {
+    width: 13.75rem;
+  }
+
+  .wc-login-seal-right {
+    display: none;
+  }
+
+  .wc-login-corner {
+    width: 9rem;
+  }
 }
 
 /* Reliable utilities (do not depend on Tailwind generating every token) */
