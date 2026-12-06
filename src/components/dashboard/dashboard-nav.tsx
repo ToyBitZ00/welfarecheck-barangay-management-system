@@ -8,6 +8,7 @@ import type { DashboardRole } from "./types";
 type NavItem = {
   href: string;
   label: string;
+  roles: DashboardRole[];
   match?: (pathname: string) => boolean;
 };
 
@@ -16,71 +17,97 @@ type NavSection = {
   items: NavItem[];
 };
 
-function buildNavSections(role: DashboardRole): NavSection[] {
-  const sections: NavSection[] = [
-    {
-      category: "Browse",
-      items: [
-        {
-          href: "/dashboard",
-          label: "Dashboard",
-          match: (p) => p === "/dashboard",
-        },
-      ],
-    },
-    {
-      category: "Records",
-      items: [
-        { href: "/dashboard/residents", label: "Residents" },
-        { href: "/dashboard/households", label: "Households" },
-        { href: "/dashboard/certificates", label: "Certificates" },
-      ],
-    },
-  ];
+const ALL_STAFF: DashboardRole[] = [
+  "admin",
+  "secretary",
+  "clerk",
+  "captain",
+];
+const OPS_STAFF: DashboardRole[] = ["admin", "secretary", "captain"];
+const SETTINGS_STAFF: DashboardRole[] = ["admin", "secretary"];
 
-  if (
-    role === "admin" ||
-    role === "secretary" ||
-    role === "clerk" ||
-    role === "captain"
-  ) {
-    sections.push({
-      category: "Services",
-      items: [
-        { href: "/dashboard/appointments", label: "Appointments" },
-        { href: "/dashboard/programs", label: "Programs" },
-      ],
-    });
-  }
+/** Shared nav definition — same for every role; items filtered by `roles`. */
+const NAV_SECTIONS: NavSection[] = [
+  {
+    category: "Main",
+    items: [
+      {
+        href: "/dashboard",
+        label: "Dashboard",
+        roles: ALL_STAFF,
+        match: (p) => p === "/dashboard",
+      },
+    ],
+  },
+  {
+    category: "Records",
+    items: [
+      { href: "/dashboard/residents", label: "Residents", roles: ALL_STAFF },
+      { href: "/dashboard/households", label: "Households", roles: ALL_STAFF },
+      {
+        href: "/dashboard/transfers",
+        label: "Transfers",
+        roles: OPS_STAFF,
+      },
+      { href: "/dashboard/blotter", label: "Blotter", roles: OPS_STAFF },
+    ],
+  },
+  {
+    category: "Services",
+    items: [
+      {
+        href: "/dashboard/certificates",
+        label: "Certificates",
+        roles: ALL_STAFF,
+      },
+      {
+        href: "/dashboard/appointments",
+        label: "Appointments",
+        roles: ALL_STAFF,
+      },
+      { href: "/dashboard/programs", label: "Programs", roles: ALL_STAFF },
+    ],
+  },
+  {
+    category: "Reports",
+    items: [
+      { href: "/dashboard/reports", label: "Reports", roles: OPS_STAFF },
+    ],
+  },
+  {
+    category: "Settings",
+    items: [
+      {
+        href: "/dashboard/settings/templates",
+        label: "Templates",
+        roles: SETTINGS_STAFF,
+      },
+      {
+        href: "/dashboard/settings/officials",
+        label: "Officials",
+        roles: SETTINGS_STAFF,
+      },
+      {
+        href: "/dashboard/settings/blotter-categories",
+        label: "Blotter categories",
+        roles: SETTINGS_STAFF,
+      },
+      { href: "/dashboard/users", label: "Users", roles: SETTINGS_STAFF },
+      {
+        href: "/dashboard/public",
+        label: "Public page",
+        // Same access as before the move (ops staff, including captain)
+        roles: OPS_STAFF,
+      },
+    ],
+  },
+];
 
-  if (role === "admin" || role === "secretary" || role === "captain") {
-    sections.push({
-      category: "Operations",
-      items: [
-        { href: "/dashboard/blotter", label: "Blotter" },
-        { href: "/dashboard/transfers", label: "Transfers" },
-        { href: "/dashboard/reports", label: "Reports" },
-        { href: "/dashboard/public", label: "Public page" },
-      ],
-    });
-  }
-
-  if (role === "admin" || role === "secretary") {
-    sections.push({
-      category: "Settings",
-      items: [
-        { href: "/dashboard/settings/templates", label: "Templates" },
-        { href: "/dashboard/settings/officials", label: "Officials" },
-        {
-          href: "/dashboard/settings/blotter-categories",
-          label: "Blotter categories",
-        },
-        { href: "/dashboard/users", label: "Users" },
-      ],
-    });
-  }
-
-  return sections;
+function sectionsForRole(role: DashboardRole): NavSection[] {
+  return NAV_SECTIONS.map((section) => ({
+    category: section.category,
+    items: section.items.filter((item) => item.roles.includes(role)),
+  })).filter((section) => section.items.length > 0);
 }
 
 function isActive(pathname: string, item: NavItem) {
@@ -90,7 +117,7 @@ function isActive(pathname: string, item: NavItem) {
 
 export default function DashboardNav({ role }: { role: DashboardRole }) {
   const pathname = usePathname();
-  const sections = buildNavSections(role);
+  const sections = sectionsForRole(role);
 
   return (
     <nav className="wc-dash-nav" aria-label="Dashboard">

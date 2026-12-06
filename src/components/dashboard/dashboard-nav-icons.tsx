@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const s = {
   stroke: "currentColor",
-  strokeWidth: 2.05,
+  strokeWidth: 1.35,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   fill: "none",
