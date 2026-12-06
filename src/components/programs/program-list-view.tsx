@@ -22,47 +22,49 @@ export default function ProgramListView({
   types,
   canWrite,
 }: ProgramListProps) {
-  const input = "rounded-control border p-control text-sm";
-
   return (
-    <div>
-      <PageHeader
-        title="Programs"
-        titleClassName="text-2xl font-semibold"
-        actions={
-          canWrite ? (
+    <div className="wc-page">
+      <div className="wc-page-header">
+        <div>
+          <PageHeader title="Programs" titleClassName="wc-page-title" />
+          <p className="wc-page-subtitle">
+            Ayuda and barangay program enrollments.
+          </p>
+        </div>
+        {canWrite ? (
+          <div className="wc-page-actions">
             <Link
               href="/dashboard/programs/new"
-              className="rounded-control bg-action px-3 py-2 text-sm text-white"
+              className="wc-btn wc-btn-ink wc-btn-row"
             >
-              New program
+              + New program
             </Link>
-          ) : undefined
-        }
-      />
+          </div>
+        ) : null}
+      </div>
 
-      <form method="get" className="my-4 flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-sm">
+      <form method="get" className="wc-filter-bar">
+        <label>
           Search
           <Input
             name="q"
             defaultValue={query}
             placeholder="Title"
-            className={input}
+            className="wc-field"
           />
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           Status
-          <Select name="status" defaultValue={status} className={input}>
+          <Select name="status" defaultValue={status} className="wc-select">
             <option value="">All</option>
             <option value="draft">Draft</option>
             <option value="active">Active</option>
             <option value="closed">Closed</option>
           </Select>
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           Type
-          <Select name="type_id" defaultValue={typeId} className={input}>
+          <Select name="type_id" defaultValue={typeId} className="wc-select">
             <option value="">All</option>
             {types.map((type) => (
               <option key={type.id} value={type.id}>
@@ -71,57 +73,54 @@ export default function ProgramListView({
             ))}
           </Select>
         </label>
-        <button
-          type="submit"
-          className="rounded-control border px-3 py-2 text-sm"
-        >
+        <button type="submit" className="wc-btn wc-btn-secondary wc-btn-row">
           Filter
         </button>
       </form>
 
       {!programs.length ? (
-        <EmptyState className="text-sm text-gray-600">
+        <EmptyState className="wc-dash-empty-panel">
           No programs match these filters.
         </EmptyState>
       ) : (
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>Title</TableHeaderCell>
-              <TableHeaderCell>Type</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Source</TableHeaderCell>
-              <TableHeaderCell>Members</TableHeaderCell>
-              <TableHeaderCell>Dates</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {programs.map((program) => (
-              <TableRow key={program.id}>
-                <TableCell>
-                  <Link
-                    href={`/dashboard/programs/${program.id}`}
-                    className="underline"
-                  >
-                    {program.title}
-                  </Link>
-                </TableCell>
-                <TableCell>
-                  {program.program_type?.name ?? "—"}
-                </TableCell>
-                <TableCell>
-                  <ProgramStatusBadge status={program.status} />
-                </TableCell>
-                <TableCell className="capitalize">{program.source}</TableCell>
-                <TableCell>{program.member_count ?? 0}</TableCell>
-                <TableCell className="text-sm text-gray-600">
-                  {program.starts_on || "—"}
-                  {program.ends_on ? ` → ${program.ends_on}` : ""}
-                </TableCell>
+        <div className="wc-dash-table-wrap">
+          <Table className="wc-dash-table">
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>Title</TableHeaderCell>
+                <TableHeaderCell>Type</TableHeaderCell>
+                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>Source</TableHeaderCell>
+                <TableHeaderCell>Members</TableHeaderCell>
+                <TableHeaderCell>Dates</TableHeaderCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {programs.map((program) => (
+                <TableRow key={program.id}>
+                  <TableCell>
+                    <Link
+                      href={`/dashboard/programs/${program.id}`}
+                      className="wc-dash-row-link"
+                    >
+                      {program.title}
+                    </Link>
+                  </TableCell>
+                  <TableCell>{program.program_type?.name ?? "—"}</TableCell>
+                  <TableCell>
+                    <ProgramStatusBadge status={program.status} />
+                  </TableCell>
+                  <TableCell className="capitalize">{program.source}</TableCell>
+                  <TableCell>{program.member_count ?? 0}</TableCell>
+                  <TableCell className="text-ink-muted">
+                    {program.starts_on || "—"}
+                    {program.ends_on ? ` → ${program.ends_on}` : ""}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   );

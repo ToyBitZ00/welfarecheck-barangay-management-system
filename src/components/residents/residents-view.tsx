@@ -63,10 +63,7 @@ export default function ResidentsView({
   return (
     <div className="w-full max-w-full" style={{ color: "var(--ink)" }}>
       <div className="mb-8 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:items-center lg:gap-x-8 lg:gap-y-0">
-        <PageHeader
-          title="Residents"
-          titleClassName="font-sans text-4xl font-extrabold leading-none tracking-tight text-[color:var(--ink)]"
-        />
+        <PageHeader title="Residents" titleClassName="wc-page-title" />
         <div className="min-w-0 w-full lg:justify-self-stretch">
           <Suspense
             fallback={

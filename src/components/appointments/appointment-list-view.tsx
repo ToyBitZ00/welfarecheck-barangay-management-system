@@ -34,28 +34,30 @@ export default function AppointmentListView({
   dateFrom,
   dateTo,
 }: AppointmentListProps) {
-  const input = "rounded-control border p-control text-sm";
-
   return (
-    <div>
-      <PageHeader
-        title="Appointments"
-        titleClassName="text-2xl font-semibold"
-      />
+    <div className="wc-page">
+      <div className="wc-page-header">
+        <div>
+          <PageHeader title="Appointments" titleClassName="wc-page-title" />
+          <p className="wc-page-subtitle">
+            Requested visits and document appointments.
+          </p>
+        </div>
+      </div>
 
-      <form method="get" className="my-4 flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-sm">
+      <form method="get" className="wc-filter-bar">
+        <label>
           Search
           <Input
             name="q"
             defaultValue={query}
             placeholder="Requester or document"
-            className={input}
+            className="wc-field"
           />
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           Status
-          <Select name="status" defaultValue={status} className={input}>
+          <Select name="status" defaultValue={status} className="wc-select">
             <option value="">All</option>
             <option value="pending">Pending</option>
             <option value="confirmed">Confirmed</option>
@@ -64,78 +66,77 @@ export default function AppointmentListView({
             <option value="no_show">No-show</option>
           </Select>
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           From
           <Input
             name="from"
             type="date"
             defaultValue={dateFrom}
-            className={input}
+            className="wc-field"
           />
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           To
           <Input
             name="to"
             type="date"
             defaultValue={dateTo}
-            className={input}
+            className="wc-field"
           />
         </label>
-        <button
-          type="submit"
-          className="rounded-control border px-3 py-2 text-sm"
-        >
+        <button type="submit" className="wc-btn wc-btn-secondary wc-btn-row">
           Filter
         </button>
       </form>
 
       {!appointments.length ? (
-        <EmptyState className="text-sm text-gray-600">
+        <EmptyState className="wc-dash-empty-panel">
           No appointments match these filters.
         </EmptyState>
       ) : (
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>Requester</TableHeaderCell>
-              <TableHeaderCell>Document</TableHeaderCell>
-              <TableHeaderCell>Preferred</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Scheduled</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {appointments.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell>
-                  <Link
-                    href={`/dashboard/appointments/${row.id}`}
-                    className="underline"
-                  >
-                    {row.requester_name}
-                  </Link>
-                </TableCell>
-                <TableCell>{documentLabel(row)}</TableCell>
-                <TableCell>
-                  {row.preferred_date} · {timeLabel(row.preferred_time)}
-                </TableCell>
-                <TableCell>
-                  <AppointmentStatusBadge status={row.status} />
-                </TableCell>
-                <TableCell>
-                  {row.scheduled_at
-                    ? new Intl.DateTimeFormat("en-PH", {
-                        timeZone: "Asia/Manila",
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                      }).format(new Date(row.scheduled_at))
-                    : "—"}
-                </TableCell>
+        <div className="wc-dash-table-wrap">
+          <Table className="wc-dash-table">
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>Requester</TableHeaderCell>
+                <TableHeaderCell>Document</TableHeaderCell>
+                <TableHeaderCell>Preferred</TableHeaderCell>
+                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>Scheduled</TableHeaderCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {appointments.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell>
+                    <Link
+                      href={`/dashboard/appointments/${row.id}`}
+                      className="wc-dash-row-link"
+                    >
+                      {row.requester_name}
+                    </Link>
+                  </TableCell>
+                  <TableCell>{documentLabel(row)}</TableCell>
+                  <TableCell>
+                    {row.preferred_date} · {timeLabel(row.preferred_time)}
+                  </TableCell>
+                  <TableCell>
+                    <AppointmentStatusBadge status={row.status} />
+                  </TableCell>
+                  <TableCell>
+                    {row.scheduled_at
+                      ? new Intl.DateTimeFormat("en-PH", {
+                          timeZone: "Asia/Manila",
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        }).format(new Date(row.scheduled_at))
+                      : "—"}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   );

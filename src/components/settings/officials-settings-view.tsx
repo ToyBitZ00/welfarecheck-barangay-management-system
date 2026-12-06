@@ -6,23 +6,27 @@ export default function OfficialsSettingsView(
   props: OfficialsSettingsViewProps
 ) {
   return (
-    <div className="mx-auto max-w-4xl">
-      <PageHeader
-        title="Officials and signatories"
-        titleClassName="mb-2 text-2xl font-semibold"
-      />
-      <p className="mb-5 text-sm text-gray-600">
-        Update official names and status, then configure each certificate&apos;s
-        ordered signatory positions.
-      </p>
+    <div className="wc-page">
+      <div className="wc-page-header">
+        <div>
+          <PageHeader
+            title="Officials and signatories"
+            titleClassName="wc-page-title"
+          />
+          <p className="wc-page-subtitle">
+            Update official names and status, then configure each
+            certificate&apos;s ordered signatory positions.
+          </p>
+        </div>
+      </div>
       {props.error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {props.error}
         </p>
       ) : props.officials.length || props.certificateTypes.length ? (
         <OfficialsEditor {...props} />
       ) : (
-        <EmptyState className="text-gray-500">
+        <EmptyState className="wc-dash-empty-panel">
           No officials or certificate types found.
         </EmptyState>
       )}

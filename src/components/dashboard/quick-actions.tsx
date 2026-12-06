@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { DashboardQuickAction } from "./types";
 
+function isPrimaryAction(label: string) {
+  return label.startsWith("New ");
+}
+
 export default function QuickActions({
   actions,
 }: {
@@ -9,22 +13,28 @@ export default function QuickActions({
   if (!actions.length) return null;
 
   return (
-    <section>
-      <h2 className="mb-2 text-lg font-semibold">Quick actions</h2>
-      <ul className="flex flex-wrap gap-2">
-        {actions.map((action) => (
-          <li key={action.label}>
-            <Link
-              href={action.href}
-              target={action.external ? "_blank" : undefined}
-              rel={action.external ? "noreferrer" : undefined}
-              className="inline-block rounded-control border px-3 py-2 text-sm hover:bg-gray-50"
-            >
-              {action.label}
-              {action.external ? " ↗" : ""}
-            </Link>
-          </li>
-        ))}
+    <section className="wc-dash-section">
+      <h2 className="wc-dash-section-title">Quick actions</h2>
+      <ul className="wc-quick-actions">
+        {actions.map((action) => {
+          const primary = isPrimaryAction(action.label);
+          return (
+            <li key={action.label}>
+              <Link
+                href={action.href}
+                target={action.external ? "_blank" : undefined}
+                rel={action.external ? "noreferrer" : undefined}
+                className={
+                  primary ? "wc-quick-btn wc-quick-btn-primary" : "wc-quick-btn"
+                }
+              >
+                {primary && <span aria-hidden="true">+</span>}
+                {action.label}
+                {action.external ? " ↗" : ""}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
