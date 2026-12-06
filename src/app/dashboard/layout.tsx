@@ -17,5 +17,20 @@ export default async function DashboardLayout({
   const role = await getCurrentRole();
   if (!role || role === "resident") redirect("/auth/login");
 
-  return <DashboardShell role={role} logout={logout}>{children}</DashboardShell>;
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const userName =
+    profile?.full_name?.trim() ||
+    user.email?.split("@")[0] ||
+    "Staff user";
+
+  return (
+    <DashboardShell role={role} logout={logout} userName={userName}>
+      {children}
+    </DashboardShell>
+  );
 }

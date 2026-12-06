@@ -9,6 +9,10 @@ export type DashboardShellProps = {
   children: React.ReactNode;
   role: DashboardRole;
   logout: () => Promise<void>;
+  /** Display name for the glass sidebar footer (optional). */
+  userName?: string;
+  /** Optional badge counts keyed by nav href (e.g. pending certs). */
+  navBadges?: Record<string, number>;
 };
 
 export type DashboardStats = {

@@ -26,7 +26,6 @@ const ALL_STAFF: DashboardRole[] = [
 const OPS_STAFF: DashboardRole[] = ["admin", "secretary", "captain"];
 const SETTINGS_STAFF: DashboardRole[] = ["admin", "secretary"];
 
-/** Shared nav definition — same for every role; items filtered by `roles`. */
 const NAV_SECTIONS: NavSection[] = [
   {
     category: "Main",
@@ -44,11 +43,7 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/dashboard/residents", label: "Residents", roles: ALL_STAFF },
       { href: "/dashboard/households", label: "Households", roles: ALL_STAFF },
-      {
-        href: "/dashboard/transfers",
-        label: "Transfers",
-        roles: OPS_STAFF,
-      },
+      { href: "/dashboard/transfers", label: "Transfers", roles: OPS_STAFF },
       { href: "/dashboard/blotter", label: "Blotter", roles: OPS_STAFF },
     ],
   },
@@ -96,7 +91,6 @@ const NAV_SECTIONS: NavSection[] = [
       {
         href: "/dashboard/public",
         label: "Public page",
-        // Same access as before the move (ops staff, including captain)
         roles: OPS_STAFF,
       },
     ],
@@ -115,35 +109,56 @@ function isActive(pathname: string, item: NavItem) {
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
-export default function DashboardNav({ role }: { role: DashboardRole }) {
+export default function DashboardNav({
+  role,
+  navBadges,
+  onNavigate,
+}: {
+  role: DashboardRole;
+  navBadges?: Record<string, number>;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
   const sections = sectionsForRole(role);
 
   return (
-    <nav className="wc-dash-nav" aria-label="Dashboard">
-      {sections.map((section) => (
-        <div key={section.category} className="wc-dash-nav-section">
-          <p className="wc-dash-nav-category">{section.category}</p>
-          <ul className="wc-dash-nav-list">
+    <nav className="wc-glass-nav" aria-label="Dashboard">
+      {sections.map((section, sectionIndex) => (
+        <div key={section.category} className="wc-glass-nav-section">
+          {sectionIndex > 0 ? (
+            <div className="wc-glass-nav-divider" aria-hidden="true" />
+          ) : null}
+          <p className="wc-glass-nav-category">{section.category}</p>
+          <ul className="wc-glass-nav-list">
             {section.items.map((item) => {
               const active = isActive(pathname, item);
+              const badge = navBadges?.[item.href];
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     className={
                       active
-                        ? "wc-dash-nav-link wc-dash-nav-link-active"
-                        : "wc-dash-nav-link"
+                        ? "wc-glass-nav-link wc-glass-nav-link-active"
+                        : "wc-glass-nav-link"
                     }
                     aria-label={item.label}
+                    title={item.label}
                     aria-current={active ? "page" : undefined}
-                    onClick={(e) => {
-                      (e.currentTarget as HTMLElement).blur();
-                    }}
+                    onClick={() => onNavigate?.()}
                   >
-                    {iconForLabel(item.label)}
-                    <span className="wc-dash-nav-label">{item.label}</span>
+                    <span className="wc-glass-nav-icon">
+                      {iconForLabel(item.label)}
+                      {typeof badge === "number" && badge > 0 ? (
+                        <span className="wc-glass-nav-badge" aria-hidden="true">
+                          {badge > 99 ? "99+" : badge}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="wc-glass-nav-label">{item.label}</span>
+                    <span className="wc-glass-tooltip" role="tooltip">
+                      {item.label}
+                    </span>
                   </Link>
                 </li>
               );
