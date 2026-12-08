@@ -10,6 +10,7 @@ import {
   renderCertificateTemplate,
   type CertificateValues,
 } from "@/lib/certificates/templates";
+import "./template-settings.css";
 
 const SAMPLE_VALUES: CertificateValues = {
   full_name: "Juan Dela Cruz",
@@ -24,18 +25,13 @@ const SAMPLE_VALUES: CertificateValues = {
   barangay: "Buga",
 };
 
-const input = "w-full rounded-control border p-control text-sm";
-
 export default function TemplateEditor({
   certificateTypes,
   saveCertificateType,
 }: TemplateEditorProps) {
   const [values, setValues] = useState<Record<string, string>>(
     Object.fromEntries(
-      certificateTypes.map((type) => [
-        type.id,
-        type.template_body ?? "",
-      ])
+      certificateTypes.map((type) => [type.id, type.template_body ?? ""])
     )
   );
   const [titles, setTitles] = useState<Record<string, string>>(
@@ -45,7 +41,7 @@ export default function TemplateEditor({
   );
 
   return (
-    <div className="grid gap-5">
+    <div className="wc-template-list">
       {certificateTypes.map((type) => {
         const body = values[type.id] ?? "";
         const unknown = findUnknownPlaceholders(body);
@@ -60,24 +56,22 @@ export default function TemplateEditor({
           <form
             action={saveCertificateType}
             key={type.id}
-            className="grid gap-4 rounded border p-4"
+            className="wc-template-card"
           >
             <Input type="hidden" name="id" value={type.id} />
-            <div className="flex flex-wrap items-start justify-between gap-2">
+
+            <div className="wc-template-card-head">
               <div>
-                <h2 className="font-semibold">{type.name}</h2>
-                <p className="text-xs text-gray-500">{type.code}</p>
+                <h2 className="wc-template-card-title">{type.name}</h2>
+                <p className="wc-template-card-code">{type.code}</p>
               </div>
-              <label className="flex items-center gap-2 text-sm">
-                <Checkbox
-                  name="is_active"
-                  defaultChecked={type.is_active}
-                />
+              <label className="wc-template-active">
+                <Checkbox name="is_active" defaultChecked={type.is_active} />
                 Active
               </label>
             </div>
 
-            <label className="grid gap-1 text-sm">
+            <label className="wc-template-field">
               Certificate title
               <Input
                 name="title"
@@ -90,17 +84,17 @@ export default function TemplateEditor({
                     [type.id]: event.target.value,
                   }))
                 }
-                className={input}
+                className="wc-field"
               />
             </label>
 
-            <label className="grid gap-1 text-sm">
+            <label className="wc-template-field">
               Wording
               <Textarea
                 name="template_body"
                 required
                 maxLength={10000}
-                rows={5}
+                rows={6}
                 value={body}
                 onChange={(event) =>
                   setValues((current) => ({
@@ -108,25 +102,29 @@ export default function TemplateEditor({
                     [type.id]: event.target.value,
                   }))
                 }
-                className={input}
+                className="wc-field"
               />
             </label>
-            <p className="text-xs text-gray-600">
-              Available placeholders:{" "}
+
+            <p className="wc-template-placeholders">
+              <span className="wc-template-placeholders-label">
+                Placeholders:
+              </span>
               {CERTIFICATE_PLACEHOLDERS.map((placeholder) => (
-                <code key={placeholder} className="mr-2">
+                <code key={placeholder} className="wc-template-chip">
                   {`{{${placeholder}}}`}
                 </code>
               ))}
             </p>
-            {unknown.length > 0 && (
-              <p role="alert" className="text-sm text-red-700">
+
+            {unknown.length > 0 ? (
+              <p role="alert" className="wc-template-alert">
                 Unknown placeholders: {unknown.join(", ")}. Remove them before
                 saving.
               </p>
-            )}
+            ) : null}
 
-            <label className="grid max-w-xs gap-1 text-sm">
+            <label className="wc-template-field wc-template-fee">
               Fee
               <Input
                 name="fee"
@@ -135,31 +133,37 @@ export default function TemplateEditor({
                 step="0.01"
                 required
                 defaultValue={type.fee}
-                className={input}
+                className="wc-field"
               />
             </label>
 
-            <section aria-label={`Live preview for ${type.name}`}>
-              <h3 className="mb-2 text-sm font-medium">Live preview</h3>
-              <article className="rounded bg-gray-50 p-4 text-sm">
-                <h4 className="mb-3 text-center font-bold">{title}</h4>
+            <section
+              className="wc-template-preview"
+              aria-label={`Live preview for ${type.name}`}
+            >
+              <h3 className="wc-template-preview-label">Live preview</h3>
+              <article className="wc-template-preview-sheet">
+                <h4 className="wc-template-preview-title">{title}</h4>
                 {preview.map((paragraph, index) => (
-                  <p key={index} className="mb-3 whitespace-pre-wrap">
+                  <p key={index} className="wc-template-preview-body">
                     {paragraph}
                   </p>
                 ))}
-                <p className="mt-4 text-xs text-gray-500">
+                <p className="wc-template-preview-note">
                   Fake sample resident — preview only
                 </p>
               </article>
             </section>
 
-            <Button
-              disabled={unknown.length > 0 || !title.trim() || !body.trim()}
-              className="w-fit rounded-control bg-action px-4 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Save template
-            </Button>
+            <div className="wc-template-actions">
+              <Button
+                type="submit"
+                disabled={unknown.length > 0 || !title.trim() || !body.trim()}
+                className="wc-btn wc-btn-primary wc-btn-row"
+              >
+                Save template
+              </Button>
+            </div>
           </form>
         );
       })}
