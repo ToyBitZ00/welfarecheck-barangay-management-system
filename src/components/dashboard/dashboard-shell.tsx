@@ -143,9 +143,6 @@ export default function DashboardShell({
                     <IconLogout />
                   </span>
                   <span className="wc-glass-nav-label">Log out</span>
-                  <span className="wc-glass-tooltip" role="tooltip">
-                    Log out
-                  </span>
                 </Button>
               </form>
             </div>

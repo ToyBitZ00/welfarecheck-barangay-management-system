@@ -375,7 +375,8 @@ body {
   --wc-glass-row: 2.5rem;
   --wc-glass-slot: 2.25rem;
   --wc-glass-icon: 1.25rem;
-  --wc-glass-inline: calc((var(--wc-glass-collapsed) - var(--wc-glass-slot)) / 2);
+  /* Fixed inset so icons stay centered in the collapsed rail */
+  --wc-glass-inline: 1.25rem;
   min-height: 100vh;
   background: var(--background);
   color: var(--ink);
@@ -748,43 +749,6 @@ body {
   transition: opacity 280ms ease 180ms;
 }
 
-.wc-glass-tooltip {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 0.85rem);
-  z-index: 60;
-  display: none;
-  width: max-content;
-  max-width: 11rem;
-  border: 1px solid var(--wc-glass-border);
-  border-radius: 0.6rem;
-  background: var(--wc-glass-bg-solid);
-  color: var(--ink);
-  box-shadow: var(--wc-glass-shadow);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.2;
-  padding: 0.35rem 0.55rem;
-  pointer-events: none;
-  transform: translateY(-50%);
-  white-space: nowrap;
-}
-
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-nav-link:hover
-  .wc-glass-tooltip,
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-nav-link:focus-visible
-  .wc-glass-tooltip,
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-logout:hover
-  .wc-glass-tooltip,
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-logout:focus-visible
-  .wc-glass-tooltip {
-  display: block;
-}
-
 .wc-glass-footer {
   display: flex;
   flex-shrink: 0;
@@ -928,9 +892,8 @@ body {
   }
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .wc-glass-panel,
-  .wc-glass-tooltip {
+@supports not (backdrop-filter: blur(1px)) {
+  .wc-glass-panel {
     background: var(--wc-glass-bg-solid);
   }
 }
@@ -1013,10 +976,6 @@ body {
     opacity: 0;
     height: 0;
     margin: 0;
-  }
-
-  .wc-glass-tooltip {
-    display: none !important;
   }
 
   .wc-dash-main {
