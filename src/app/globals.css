@@ -108,10 +108,10 @@
   --color-action-border-light: var(--action-border-light);
   --color-action-subtle-hover: var(--action-subtle-hover);
 
-  --font-sans: var(--font-geist-sans), "Segoe UI", Tahoma, sans-serif;
+  --font-sans: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
 
   --radius-control: 0.75rem;
   --radius-panel: 1rem;
@@ -167,6 +167,26 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   font-size: 1rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.wc-page-title,
+.wc-dash-page-title,
+.wc-dash-section-title,
+.wc-login-title,
+.wc-modal-title,
+.wc-appt-title,
+.wc-public-hero-title,
+.wc-public-hero-brand,
+.wc-public-feed-title,
+.wc-login-splash-welcome,
+.wc-login-splash-brand {
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
 }
 
 /* Login — cream page, corner waves, faded seals (opacity on seal layer only) */
@@ -285,7 +305,7 @@ body {
 .wc-login-title {
   margin: 0;
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1042,6 +1062,7 @@ body {
 .wc-dash-page-title,
 .wc-page-title {
   margin: 0;
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;

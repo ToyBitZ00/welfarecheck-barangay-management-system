@@ -297,7 +297,7 @@
 .wc-public-hero-title {
   margin: 0;
   color: #1a120e;
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: clamp(2.75rem, 8vw, 5rem);
   font-weight: 800;
   letter-spacing: -0.04em;

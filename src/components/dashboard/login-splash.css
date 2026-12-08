@@ -76,7 +76,7 @@
 
 .wc-login-splash-welcome {
   margin: 0.35rem 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: clamp(1.35rem, 4.2vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.02em;
