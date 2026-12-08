@@ -543,6 +543,8 @@
   margin: 0 auto;
   gap: 1.25rem;
   padding: 0.5rem 1.25rem 2.75rem;
+  /* Clear sticky public nav when jumping to #updates */
+  scroll-margin-top: 5.5rem;
 }
 
 @media (min-width: 900px) {
