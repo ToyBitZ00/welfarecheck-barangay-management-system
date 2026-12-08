@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button, Input, PageHeader } from "@/components/ui/primitives";
 import type { LoginViewProps } from "./types";
+import "./login-motion.css";
 
 function LoginCornerWave({ className }: { className: string }) {
   return (
@@ -153,7 +154,7 @@ export default function LoginView({ error, login }: LoginViewProps) {
           </p>
         )}
 
-        <div className="wc-login-field">
+        <div className="wc-login-field wc-login-field-delay-1">
           <span className="wc-login-field-icon">
             <IconMail />
           </span>
@@ -167,7 +168,7 @@ export default function LoginView({ error, login }: LoginViewProps) {
           />
         </div>
 
-        <div className="wc-login-field wc-login-field-has-toggle">
+        <div className="wc-login-field wc-login-field-has-toggle wc-login-field-delay-2">
           <span className="wc-login-field-icon">
             <IconLock />
           </span>

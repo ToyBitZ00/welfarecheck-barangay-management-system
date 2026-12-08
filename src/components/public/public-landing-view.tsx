@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PublicMural from "./public-mural";
+import PublicReveal from "./public-reveal";
 import type {
   PublicLandingViewProps,
   PublicOfficialCard,
@@ -47,6 +48,7 @@ function PostRow({ post }: { post: PublicPost }) {
       <p className="wc-public-feed-body">{excerpt(post.body)}</p>
       <Link href={`/posts/${post.id}`} className="wc-public-feed-more">
         View More
+        <span aria-hidden="true"> →</span>
       </Link>
     </article>
   );
@@ -67,25 +69,30 @@ function EmptySlots({ count }: { count: number }) {
   );
 }
 
-function OfficialCard({ official }: { official: PublicOfficialCard }) {
+function OfficialCard({
+  official,
+  delay = 0,
+}: {
+  official: PublicOfficialCard;
+  delay?: number;
+}) {
   return (
-    <article className="wc-public-official-card">
-      <span className="wc-public-official-avatar" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="40" height="40">
-          <circle cx="24" cy="24" r="24" fill="#1a1a1a" />
-          <circle cx="24" cy="18" r="8" fill="#f5f0e1" />
-          <path
-            d="M8 42c2-10 10-14 16-14s14 4 16 14"
-            fill="#f5f0e1"
-          />
-        </svg>
-      </span>
-      <p className="wc-public-official-name">{official.name}</p>
-      <p className="wc-public-official-role">{official.title}</p>
-      {official.committee ? (
-        <p className="wc-public-official-committee">{official.committee}</p>
-      ) : null}
-    </article>
+    <PublicReveal delay={delay}>
+      <article className="wc-public-official-card">
+        <span className="wc-public-official-avatar" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40">
+            <circle cx="24" cy="24" r="24" fill="#1a1a1a" />
+            <circle cx="24" cy="18" r="8" fill="#f5f0e1" />
+            <path d="M8 42c2-10 10-14 16-14s14 4 16 14" fill="#f5f0e1" />
+          </svg>
+        </span>
+        <p className="wc-public-official-name">{official.name}</p>
+        <p className="wc-public-official-role">{official.title}</p>
+        {official.committee ? (
+          <p className="wc-public-official-committee">{official.committee}</p>
+        ) : null}
+      </article>
+    </PublicReveal>
   );
 }
 
@@ -126,7 +133,9 @@ export default function PublicLandingView({
     "Stay updated with barangay projects, community activities, and public services from the hall.";
   const appointmentsOn = info?.appointments_enabled !== false;
 
-  const activities = posts.filter((post) => post.kind === "activity").slice(0, 3);
+  const activities = posts
+    .filter((post) => post.kind === "activity")
+    .slice(0, 3);
   const projects = posts.filter((post) => post.kind === "project").slice(0, 3);
 
   const roster =
@@ -137,6 +146,12 @@ export default function PublicLandingView({
 
   return (
     <div className="wc-public-page">
+      <div className="wc-public-atmosphere" aria-hidden="true">
+        <span className="wc-public-orb wc-public-orb-a" />
+        <span className="wc-public-orb wc-public-orb-b" />
+        <span className="wc-public-grain" />
+      </div>
+
       <header className="wc-public-nav">
         <div className="wc-public-nav-inner">
           <Link href="/" className="wc-public-brand">
@@ -155,7 +170,10 @@ export default function PublicLandingView({
                 </Link>
               </>
             ) : null}
-            <Link href="/auth/login" className="wc-public-nav-btn">
+            <Link
+              href="/auth/login"
+              className="wc-public-nav-btn wc-public-nav-btn-soft"
+            >
               Staff log-in
             </Link>
           </nav>
@@ -163,8 +181,12 @@ export default function PublicLandingView({
       </header>
 
       <main>
-        <section className="wc-public-hero" aria-labelledby="wc-public-hero-title">
+        <section
+          className="wc-public-hero"
+          aria-labelledby="wc-public-hero-title"
+        >
           <div className="wc-public-hero-glow" aria-hidden="true" />
+          <div className="wc-public-hero-ring" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/barangay-seal.png"
@@ -175,6 +197,7 @@ export default function PublicLandingView({
           />
           <div className="wc-public-hero-copy">
             <p className="wc-public-eyebrow">Official public page</p>
+            <p className="wc-public-hero-brand">WelfareCheck</p>
             <h1 id="wc-public-hero-title" className="wc-public-hero-title">
               {name.toUpperCase()}
             </h1>
@@ -202,6 +225,9 @@ export default function PublicLandingView({
               )}
             </div>
           </div>
+          <a href="#updates" className="wc-public-scroll-hint" aria-label="Scroll to updates">
+            <span />
+          </a>
         </section>
 
         <section
@@ -209,45 +235,55 @@ export default function PublicLandingView({
           className="wc-public-boards"
           aria-label="Projects and activities"
         >
-          <div className="wc-public-board">
-            <header className="wc-public-board-head">
-              <h2>Activities</h2>
-            </header>
-            <div className="wc-public-board-body">
-              {activities.length ? (
-                <>
-                  {activities.map((post) => (
-                    <PostRow key={post.id} post={post} />
-                  ))}
-                  <EmptySlots count={Math.max(0, 3 - activities.length)} />
-                </>
-              ) : (
-                <p className="wc-public-board-empty">
-                  No published activities yet. Check back soon.
-                </p>
-              )}
+          <PublicReveal delay={40}>
+            <div className="wc-public-board">
+              <header className="wc-public-board-head">
+                <h2>Activities</h2>
+                <span className="wc-public-board-count">
+                  {activities.length} live
+                </span>
+              </header>
+              <div className="wc-public-board-body">
+                {activities.length ? (
+                  <>
+                    {activities.map((post) => (
+                      <PostRow key={post.id} post={post} />
+                    ))}
+                    <EmptySlots count={Math.max(0, 3 - activities.length)} />
+                  </>
+                ) : (
+                  <p className="wc-public-board-empty">
+                    No published activities yet. Check back soon.
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
+          </PublicReveal>
 
-          <div className="wc-public-board">
-            <header className="wc-public-board-head">
-              <h2>Projects</h2>
-            </header>
-            <div className="wc-public-board-body">
-              {projects.length ? (
-                <>
-                  {projects.map((post) => (
-                    <PostRow key={post.id} post={post} />
-                  ))}
-                  <EmptySlots count={Math.max(0, 3 - projects.length)} />
-                </>
-              ) : (
-                <p className="wc-public-board-empty">
-                  No published projects yet. Check back soon.
-                </p>
-              )}
+          <PublicReveal delay={140}>
+            <div className="wc-public-board">
+              <header className="wc-public-board-head">
+                <h2>Projects</h2>
+                <span className="wc-public-board-count">
+                  {projects.length} live
+                </span>
+              </header>
+              <div className="wc-public-board-body">
+                {projects.length ? (
+                  <>
+                    {projects.map((post) => (
+                      <PostRow key={post.id} post={post} />
+                    ))}
+                    <EmptySlots count={Math.max(0, 3 - projects.length)} />
+                  </>
+                ) : (
+                  <p className="wc-public-board-empty">
+                    No published projects yet. Check back soon.
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
+          </PublicReveal>
         </section>
 
         <section
@@ -275,26 +311,29 @@ export default function PublicLandingView({
           </div>
 
           <div className="wc-public-officials-inner">
-            <h2
-              id="wc-public-officials-title"
-              className="wc-public-officials-pill"
-            >
-              Barangay Officials
-            </h2>
+            <PublicReveal>
+              <h2
+                id="wc-public-officials-title"
+                className="wc-public-officials-pill"
+              >
+                Barangay Officials
+              </h2>
+            </PublicReveal>
 
             <div className="wc-public-org">
               {captain ? (
                 <div className="wc-public-org-row wc-public-org-row-1">
-                  <OfficialCard official={captain} />
+                  <OfficialCard official={captain} delay={60} />
                 </div>
               ) : null}
 
               {mid.length ? (
                 <div className="wc-public-org-row wc-public-org-row-2">
-                  {mid.map((official) => (
+                  {mid.map((official, index) => (
                     <OfficialCard
                       key={`${official.name}-${official.title}`}
                       official={official}
+                      delay={120 + index * 70}
                     />
                   ))}
                 </div>
@@ -302,10 +341,11 @@ export default function PublicLandingView({
 
               {bottom.length ? (
                 <div className="wc-public-org-row wc-public-org-row-3">
-                  {bottom.map((official) => (
+                  {bottom.map((official, index) => (
                     <OfficialCard
                       key={`${official.name}-${official.title}`}
                       official={official}
+                      delay={180 + index * 55}
                     />
                   ))}
                 </div>
@@ -315,25 +355,27 @@ export default function PublicLandingView({
         </section>
 
         <section className="wc-public-strip" aria-label="Quick services">
-          <div className="wc-public-strip-inner">
-            <div>
-              <h2>Need a certificate or appointment?</h2>
-              <p>
-                Residents can request hall services online. Staff use the secure
-                login for records and issuance.
-              </p>
-            </div>
-            <div className="wc-public-strip-actions">
-              {appointmentsOn ? (
-                <Link href="/appointments" className="wc-public-cta-primary">
-                  Request appointment
+          <PublicReveal>
+            <div className="wc-public-strip-inner">
+              <div>
+                <h2>Need a certificate or appointment?</h2>
+                <p>
+                  Residents can request hall services online. Staff use the
+                  secure login for records and issuance.
+                </p>
+              </div>
+              <div className="wc-public-strip-actions">
+                {appointmentsOn ? (
+                  <Link href="/appointments" className="wc-public-cta-primary">
+                    Request appointment
+                  </Link>
+                ) : null}
+                <Link href="/auth/login" className="wc-public-cta-ghost">
+                  Staff log-in
                 </Link>
-              ) : null}
-              <Link href="/auth/login" className="wc-public-cta-ghost">
-                Staff log-in
-              </Link>
+              </div>
             </div>
-          </div>
+          </PublicReveal>
         </section>
       </main>
 
