@@ -161,14 +161,9 @@ export default function PublicLandingView({
 
           <nav className="wc-public-nav-actions" aria-label="Public actions">
             {appointmentsOn ? (
-              <>
-                <Link href="/appointments" className="wc-public-nav-btn">
-                  Request document
-                </Link>
-                <Link href="/appointments" className="wc-public-nav-btn">
-                  Request appointment
-                </Link>
-              </>
+              <Link href="/appointments" className="wc-public-nav-btn">
+                Request appointment (documents, etc.)
+              </Link>
             ) : null}
             <Link
               href="/auth/login"
