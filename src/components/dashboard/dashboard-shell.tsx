@@ -37,7 +37,14 @@ export default function DashboardShell({
   }
 
   return (
-    <div className="wc-dash-shell">
+    <div
+      className={[
+        "wc-dash-shell",
+        pinned ? "wc-dash-shell-expanded" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <Suspense fallback={null}>
         <LoginSplash />
       </Suspense>

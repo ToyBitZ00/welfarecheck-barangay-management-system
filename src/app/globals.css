@@ -391,7 +391,7 @@ body {
   }
 }
 
-/* Glass sidebar (Glassy Sidebar V5) — floating overlay pill */
+/* Glass sidebar — fixed rail; main padding tracks width so content never sits under it */
 .wc-dash-shell {
   --wc-glass-collapsed: 4.75rem; /* ~76px */
   --wc-glass-expanded: 15.5rem; /* 248px */
@@ -412,6 +412,10 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--ink);
+}
+
+.wc-dash-shell-expanded {
+  --wc-glass-pad: calc(var(--wc-glass-expanded) + var(--wc-glass-inset) * 2);
 }
 
 .wc-glass-menu-toggle,
@@ -880,6 +884,7 @@ body {
   min-width: 0;
   padding: 1.25rem 1rem 2.5rem;
   padding-left: var(--wc-glass-pad);
+  transition: padding-left var(--wc-glass-dur) var(--wc-glass-ease);
 }
 
 @media (min-width: 768px) {
@@ -895,6 +900,7 @@ body {
   }
 
   .wc-glass-sidebar,
+  .wc-dash-main,
   .wc-glass-brand-text,
   .wc-glass-nav-label,
   .wc-glass-nav-category,
