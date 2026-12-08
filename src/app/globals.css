@@ -277,25 +277,21 @@ h6,
   border-radius: var(--radius-squircle);
   background: var(--login-card);
   color: var(--login-green);
-  box-shadow: var(--elev-raised);
+  box-shadow: none;
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0 0.9rem 0 0.7rem;
-  transition:
-    background-color var(--motion) ease,
-    box-shadow var(--motion) ease;
+  transition: background-color var(--motion) ease;
 }
 
 .wc-login-back:hover {
   background: color-mix(in srgb, var(--login-gold) 18%, var(--login-card));
-  box-shadow: var(--elev-raised);
+  box-shadow: none;
 }
 
 .wc-login-back:focus-visible {
   outline: none;
-  box-shadow:
-    var(--elev-soft),
-    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
 }
 
 .wc-login-card {
@@ -518,13 +514,12 @@ h6,
   border-radius: var(--radius-squircle-icon);
   background: color-mix(in srgb, var(--accent) 55%, white);
   color: var(--ink);
-  box-shadow: 0 4px 14px rgb(63 42 30 / 0.16);
+  box-shadow: none;
   cursor: pointer;
   padding: 0;
   transition:
     transform 200ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    background-color 180ms ease;
 }
 
 .wc-glass-expand-btn:hover {
@@ -990,7 +985,7 @@ h6,
     background: var(--wc-glass-bg-solid);
     background: var(--wc-glass-bg);
     color: var(--ink);
-    box-shadow: var(--elev-soft);
+    box-shadow: none;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     cursor: pointer;
@@ -1228,19 +1223,17 @@ h6,
   border-radius: var(--radius-squircle);
   background: var(--surface-header);
   color: var(--ink);
-  box-shadow: var(--elev-soft);
+  box-shadow: none;
   padding: 0.5rem 1.1rem;
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
-  transition:
-    background-color var(--motion) ease,
-    box-shadow var(--motion) ease;
+  transition: background-color var(--motion) ease;
 }
 
 .wc-quick-btn:hover {
   background: var(--accent-muted);
-  box-shadow: var(--elev-raised);
+  box-shadow: none;
 }
 
 .wc-quick-btn-primary {
@@ -1333,7 +1326,7 @@ h6,
   corner-shape: squircle;
   background: var(--surface-header);
   color: var(--ink);
-  box-shadow: var(--elev-soft);
+  box-shadow: none;
   padding: 0.3rem 0.85rem;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -1376,18 +1369,15 @@ h6,
   font-size: 1rem;
   font-weight: 500;
   color: var(--ink);
-  box-shadow: var(--elev-raised);
+  box-shadow: none;
   transition:
     background-color var(--motion) ease,
-    box-shadow var(--motion) ease,
     transform var(--motion) ease;
 }
 
 .wc-btn:focus-visible {
   outline: none;
-  box-shadow:
-    var(--elev-raised),
-    0 0 0 3px color-mix(in srgb, var(--focus-ring) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 45%, transparent);
 }
 
 .wc-btn:active {
@@ -1396,6 +1386,14 @@ h6,
 
 .wc-btn-primary {
   background: var(--accent);
+}
+
+.wc-btn-primary:hover,
+.wc-btn-secondary:hover,
+.wc-btn-ink:hover,
+.wc-btn-danger:hover,
+.wc-btn:hover {
+  box-shadow: none;
 }
 
 .wc-btn-primary:hover {

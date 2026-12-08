@@ -323,7 +323,7 @@
   border-radius: var(--radius-squircle, 1.375rem);
   corner-shape: squircle;
   background: color-mix(in srgb, var(--wc-public-gold) 16%, white);
-  box-shadow: var(--elev-soft);
+  box-shadow: none;
   color: var(--ink-muted);
   font-size: 0.7rem;
   font-weight: 700;
@@ -607,7 +607,7 @@
   border-radius: var(--radius-squircle-sm, 0.95rem);
   corner-shape: squircle;
   background: color-mix(in srgb, var(--wc-public-gold) 22%, white);
-  box-shadow: var(--elev-soft);
+  box-shadow: none;
   color: var(--ink);
   font-size: 0.72rem;
   font-weight: 700;
