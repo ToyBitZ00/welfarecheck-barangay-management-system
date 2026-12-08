@@ -195,34 +195,36 @@ export default function PublicLandingView({
             width={420}
             height={420}
           />
-          <div className="wc-public-hero-copy">
-            <p className="wc-public-eyebrow">Official public page</p>
-            <p className="wc-public-hero-brand">WelfareCheck</p>
-            <h1 id="wc-public-hero-title" className="wc-public-hero-title">
-              {name.toUpperCase()}
-            </h1>
-            <p className="wc-public-hero-place">{place}</p>
-            <p className="wc-public-hero-intro">{intro}</p>
-            <div className="wc-public-hero-cta">
-              {appointmentsOn ? (
-                <Link href="/appointments" className="wc-public-cta-primary">
-                  Book a hall visit
-                </Link>
-              ) : null}
-              {info?.facebook_url ? (
-                <a
-                  href={info.facebook_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="wc-public-cta-ghost"
-                >
-                  Facebook page
-                </a>
-              ) : (
-                <a href="#updates" className="wc-public-cta-ghost">
-                  Browse updates
-                </a>
-              )}
+          <div className="wc-public-hero-frame">
+            <div className="wc-public-hero-copy">
+              <p className="wc-public-eyebrow">Official public page</p>
+              <p className="wc-public-hero-brand">WelfareCheck</p>
+              <h1 id="wc-public-hero-title" className="wc-public-hero-title">
+                {name.toUpperCase()}
+              </h1>
+              <p className="wc-public-hero-place">{place}</p>
+              <p className="wc-public-hero-intro">{intro}</p>
+              <div className="wc-public-hero-cta">
+                {appointmentsOn ? (
+                  <Link href="/appointments" className="wc-public-cta-primary">
+                    Book a hall visit
+                  </Link>
+                ) : null}
+                {info?.facebook_url ? (
+                  <a
+                    href={info.facebook_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="wc-public-cta-ghost"
+                  >
+                    Facebook page
+                  </a>
+                ) : (
+                  <a href="#updates" className="wc-public-cta-ghost">
+                    Browse updates
+                  </a>
+                )}
+              </div>
             </div>
           </div>
           <a href="#updates" className="wc-public-scroll-hint" aria-label="Scroll to updates">
@@ -230,11 +232,24 @@ export default function PublicLandingView({
           </a>
         </section>
 
+        <div className="wc-public-rule" aria-hidden="true">
+          <span className="wc-public-rule-line" />
+          <span className="wc-public-rule-gem" />
+          <span className="wc-public-rule-line" />
+        </div>
+
         <section
           id="updates"
           className="wc-public-boards"
           aria-label="Projects and activities"
         >
+          <PublicReveal delay={0} className="wc-public-section-head-wrap">
+            <header className="wc-public-section-head">
+              <p className="wc-public-section-kicker">Community board</p>
+              <h2 className="wc-public-section-title">Projects &amp; activities</h2>
+            </header>
+          </PublicReveal>
+
           <PublicReveal delay={40}>
             <div className="wc-public-board">
               <header className="wc-public-board-head">

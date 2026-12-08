@@ -132,6 +132,19 @@
 
 html {
   color-scheme: light;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 /* Apple squircle — progressive enhancement via corner-shape */
@@ -167,6 +180,8 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   font-size: 1rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 h1,
