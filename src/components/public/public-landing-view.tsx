@@ -1,133 +1,352 @@
 import Link from "next/link";
-import type { PublicLandingViewProps } from "./types";
+import PublicMural from "./public-mural";
+import type {
+  PublicLandingViewProps,
+  PublicOfficialCard,
+  PublicPost,
+} from "./types";
+import "./public-landing.css";
 
-function kindLabel(kind: string) {
-  return kind === "project" ? "Project" : "Activity";
+const SAMPLE_OFFICIALS: PublicOfficialCard[] = [
+  { name: "Juan Dela Cruz", title: "Barangay Captain" },
+  {
+    name: "Gemma Nai",
+    title: "Barangay Kagawad",
+    committee: "Committee on Health",
+  },
+  { name: "Jepoy Dizon", title: "Barangay Kagawad" },
+  { name: "Sophia Dapers", title: "Barangay Kagawad" },
+  { name: "Joji Dinalab", title: "Barangay Kagawad" },
+  { name: "Narciso Matcho", title: "Barangay Kagawad" },
+  {
+    name: "Rene Butterbonya",
+    title: "Barangay Kagawad",
+    committee: "Committee on Education",
+  },
+  { name: "Uncle Dags", title: "Barangay Kagawad" },
+];
+
+function excerpt(body: string, max = 110) {
+  const text = body.trim().replace(/\s+/g, " ");
+  if (!text) return "View details for this update.";
+  if (text.length <= max) return text;
+  return `${text.slice(0, max).trimEnd()}…`;
+}
+
+function PostRow({ post }: { post: PublicPost }) {
+  return (
+    <article className="wc-public-feed-item">
+      <div className="wc-public-feed-top">
+        <h3 className="wc-public-feed-title">{post.title}</h3>
+        {post.event_on ? (
+          <time className="wc-public-feed-date" dateTime={post.event_on}>
+            {post.event_on}
+          </time>
+        ) : null}
+      </div>
+      <p className="wc-public-feed-body">{excerpt(post.body)}</p>
+      <Link href={`/posts/${post.id}`} className="wc-public-feed-more">
+        View More
+      </Link>
+    </article>
+  );
+}
+
+function EmptySlots({ count }: { count: number }) {
+  if (count <= 0) return null;
+  return (
+    <>
+      {Array.from({ length: count }).map((_, index) => (
+        <div
+          key={`empty-${index}`}
+          className="wc-public-feed-item wc-public-feed-empty"
+          aria-hidden="true"
+        />
+      ))}
+    </>
+  );
+}
+
+function OfficialCard({ official }: { official: PublicOfficialCard }) {
+  return (
+    <article className="wc-public-official-card">
+      <span className="wc-public-official-avatar" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <circle cx="24" cy="24" r="24" fill="#1a1a1a" />
+          <circle cx="24" cy="18" r="8" fill="#f5f0e1" />
+          <path
+            d="M8 42c2-10 10-14 16-14s14 4 16 14"
+            fill="#f5f0e1"
+          />
+        </svg>
+      </span>
+      <p className="wc-public-official-name">{official.name}</p>
+      <p className="wc-public-official-role">{official.title}</p>
+      {official.committee ? (
+        <p className="wc-public-official-committee">{official.committee}</p>
+      ) : null}
+    </article>
+  );
+}
+
+function BrandMark() {
+  return (
+    <span className="wc-public-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28">
+        <circle
+          cx="16"
+          cy="16"
+          r="14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+        />
+        <path
+          d="M16 23s-7-4.2-7-9a3.8 3.8 0 0 1 7-1.2A3.8 3.8 0 0 1 23 14c0 4.8-7 9-7 9z"
+          fill="currentColor"
+        />
+      </svg>
+    </span>
+  );
 }
 
 export default function PublicLandingView({
   info,
   posts,
+  officials,
 }: PublicLandingViewProps) {
   const name = info?.barangay?.trim() || "Barangay Buga";
-  const place = [info?.municipality, info?.province]
-    .map((part) => part?.trim())
-    .filter(Boolean)
-    .join(", ");
+  const place =
+    [info?.municipality, info?.province]
+      .map((part) => part?.trim())
+      .filter(Boolean)
+      .join(", ") || "San Miguel, Bulacan";
   const intro =
     info?.public_intro?.trim() ||
-    "Projects and community activities from the barangay hall.";
+    "Stay updated with barangay projects, community activities, and public services from the hall.";
+  const appointmentsOn = info?.appointments_enabled !== false;
+
+  const activities = posts.filter((post) => post.kind === "activity").slice(0, 3);
+  const projects = posts.filter((post) => post.kind === "project").slice(0, 3);
+
+  const roster =
+    officials && officials.length > 0 ? officials : SAMPLE_OFFICIALS;
+  const captain = roster[0];
+  const mid = roster.slice(1, 3);
+  const bottom = roster.slice(3, 8);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-stone-50 text-stone-900">
-      <header className="border-b border-emerald-900/10 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-emerald-800">
-              WelfareCheck
-            </p>
-            <p className="text-lg font-semibold leading-tight">{name}</p>
-            {place ? <p className="text-sm text-stone-600">{place}</p> : null}
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-            {info?.appointments_enabled !== false ? (
-              <Link
-                href="/appointments"
-                className="rounded-md border border-emerald-900/20 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-50"
-              >
-                Request appointment
-              </Link>
+    <div className="wc-public-page">
+      <header className="wc-public-nav">
+        <div className="wc-public-nav-inner">
+          <Link href="/" className="wc-public-brand">
+            <BrandMark />
+            <span>WelfareCheck</span>
+          </Link>
+
+          <nav className="wc-public-nav-actions" aria-label="Public actions">
+            {appointmentsOn ? (
+              <>
+                <Link href="/appointments" className="wc-public-nav-btn">
+                  Request document
+                </Link>
+                <Link href="/appointments" className="wc-public-nav-btn">
+                  Request appointment
+                </Link>
+              </>
             ) : null}
-            <Link
-              href="/auth/login"
-              className="rounded-md border border-emerald-900/20 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-50"
-            >
-              Staff login
+            <Link href="/auth/login" className="wc-public-nav-btn">
+              Staff log-in
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <section className="mb-10">
-          <h1 className="text-3xl font-semibold tracking-tight text-emerald-950 sm:text-4xl">
-            {name}
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-700">
-            {intro}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {info?.appointments_enabled !== false ? (
-              <Link
-                href="/appointments"
-                className="inline-flex rounded-md bg-emerald-900 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-950"
-              >
-                Request a document appointment
-              </Link>
-            ) : null}
-            {info?.facebook_url ? (
-              <a
-                href={info.facebook_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-sm font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
-              >
-                Visit barangay Facebook page
-              </a>
-            ) : null}
+      <main>
+        <section className="wc-public-hero" aria-labelledby="wc-public-hero-title">
+          <div className="wc-public-hero-glow" aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/barangay-seal.png"
+            alt=""
+            className="wc-public-hero-seal"
+            width={420}
+            height={420}
+          />
+          <div className="wc-public-hero-copy">
+            <p className="wc-public-eyebrow">Official public page</p>
+            <h1 id="wc-public-hero-title" className="wc-public-hero-title">
+              {name.toUpperCase()}
+            </h1>
+            <p className="wc-public-hero-place">{place}</p>
+            <p className="wc-public-hero-intro">{intro}</p>
+            <div className="wc-public-hero-cta">
+              {appointmentsOn ? (
+                <Link href="/appointments" className="wc-public-cta-primary">
+                  Book a hall visit
+                </Link>
+              ) : null}
+              {info?.facebook_url ? (
+                <a
+                  href={info.facebook_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="wc-public-cta-ghost"
+                >
+                  Facebook page
+                </a>
+              ) : (
+                <a href="#updates" className="wc-public-cta-ghost">
+                  Browse updates
+                </a>
+              )}
+            </div>
           </div>
         </section>
 
-        <section>
-          <h2 className="mb-4 text-xl font-semibold text-emerald-950">
-            Projects &amp; activities
-          </h2>
-          {!posts.length ? (
-            <p className="text-sm text-stone-600">
-              No published updates yet. Check back soon.
-            </p>
-          ) : (
-            <ul className="space-y-4">
-              {posts.map((post) => (
-                <li key={post.id}>
-                  <Link
-                    href={`/posts/${post.id}`}
-                    className="block overflow-hidden rounded-lg border border-stone-200 bg-white transition hover:border-emerald-700/40 hover:shadow-sm"
-                  >
-                    {post.cover_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={post.cover_url}
-                        alt=""
-                        className="h-40 w-full object-cover"
-                      />
-                    ) : null}
-                    <div className="space-y-2 p-4">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-                        <span className="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-900">
-                          {kindLabel(post.kind)}
-                        </span>
-                        {post.event_on ? (
-                          <time dateTime={post.event_on}>{post.event_on}</time>
-                        ) : null}
-                      </div>
-                      <h3 className="text-lg font-semibold text-stone-900">
-                        {post.title}
-                      </h3>
-                      <p className="line-clamp-3 text-sm leading-relaxed text-stone-600">
-                        {post.body || "View details"}
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+        <section
+          id="updates"
+          className="wc-public-boards"
+          aria-label="Projects and activities"
+        >
+          <div className="wc-public-board">
+            <header className="wc-public-board-head">
+              <h2>Activities</h2>
+            </header>
+            <div className="wc-public-board-body">
+              {activities.length ? (
+                <>
+                  {activities.map((post) => (
+                    <PostRow key={post.id} post={post} />
+                  ))}
+                  <EmptySlots count={Math.max(0, 3 - activities.length)} />
+                </>
+              ) : (
+                <p className="wc-public-board-empty">
+                  No published activities yet. Check back soon.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="wc-public-board">
+            <header className="wc-public-board-head">
+              <h2>Projects</h2>
+            </header>
+            <div className="wc-public-board-body">
+              {projects.length ? (
+                <>
+                  {projects.map((post) => (
+                    <PostRow key={post.id} post={post} />
+                  ))}
+                  <EmptySlots count={Math.max(0, 3 - projects.length)} />
+                </>
+              ) : (
+                <p className="wc-public-board-empty">
+                  No published projects yet. Check back soon.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="wc-public-officials"
+          aria-labelledby="wc-public-officials-title"
+        >
+          <div className="wc-public-officials-backdrop" aria-hidden="true">
+            <PublicMural className="wc-public-mural" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/barangay-seal.png"
+              alt=""
+              className="wc-public-officials-seal wc-public-officials-seal-buga"
+              width={280}
+              height={280}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/spusm-seal.png"
+              alt=""
+              className="wc-public-officials-seal wc-public-officials-seal-spu"
+              width={280}
+              height={280}
+            />
+          </div>
+
+          <div className="wc-public-officials-inner">
+            <h2
+              id="wc-public-officials-title"
+              className="wc-public-officials-pill"
+            >
+              Barangay Officials
+            </h2>
+
+            <div className="wc-public-org">
+              {captain ? (
+                <div className="wc-public-org-row wc-public-org-row-1">
+                  <OfficialCard official={captain} />
+                </div>
+              ) : null}
+
+              {mid.length ? (
+                <div className="wc-public-org-row wc-public-org-row-2">
+                  {mid.map((official) => (
+                    <OfficialCard
+                      key={`${official.name}-${official.title}`}
+                      official={official}
+                    />
+                  ))}
+                </div>
+              ) : null}
+
+              {bottom.length ? (
+                <div className="wc-public-org-row wc-public-org-row-3">
+                  {bottom.map((official) => (
+                    <OfficialCard
+                      key={`${official.name}-${official.title}`}
+                      official={official}
+                    />
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </section>
+
+        <section className="wc-public-strip" aria-label="Quick services">
+          <div className="wc-public-strip-inner">
+            <div>
+              <h2>Need a certificate or appointment?</h2>
+              <p>
+                Residents can request hall services online. Staff use the secure
+                login for records and issuance.
+              </p>
+            </div>
+            <div className="wc-public-strip-actions">
+              {appointmentsOn ? (
+                <Link href="/appointments" className="wc-public-cta-primary">
+                  Request appointment
+                </Link>
+              ) : null}
+              <Link href="/auth/login" className="wc-public-cta-ghost">
+                Staff log-in
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="mx-auto max-w-3xl px-4 py-8 text-xs text-stone-500">
-        Public updates only. No resident records are shown on this page.
+      <footer className="wc-public-footer">
+        <div className="wc-public-footer-inner">
+          <p>
+            <strong>WelfareCheck</strong> · {name}
+            {place ? ` · ${place}` : ""}
+          </p>
+          <p>
+            Public updates only. No resident records are shown on this page.
+          </p>
+        </div>
       </footer>
     </div>
   );
