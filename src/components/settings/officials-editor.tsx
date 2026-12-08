@@ -3,8 +3,7 @@
 import { useState } from "react";
 import type { OfficialsEditorProps } from "./types";
 import { Button, Checkbox, Input } from "@/components/ui/primitives";
-
-const input = "rounded-control border p-control text-sm";
+import "./officials-settings.css";
 
 export default function OfficialsEditor({
   officials,
@@ -18,15 +17,15 @@ export default function OfficialsEditor({
       certificateTypes.map((type) => [
         type.id,
         assignedSignatories
-        .filter(
-          (entry) =>
-            entry.type_id === type.id &&
-            officials.some(
-              (official) =>
-                official.position_code === entry.position_code &&
-                official.is_active
-            )
-        )
+          .filter(
+            (entry) =>
+              entry.type_id === type.id &&
+              officials.some(
+                (official) =>
+                  official.position_code === entry.position_code &&
+                  official.is_active
+              )
+          )
           .sort((a, b) => a.sort_order - b.sort_order)
           .map((entry) => entry.position_code),
       ])
@@ -60,84 +59,95 @@ export default function OfficialsEditor({
   }
 
   return (
-    <div className="grid gap-6">
+    <div className="wc-officials-stack">
       <section>
-        <h2 className="mb-3 text-lg font-medium">Officials</h2>
-        <div className="grid gap-3">
+        <h2 className="wc-officials-section-title">Officials</h2>
+        <p className="wc-officials-section-lead">
+          Update names and active status for each barangay position.
+        </p>
+        <div className="wc-officials-list">
           {officials.map((official) => (
             <form
               action={saveOfficial}
               key={official.id}
-              className="flex flex-wrap items-end gap-3 rounded border p-3"
+              className="wc-official-card"
             >
               <Input type="hidden" name="id" value={official.id} />
-              <div className="min-w-52 flex-1">
-                <p className="mb-1 text-sm font-medium">
+              <div className="wc-official-card-main">
+                <p className="wc-official-position">
                   {official.position_title}
                 </p>
-                <label className="grid gap-1 text-xs">
+                <label className="wc-official-field">
                   Official name
                   <Input
                     name="full_name"
                     maxLength={200}
                     defaultValue={official.full_name ?? ""}
-                    className={`${input} w-full`}
+                    className="wc-field"
                   />
                 </label>
               </div>
-              <label className="flex items-center gap-2 text-sm">
-                <Checkbox
-                  name="is_active"
-                  defaultChecked={official.is_active}
-                />
-                Active
-              </label>
-              <Button className="rounded border px-3 py-2 text-sm">
-                Save official
-              </Button>
+              <div className="wc-official-card-aside">
+                <label className="wc-official-active">
+                  <Checkbox
+                    name="is_active"
+                    defaultChecked={official.is_active}
+                  />
+                  Active
+                </label>
+                <Button
+                  type="submit"
+                  className="wc-btn wc-btn-secondary wc-btn-row"
+                >
+                  Save&nbsp;official
+                </Button>
+              </div>
             </form>
           ))}
         </div>
       </section>
 
       <section>
-        <h2 className="mb-1 text-lg font-medium">Certificate signatories</h2>
-        <p className="mb-3 text-sm text-gray-600">
+        <h2 className="wc-officials-section-title">Certificate signatories</h2>
+        <p className="wc-officials-section-lead">
           Select active positions and arrange their signing order.
         </p>
-        <div className="grid gap-4">
+        <div className="wc-signatory-list">
           {certificateTypes.map((type) => {
             const selected = orderByType[type.id] ?? [];
             return (
               <form
                 action={saveSignatories}
                 key={type.id}
-                className="grid gap-3 rounded border p-4"
+                className="wc-signatory-card"
               >
                 <Input type="hidden" name="type_id" value={type.id} />
-                <h3 className="font-medium">{type.name}</h3>
-                {type.code === "first_time_job_seeker" && (
-                  <p className="text-sm text-amber-800">
+                <h3 className="wc-signatory-card-title">{type.name}</h3>
+
+                {type.code === "first_time_job_seeker" ? (
+                  <p className="wc-signatory-note">
                     VERIFY with client: Kagawad on Education, then Punong
                     Barangay.
                   </p>
-                )}
-                {type.code === "donation" && (
-                  <p className="text-sm text-amber-800">
+                ) : null}
+                {type.code === "donation" ? (
+                  <p className="wc-signatory-note">
                     VERIFY with client: required signatories are currently
                     unknown.
                   </p>
-                )}
-                {!activeOfficials.length && (
-                  <p className="text-sm text-gray-600">
+                ) : null}
+
+                {!activeOfficials.length ? (
+                  <p className="wc-signatory-empty">
                     No active official positions. Activate one above first.
                   </p>
-                )}
-                <div className="grid gap-2 sm:grid-cols-2">
+                ) : null}
+
+                <div className="wc-signatory-options">
                   {activeOfficials.map((official) => (
                     <label
                       key={official.position_code}
-                      className="flex items-center gap-2 text-sm"
+                      className="wc-signatory-option"
                     >
                       <Checkbox
                         checked={selected.includes(official.position_code)}
@@ -149,31 +159,28 @@ export default function OfficialsEditor({
                     </label>
                   ))}
                 </div>
-                <ol className="grid gap-2">
+
+                <ol className="wc-signatory-order">
                   {selected.map((code, index) => {
                     const official = activeOfficials.find(
                       (item) => item.position_code === code
                     );
                     return (
-                      <li
-                        key={code}
-                        className="flex items-center gap-2 text-sm"
-                      >
+                      <li key={code} className="wc-signatory-order-item">
                         <Input
                           type="hidden"
                           name="position_code"
                           value={code}
                         />
-                        <span className="min-w-0 flex-1">
-                          {index + 1}.{" "}
-                          {official?.position_title ?? code}
+                        <span className="wc-signatory-order-label">
+                          {index + 1}. {official?.position_title ?? code}
                         </span>
                         <Button
                           type="button"
                           onClick={() => movePosition(type.id, index, -1)}
                           disabled={index === 0}
                           aria-label={`Move ${official?.position_title ?? code} up`}
-                          className="rounded border px-2 py-1 disabled:opacity-40"
+                          className="wc-signatory-move"
                         >
                           ↑
                         </Button>
@@ -182,7 +189,7 @@ export default function OfficialsEditor({
                           onClick={() => movePosition(type.id, index, 1)}
                           disabled={index === selected.length - 1}
                           aria-label={`Move ${official?.position_title ?? code} down`}
-                          className="rounded border px-2 py-1 disabled:opacity-40"
+                          className="wc-signatory-move"
                         >
                           ↓
                         </Button>
@@ -190,9 +197,15 @@ export default function OfficialsEditor({
                     );
                   })}
                 </ol>
-                <Button className="w-fit rounded-control bg-action px-3 py-2 text-sm text-white">
-                  Save signatories
-                </Button>
+
+                <div className="wc-signatory-actions">
+                  <Button
+                    type="submit"
+                    className="wc-btn wc-btn-primary wc-btn-row"
+                  >
+                    Save&nbsp;signatories
+                  </Button>
+                </div>
               </form>
             );
           })}

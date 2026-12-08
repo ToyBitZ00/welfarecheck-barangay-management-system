@@ -1,0 +1,258 @@
+/* Officials & signatories — Soft UI (matches templates) */
+
+.wc-officials-stack {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.wc-officials-section-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wc-officials-section-lead {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.wc-officials-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wc-official-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.85rem 1rem;
+  border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
+  border-radius: 1.15rem;
+  background: var(--surface);
+  box-shadow: none;
+  padding: 1.1rem 1.15rem;
+}
+
+.wc-official-card-main {
+  min-width: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wc-official-position {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--login-green, #1b4d3e);
+}
+
+.wc-official-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.wc-official-field .wc-field {
+  font-weight: 400;
+  color: var(--ink);
+  border-color: var(--login-field-border, #d4d0c8);
+  box-shadow: none;
+}
+
+.wc-official-field .wc-field:focus,
+.wc-official-field .wc-field:focus-visible {
+  border-color: color-mix(in srgb, var(--login-green, #1b4d3e) 40%, var(--login-field-border, #d4d0c8));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-gold, #e8b15a) 28%, transparent);
+}
+
+.wc-official-card-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.wc-official-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 40%, transparent);
+  border-radius: var(--radius-squircle, 1.375rem);
+  background: color-mix(in srgb, var(--surface-muted) 70%, white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wc-official-card-aside .wc-btn {
+  width: auto;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+.wc-signatory-list {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.wc-signatory-card {
+  display: grid;
+  gap: 1rem;
+  border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: none;
+  padding: 1.25rem 1.3rem 1.15rem;
+}
+
+.wc-signatory-card-title {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 35%, transparent);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.wc-signatory-note {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--accent) 16%, white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 0.7rem 0.85rem;
+}
+
+.wc-signatory-empty {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.wc-signatory-options {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .wc-signatory-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wc-signatory-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 40%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--surface-muted) 45%, white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.wc-signatory-option:hover {
+  background: color-mix(in srgb, var(--accent) 18%, white);
+  border-color: color-mix(in srgb, var(--login-gold, #e8b15a) 65%, transparent);
+}
+
+.wc-signatory-order {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wc-signatory-order-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, white);
+  border-radius: 0.85rem;
+  background: #fffdf8;
+  padding: 0.55rem 0.65rem;
+}
+
+.wc-signatory-order-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wc-signatory-move {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 45%, transparent);
+  border-radius: var(--radius-squircle-icon, 28%);
+  background: color-mix(in srgb, var(--accent) 22%, white);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.wc-signatory-move:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 40%, white);
+}
+
+.wc-signatory-move:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.wc-signatory-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.15rem;
+}
+
+.wc-signatory-actions .wc-btn {
+  width: auto;
+  min-width: 10rem;
+}
+
+@media (max-width: 720px) {
+  .wc-official-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .wc-official-card-aside {
+    justify-content: stretch;
+  }
+
+  .wc-official-card-aside .wc-btn {
+    flex: 1 1 auto;
+  }
+}
