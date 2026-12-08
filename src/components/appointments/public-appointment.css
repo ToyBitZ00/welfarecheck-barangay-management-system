@@ -109,7 +109,7 @@
   corner-shape: squircle;
   background: var(--login-card);
   color: var(--login-green);
-  box-shadow: var(--elev-raised);
+  box-shadow: none;
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0 0.9rem 0 0.7rem;
@@ -117,7 +117,6 @@
   animation: wc-appt-rise 700ms var(--wc-appt-ease) 80ms both;
   transition:
     background-color 220ms ease,
-    box-shadow 280ms var(--wc-appt-ease),
     transform 280ms var(--wc-appt-ease);
 }
 
@@ -132,9 +131,7 @@
 
 .wc-appt-back:focus-visible {
   outline: none;
-  box-shadow:
-    var(--elev-soft),
-    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
 }
 
 .wc-appt-card {
@@ -300,7 +297,7 @@
 .wc-appt-card .wc-btn-primary:hover:not(:disabled) {
   transform: translateY(-2px) scale(1.01);
   filter: brightness(1.04);
-  box-shadow: 0 10px 24px rgb(27 77 62 / 0.22);
+  box-shadow: none;
 }
 
 .wc-appt-card .wc-btn-primary:active:not(:disabled) {
@@ -322,7 +319,7 @@
   corner-shape: squircle;
   background: var(--login-card);
   color: var(--login-green);
-  box-shadow: var(--elev-raised);
+  box-shadow: none;
   font-size: 0.9375rem;
   font-weight: 600;
   padding: 0 1.1rem;
@@ -330,8 +327,7 @@
   text-decoration: none;
   transition:
     background-color 220ms ease,
-    transform 280ms var(--wc-appt-ease),
-    box-shadow 280ms var(--wc-appt-ease);
+    transform 280ms var(--wc-appt-ease);
 }
 
 .wc-appt-link:hover {

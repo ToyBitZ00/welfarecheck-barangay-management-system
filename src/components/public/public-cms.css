@@ -1,0 +1,134 @@
+/* Dashboard public CMS — Soft UI */
+
+.wc-cms-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 45%, transparent);
+  border-radius: var(--radius-squircle, 1.375rem);
+  background: color-mix(in srgb, var(--accent) 18%, white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.wc-cms-link:hover {
+  background: color-mix(in srgb, var(--accent) 32%, white);
+  border-color: var(--login-gold, #e8b15a);
+}
+
+.wc-cms-card {
+  display: grid;
+  gap: 1.1rem;
+  border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: none;
+  padding: 1.25rem 1.3rem 1.2rem;
+}
+
+.wc-cms-card-title {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 35%, transparent);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wc-cms-field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--login-green, #1b4d3e);
+}
+
+.wc-cms-field .wc-field {
+  font-weight: 400;
+  color: var(--ink);
+  border-color: var(--login-field-border, #d4d0c8);
+  box-shadow: none;
+}
+
+.wc-cms-field .wc-field:focus,
+.wc-cms-field .wc-field:focus-visible {
+  border-color: color-mix(in srgb, var(--login-green, #1b4d3e) 40%, var(--login-field-border, #d4d0c8));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-gold, #e8b15a) 28%, transparent);
+}
+
+.wc-cms-field-error {
+  font-weight: 500;
+  color: var(--danger);
+  font-size: 0.8125rem;
+}
+
+.wc-cms-alert {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--danger) 10%, white);
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.7rem 0.85rem;
+}
+
+.wc-cms-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.15rem;
+}
+
+.wc-cms-actions .wc-btn {
+  width: auto;
+  min-width: 11rem;
+}
+
+.wc-cms-table-card {
+  border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
+  border-radius: 1.25rem;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.wc-cms-table-card .wc-dash-table-wrap {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.wc-cms-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 40%, transparent);
+  border-radius: var(--radius-squircle-sm, 0.95rem);
+  background: color-mix(in srgb, var(--accent) 18%, white);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  white-space: nowrap;
+}
+
+.wc-cms-badge-draft {
+  background: color-mix(in srgb, var(--surface-muted) 80%, white);
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  color: var(--ink-muted);
+}
+
+.wc-cms-badge-published {
+  background: color-mix(in srgb, var(--login-green, #1b4d3e) 12%, white);
+  border-color: color-mix(in srgb, var(--login-green, #1b4d3e) 28%, transparent);
+  color: var(--login-green, #1b4d3e);
+}

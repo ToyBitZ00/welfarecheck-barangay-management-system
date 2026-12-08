@@ -161,14 +161,9 @@ export default function PublicLandingView({
 
           <nav className="wc-public-nav-actions" aria-label="Public actions">
             {appointmentsOn ? (
-              <>
-                <Link href="/appointments" className="wc-public-nav-btn">
-                  Request document
-                </Link>
-                <Link href="/appointments" className="wc-public-nav-btn">
-                  Request appointment
-                </Link>
-              </>
+              <Link href="/appointments" className="wc-public-nav-btn">
+                Request appointment (documents, etc.)
+              </Link>
             ) : null}
             <Link
               href="/auth/login"
@@ -227,8 +222,27 @@ export default function PublicLandingView({
               </div>
             </div>
           </div>
-          <a href="#updates" className="wc-public-scroll-hint" aria-label="Scroll to updates">
-            <span />
+          <a
+            href="#updates"
+            className="wc-public-scroll-hint"
+            aria-label="Scroll to updates"
+          >
+            <svg
+              className="wc-public-scroll-arrow"
+              viewBox="0 0 24 24"
+              width="28"
+              height="28"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </a>
         </section>
 
@@ -370,7 +384,12 @@ export default function PublicLandingView({
         </section>
 
         <section className="wc-public-strip" aria-label="Quick services">
-          <PublicReveal>
+          <div className="wc-public-rule" aria-hidden="true">
+            <span className="wc-public-rule-line" />
+            <span className="wc-public-rule-gem" />
+            <span className="wc-public-rule-line" />
+          </div>
+          <PublicReveal className="wc-public-strip-reveal">
             <div className="wc-public-strip-inner">
               <div>
                 <h2>Need a certificate or appointment?</h2>
@@ -391,6 +410,11 @@ export default function PublicLandingView({
               </div>
             </div>
           </PublicReveal>
+          <div className="wc-public-rule" aria-hidden="true">
+            <span className="wc-public-rule-line" />
+            <span className="wc-public-rule-gem" />
+            <span className="wc-public-rule-line" />
+          </div>
         </section>
       </main>
 

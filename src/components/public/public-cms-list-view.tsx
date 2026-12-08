@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/primitives";
 import PublicSettingsForm from "./public-settings-form";
 import type { PublicCmsListViewProps } from "./types";
+import "./public-cms.css";
 
 function kindLabel(kind: string) {
   return kind === "project" ? "Project" : "Activity";
@@ -31,11 +32,9 @@ export default function PublicCmsListView({
             Manage published projects and activities shown on the public
             landing page. No resident or blotter data belongs here.
           </p>
-          <p className="mt-2 text-sm">
-            <Link href="/" className="wc-link-action">
-              Open public page
-            </Link>
-          </p>
+          <Link href="/" className="wc-cms-link">
+            Open public page
+          </Link>
         </div>
         {canWrite ? (
           <div className="wc-page-actions">
@@ -43,7 +42,7 @@ export default function PublicCmsListView({
               href="/dashboard/public/new"
               className="wc-btn wc-btn-ink wc-btn-row"
             >
-              + New post
+              + New&nbsp;post
             </Link>
           </div>
         ) : null}
@@ -63,42 +62,54 @@ export default function PublicCmsListView({
             No public posts yet.
           </EmptyState>
         ) : (
-          <div className="wc-dash-table-wrap">
-            <Table className="wc-dash-table">
-              <TableHead>
-                <TableRow>
-                  <TableHeaderCell>Title</TableHeaderCell>
-                  <TableHeaderCell>Kind</TableHeaderCell>
-                  <TableHeaderCell>Status</TableHeaderCell>
-                  <TableHeaderCell>Event</TableHeaderCell>
-                  <TableHeaderCell>Sort</TableHeaderCell>
-                  {canWrite ? <TableHeaderCell>Edit</TableHeaderCell> : null}
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {posts.map((post) => (
-                  <TableRow key={post.id}>
-                    <TableCell>{post.title}</TableCell>
-                    <TableCell>{kindLabel(post.kind)}</TableCell>
-                    <TableCell>
-                      {post.is_published ? "Published" : "Draft"}
-                    </TableCell>
-                    <TableCell>{post.event_on ?? "—"}</TableCell>
-                    <TableCell>{post.sort_order}</TableCell>
-                    {canWrite ? (
-                      <TableCell>
-                        <Link
-                          href={`/dashboard/public/${post.id}/edit`}
-                          className="wc-dash-view-btn"
-                        >
-                          Edit
-                        </Link>
-                      </TableCell>
-                    ) : null}
+          <div className="wc-cms-table-card">
+            <div className="wc-dash-table-wrap">
+              <Table className="wc-dash-table">
+                <TableHead>
+                  <TableRow>
+                    <TableHeaderCell>Title</TableHeaderCell>
+                    <TableHeaderCell>Kind</TableHeaderCell>
+                    <TableHeaderCell>Status</TableHeaderCell>
+                    <TableHeaderCell>Event</TableHeaderCell>
+                    <TableHeaderCell>Sort</TableHeaderCell>
+                    {canWrite ? <TableHeaderCell>Edit</TableHeaderCell> : null}
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHead>
+                <TableBody>
+                  {posts.map((post) => (
+                    <TableRow key={post.id}>
+                      <TableCell>{post.title}</TableCell>
+                      <TableCell>
+                        <span className="wc-cms-badge">{kindLabel(post.kind)}</span>
+                      </TableCell>
+                      <TableCell>
+                        <span
+                          className={
+                            post.is_published
+                              ? "wc-cms-badge wc-cms-badge-published"
+                              : "wc-cms-badge wc-cms-badge-draft"
+                          }
+                        >
+                          {post.is_published ? "Published" : "Draft"}
+                        </span>
+                      </TableCell>
+                      <TableCell>{post.event_on ?? "—"}</TableCell>
+                      <TableCell>{post.sort_order}</TableCell>
+                      {canWrite ? (
+                        <TableCell>
+                          <Link
+                            href={`/dashboard/public/${post.id}/edit`}
+                            className="wc-dash-view-btn"
+                          >
+                            Edit
+                          </Link>
+                        </TableCell>
+                      ) : null}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </div>
         )}
       </section>

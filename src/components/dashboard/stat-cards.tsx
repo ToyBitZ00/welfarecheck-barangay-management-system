@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatCardIcon } from "./stat-card-icons";
 import type { DashboardStatCard } from "./types";
 
 export default function StatCards({ cards }: { cards: DashboardStatCard[] }) {
@@ -11,8 +12,11 @@ export default function StatCards({ cards }: { cards: DashboardStatCard[] }) {
       {cards.map((card) => (
         <li key={card.key}>
           <Link href={card.href} className="wc-stat-card">
-            <p className="wc-stat-label">{card.label}</p>
-            <p className="wc-stat-value">{card.value}</p>
+            <div className="wc-stat-copy">
+              <p className="wc-stat-label">{card.label}</p>
+              <p className="wc-stat-value">{card.value}</p>
+            </div>
+            <StatCardIcon statKey={card.key} />
           </Link>
         </li>
       ))}

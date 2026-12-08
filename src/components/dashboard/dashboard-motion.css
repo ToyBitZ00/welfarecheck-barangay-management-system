@@ -1,0 +1,274 @@
+/* Dashboard Soft UI motion — matches login / landing feel */
+
+.wc-dash-shell {
+  --wc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wc-rise: 680ms;
+  --motion: 240ms;
+}
+
+@keyframes wc-soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    filter: blur(2.5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes wc-soft-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Page root enters softly */
+.wc-dash-main > * {
+  animation: wc-soft-rise var(--wc-rise) var(--wc-ease) both;
+}
+
+.wc-dash-page-title,
+.wc-page-title {
+  animation: wc-soft-rise 720ms var(--wc-ease) 40ms both;
+}
+
+.wc-dash-page-subtitle,
+.wc-page-subtitle {
+  animation: wc-soft-rise 720ms var(--wc-ease) 100ms both;
+}
+
+.wc-page-actions {
+  animation: wc-soft-rise 720ms var(--wc-ease) 140ms both;
+}
+
+/* Stat cards stagger */
+.wc-stat-grid > li {
+  animation: wc-soft-rise 620ms var(--wc-ease) both;
+}
+
+.wc-stat-grid > li:nth-child(1) {
+  animation-delay: 60ms;
+}
+.wc-stat-grid > li:nth-child(2) {
+  animation-delay: 100ms;
+}
+.wc-stat-grid > li:nth-child(3) {
+  animation-delay: 140ms;
+}
+.wc-stat-grid > li:nth-child(4) {
+  animation-delay: 180ms;
+}
+.wc-stat-grid > li:nth-child(5) {
+  animation-delay: 220ms;
+}
+.wc-stat-grid > li:nth-child(6) {
+  animation-delay: 260ms;
+}
+.wc-stat-grid > li:nth-child(7) {
+  animation-delay: 300ms;
+}
+.wc-stat-grid > li:nth-child(8) {
+  animation-delay: 340ms;
+}
+.wc-stat-grid > li:nth-child(9) {
+  animation-delay: 380ms;
+}
+.wc-stat-grid > li:nth-child(10) {
+  animation-delay: 420ms;
+}
+
+.wc-stat-card {
+  transition:
+    border-color 280ms var(--wc-ease),
+    background-color 280ms var(--wc-ease),
+    transform 280ms var(--wc-ease);
+}
+
+.wc-stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.wc-stat-icon {
+  transition:
+    color 280ms var(--wc-ease),
+    opacity 280ms var(--wc-ease),
+    transform 320ms var(--wc-ease);
+}
+
+.wc-stat-card:hover .wc-stat-icon {
+  transform: scale(1.06);
+}
+
+/* Quick actions */
+.wc-quick-actions > li {
+  animation: wc-soft-rise 600ms var(--wc-ease) both;
+}
+
+.wc-quick-actions > li:nth-child(1) {
+  animation-delay: 180ms;
+}
+.wc-quick-actions > li:nth-child(2) {
+  animation-delay: 230ms;
+}
+.wc-quick-actions > li:nth-child(3) {
+  animation-delay: 280ms;
+}
+.wc-quick-actions > li:nth-child(4) {
+  animation-delay: 330ms;
+}
+.wc-quick-actions > li:nth-child(5) {
+  animation-delay: 380ms;
+}
+
+.wc-quick-btn {
+  transition:
+    background-color 240ms var(--wc-ease),
+    transform 240ms var(--wc-ease),
+    filter 240ms ease;
+}
+
+.wc-quick-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+/* Panels / sections */
+.wc-panel,
+.wc-dash-section,
+.wc-dash-empty-panel {
+  animation: wc-soft-rise 700ms var(--wc-ease) 120ms both;
+}
+
+.wc-dash-section-title {
+  animation: wc-soft-rise 650ms var(--wc-ease) 80ms both;
+}
+
+/* Buttons feel smoother */
+.wc-btn,
+.wc-btn-row,
+a.wc-btn {
+  transition:
+    background-color 240ms var(--wc-ease),
+    transform 240ms var(--wc-ease),
+    filter 220ms ease,
+    border-color 240ms ease;
+}
+
+.wc-btn:hover,
+a.wc-btn:hover {
+  transform: translateY(-1px);
+}
+
+.wc-btn:active,
+a.wc-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Tables — light row hover, first rows ease in */
+.wc-panel tbody tr {
+  transition: background-color 200ms ease;
+}
+
+.wc-panel tbody tr:nth-child(-n + 8) {
+  animation: wc-soft-fade 520ms var(--wc-ease) both;
+}
+
+.wc-panel tbody tr:nth-child(1) {
+  animation-delay: 80ms;
+}
+.wc-panel tbody tr:nth-child(2) {
+  animation-delay: 120ms;
+}
+.wc-panel tbody tr:nth-child(3) {
+  animation-delay: 160ms;
+}
+.wc-panel tbody tr:nth-child(4) {
+  animation-delay: 200ms;
+}
+.wc-panel tbody tr:nth-child(5) {
+  animation-delay: 240ms;
+}
+.wc-panel tbody tr:nth-child(6) {
+  animation-delay: 280ms;
+}
+.wc-panel tbody tr:nth-child(7) {
+  animation-delay: 320ms;
+}
+.wc-panel tbody tr:nth-child(8) {
+  animation-delay: 360ms;
+}
+
+/* Glass sidebar polish */
+.wc-glass-nav-link,
+.wc-glass-logout {
+  transition:
+    background-color 220ms var(--wc-ease),
+    border-color 220ms var(--wc-ease),
+    transform 220ms var(--wc-ease),
+    box-shadow 220ms var(--wc-ease);
+}
+
+.wc-glass-sidebar-expanded .wc-glass-nav-link:hover,
+.wc-glass-sidebar-expanded .wc-glass-logout:hover {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-dash-main > *,
+  .wc-dash-page-title,
+  .wc-page-title,
+  .wc-dash-page-subtitle,
+  .wc-page-subtitle,
+  .wc-page-actions,
+  .wc-stat-grid > li,
+  .wc-quick-actions > li,
+  .wc-panel,
+  .wc-dash-section,
+  .wc-dash-empty-panel,
+  .wc-dash-section-title,
+  .wc-panel tbody tr:nth-child(-n + 8) {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .wc-stat-card,
+  .wc-stat-icon,
+  .wc-quick-btn,
+  .wc-btn,
+  .wc-btn-row,
+  a.wc-btn,
+  .wc-glass-nav-link,
+  .wc-glass-logout {
+    transition: none !important;
+  }
+
+  .wc-stat-card:hover,
+  .wc-stat-card:hover .wc-stat-icon,
+  .wc-quick-btn:hover,
+  .wc-btn:hover,
+  a.wc-btn:hover,
+  .wc-glass-sidebar-expanded .wc-glass-nav-link:hover,
+  .wc-glass-sidebar-expanded .wc-glass-logout:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .wc-dash-main > *,
+  .wc-stat-grid > li,
+  .wc-panel,
+  .wc-dash-section {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
