@@ -7,6 +7,7 @@ import { IconLogout } from "./dashboard-nav-icons";
 import DashboardNav from "./dashboard-nav";
 import LoginSplash from "./login-splash";
 import type { DashboardShellProps } from "./types";
+import "./dashboard-motion.css";
 
 function initialsFromName(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
