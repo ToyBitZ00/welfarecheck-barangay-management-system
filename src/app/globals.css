@@ -1143,24 +1143,41 @@ h6,
 }
 
 .wc-stat-card {
+  position: relative;
   display: flex;
-  min-height: 6.5rem;
-  flex-direction: column;
+  min-height: 7.25rem;
+  overflow: hidden;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, white);
   border-radius: 0.9rem;
   background: var(--surface);
-  box-shadow: var(--elev-soft);
-  padding: 1rem 1.1rem;
+  box-shadow: none;
+  padding: 1.05rem 0.85rem 1.05rem 1.2rem;
   color: var(--ink);
   text-decoration: none;
   transition:
-    box-shadow var(--motion) ease,
-    transform var(--motion) ease;
+    border-color var(--motion) ease,
+    background-color var(--motion) ease;
 }
 
 .wc-stat-card:hover {
-  box-shadow: var(--elev-raised);
-  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent-muted) 22%, var(--surface));
+  box-shadow: none;
+}
+
+.wc-stat-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
 }
 
 .wc-stat-label {
@@ -1168,11 +1185,41 @@ h6,
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+.wc-stat-icon {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  width: 5.25rem;
+  height: 5.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-right: -0.15rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 28%, var(--login-gold, #e8b15a));
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.wc-stat-card:hover .wc-stat-icon {
+  color: color-mix(in srgb, var(--ink) 42%, var(--login-gold, #e8b15a));
+  opacity: 1;
+}
+
+.wc-stat-icon-svg {
+  display: block;
+  width: 4.6rem;
+  height: 4.6rem;
 }
 
 .wc-stat-value {
-  margin: 0.5rem 0 0;
-  font-size: 2rem;
+  margin: 0;
+  font-size: 2.15rem;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
