@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PublicMural from "./public-mural";
 import PublicReveal from "./public-reveal";
+import SmoothAnchor from "./smooth-anchor";
 import type {
   PublicLandingViewProps,
   PublicOfficialCard,
@@ -215,14 +216,14 @@ export default function PublicLandingView({
                     Facebook page
                   </a>
                 ) : (
-                  <a href="#updates" className="wc-public-cta-ghost">
+                  <SmoothAnchor href="#updates" className="wc-public-cta-ghost">
                     Browse updates
-                  </a>
+                  </SmoothAnchor>
                 )}
               </div>
             </div>
           </div>
-          <a
+          <SmoothAnchor
             href="#updates"
             className="wc-public-scroll-hint"
             aria-label="Scroll to updates"
@@ -243,7 +244,7 @@ export default function PublicLandingView({
                 strokeLinejoin="round"
               />
             </svg>
-          </a>
+          </SmoothAnchor>
         </section>
 
         <div className="wc-public-rule" aria-hidden="true">
