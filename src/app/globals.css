@@ -1089,6 +1089,7 @@ h6,
 .wc-page-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.55rem;
 }
 
@@ -1475,10 +1476,24 @@ h6,
 }
 
 /* Side-by-side action buttons — overrides default full width */
-.wc-btn-row {
-  width: auto;
-  min-width: 7rem;
-  flex: 1 1 0;
+a.wc-btn.wc-btn-row,
+button.wc-btn.wc-btn-row,
+.wc-btn.wc-btn-row {
+  display: inline-flex;
+  width: auto !important;
+  max-width: none;
+  min-width: max-content;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
 }
 
 /* Icon-only control — must beat .wc-btn { width: 100% } */
