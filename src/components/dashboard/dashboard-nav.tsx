@@ -156,9 +156,6 @@ export default function DashboardNav({
                       ) : null}
                     </span>
                     <span className="wc-glass-nav-label">{item.label}</span>
-                    <span className="wc-glass-tooltip" role="tooltip">
-                      {item.label}
-                    </span>
                   </Link>
                 </li>
               );

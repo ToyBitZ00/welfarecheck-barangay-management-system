@@ -60,6 +60,10 @@
   --radius-control: 0.75rem;
   --radius-panel: 1rem;
   --radius-pill: 9999px;
+  /* Apple-style continuous corner (squircle); falls back to smooth rounded rect */
+  --radius-squircle: 1.375rem;
+  --radius-squircle-sm: 0.95rem;
+  --radius-squircle-icon: 28%;
   --touch: 2.75rem;
   --motion: 200ms;
 }
@@ -104,14 +108,15 @@
   --color-action-border-light: var(--action-border-light);
   --color-action-subtle-hover: var(--action-subtle-hover);
 
-  --font-sans: var(--font-geist-sans), "Segoe UI", Tahoma, sans-serif;
+  --font-sans: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
 
   --radius-control: 0.75rem;
   --radius-panel: 1rem;
   --radius-pill: 9999px;
+  --radius-squircle: 1.375rem;
 
   --shadow-soft: 0 4px 14px rgb(63 42 30 / 0.12);
   --shadow-raised: 0 6px 18px rgb(63 42 30 / 0.16);
@@ -127,6 +132,46 @@
 
 html {
   color-scheme: light;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Apple squircle — progressive enhancement via corner-shape */
+.wc-squircle,
+.wc-btn,
+.wc-quick-btn,
+.wc-login-back,
+.wc-glass-menu-toggle,
+.wc-glass-expand-btn {
+  border-radius: var(--radius-squircle);
+  corner-shape: squircle;
+}
+
+.wc-glass-brand-seal,
+.wc-glass-avatar,
+.wc-btn.wc-btn-icon,
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
+  .wc-glass-nav-link:hover
+  .wc-glass-nav-icon,
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
+  .wc-glass-logout:hover
+  .wc-glass-nav-icon,
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
+  .wc-glass-nav-link-active
+  .wc-glass-nav-icon {
+  border-radius: var(--radius-squircle-icon);
+  corner-shape: squircle;
 }
 
 body {
@@ -135,6 +180,28 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   font-size: 1rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.wc-page-title,
+.wc-dash-page-title,
+.wc-dash-section-title,
+.wc-login-title,
+.wc-modal-title,
+.wc-appt-title,
+.wc-public-hero-title,
+.wc-public-hero-brand,
+.wc-public-feed-title,
+.wc-login-splash-welcome,
+.wc-login-splash-brand {
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
 }
 
 /* Login — cream page, corner waves, faded seals (opacity on seal layer only) */
@@ -207,7 +274,7 @@ body {
   justify-content: center;
   gap: 0.35rem;
   border: 1.5px solid var(--login-gold);
-  border-radius: 1.75rem;
+  border-radius: var(--radius-squircle);
   background: var(--login-card);
   color: var(--login-green);
   box-shadow: var(--elev-raised);
@@ -253,7 +320,7 @@ body {
 .wc-login-title {
   margin: 0;
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -359,7 +426,7 @@ body {
   }
 }
 
-/* Glass sidebar (Glassy Sidebar V5) — floating overlay pill */
+/* Glass sidebar — fixed rail; main padding tracks width so content never sits under it */
 .wc-dash-shell {
   --wc-glass-collapsed: 4.75rem; /* ~76px */
   --wc-glass-expanded: 15.5rem; /* 248px */
@@ -375,10 +442,15 @@ body {
   --wc-glass-row: 2.5rem;
   --wc-glass-slot: 2.25rem;
   --wc-glass-icon: 1.25rem;
-  --wc-glass-inline: calc((var(--wc-glass-collapsed) - var(--wc-glass-slot)) / 2);
+  /* Fixed inset so icons stay centered in the collapsed rail */
+  --wc-glass-inline: 1.25rem;
   min-height: 100vh;
   background: var(--background);
   color: var(--ink);
+}
+
+.wc-dash-shell-expanded {
+  --wc-glass-pad: calc(var(--wc-glass-expanded) + var(--wc-glass-inset) * 2);
 }
 
 .wc-glass-menu-toggle,
@@ -443,7 +515,7 @@ body {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--wc-glass-border);
-  border-radius: 9999px;
+  border-radius: var(--radius-squircle-icon);
   background: color-mix(in srgb, var(--accent) 55%, white);
   color: var(--ink);
   box-shadow: 0 4px 14px rgb(63 42 30 / 0.16);
@@ -486,7 +558,7 @@ body {
   width: var(--wc-glass-slot);
   height: var(--wc-glass-slot);
   flex-shrink: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle-icon);
   object-fit: cover;
   box-shadow: var(--elev-soft);
   transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1);
@@ -609,7 +681,8 @@ body {
   align-items: center;
   gap: 0.65rem;
   border: 1px solid transparent;
-  border-radius: 0.85rem;
+  border-radius: var(--radius-squircle-sm);
+  corner-shape: squircle;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -705,7 +778,7 @@ body {
   .wc-glass-logout:hover
   .wc-glass-nav-icon {
   background: rgb(255 255 255 / 0.45);
-  border-radius: 9999px;
+  border-radius: var(--radius-squircle-icon);
 }
 
 .wc-glass-nav-link-active {
@@ -725,7 +798,7 @@ body {
   .wc-glass-nav-link-active
   .wc-glass-nav-icon {
   background: color-mix(in srgb, var(--accent) 52%, white);
-  border-radius: 9999px;
+  border-radius: var(--radius-squircle-icon);
   box-shadow: 0 3px 10px rgb(63 42 30 / 0.1);
 }
 
@@ -746,43 +819,6 @@ body {
 .wc-glass-sidebar-expanded .wc-glass-nav-label {
   opacity: 1;
   transition: opacity 280ms ease 180ms;
-}
-
-.wc-glass-tooltip {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 0.85rem);
-  z-index: 60;
-  display: none;
-  width: max-content;
-  max-width: 11rem;
-  border: 1px solid var(--wc-glass-border);
-  border-radius: 0.6rem;
-  background: var(--wc-glass-bg-solid);
-  color: var(--ink);
-  box-shadow: var(--wc-glass-shadow);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.2;
-  padding: 0.35rem 0.55rem;
-  pointer-events: none;
-  transform: translateY(-50%);
-  white-space: nowrap;
-}
-
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-nav-link:hover
-  .wc-glass-tooltip,
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-nav-link:focus-visible
-  .wc-glass-tooltip,
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-logout:hover
-  .wc-glass-tooltip,
-.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
-  .wc-glass-logout:focus-visible
-  .wc-glass-tooltip {
-  display: block;
 }
 
 .wc-glass-footer {
@@ -814,7 +850,7 @@ body {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--wc-glass-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle-icon);
   background: color-mix(in srgb, var(--accent) 35%, white);
   color: var(--ink);
   font-size: 0.68rem;
@@ -883,6 +919,7 @@ body {
   min-width: 0;
   padding: 1.25rem 1rem 2.5rem;
   padding-left: var(--wc-glass-pad);
+  transition: padding-left var(--wc-glass-dur) var(--wc-glass-ease);
 }
 
 @media (min-width: 768px) {
@@ -898,6 +935,7 @@ body {
   }
 
   .wc-glass-sidebar,
+  .wc-dash-main,
   .wc-glass-brand-text,
   .wc-glass-nav-label,
   .wc-glass-nav-category,
@@ -928,9 +966,8 @@ body {
   }
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .wc-glass-panel,
-  .wc-glass-tooltip {
+@supports not (backdrop-filter: blur(1px)) {
+  .wc-glass-panel {
     background: var(--wc-glass-bg-solid);
   }
 }
@@ -949,7 +986,7 @@ body {
     margin: 0.65rem 0.65rem 0;
     min-height: 2.5rem;
     border: 1px solid var(--wc-glass-border);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-squircle);
     background: var(--wc-glass-bg-solid);
     background: var(--wc-glass-bg);
     color: var(--ink);
@@ -1015,10 +1052,6 @@ body {
     margin: 0;
   }
 
-  .wc-glass-tooltip {
-    display: none !important;
-  }
-
   .wc-dash-main {
     padding: 0.75rem 1rem 2rem;
     padding-left: 1rem;
@@ -1044,6 +1077,7 @@ body {
 .wc-dash-page-title,
 .wc-page-title {
   margin: 0;
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -1191,7 +1225,7 @@ body {
   min-height: var(--touch);
   align-items: center;
   gap: 0.4rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle);
   background: var(--surface-header);
   color: var(--ink);
   box-shadow: var(--elev-soft);
@@ -1295,7 +1329,8 @@ body {
   display: inline-flex;
   min-height: 2.25rem;
   align-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle-sm);
+  corner-shape: squircle;
   background: var(--surface-header);
   color: var(--ink);
   box-shadow: var(--elev-soft);
@@ -1336,7 +1371,7 @@ body {
   cursor: pointer;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle);
   padding: 0.5rem 1rem;
   font-size: 1rem;
   font-weight: 500;

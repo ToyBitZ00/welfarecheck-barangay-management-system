@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/primitives";
 import { IconLogout } from "./dashboard-nav-icons";
 import DashboardNav from "./dashboard-nav";
+import LoginSplash from "./login-splash";
 import type { DashboardShellProps } from "./types";
 
 function initialsFromName(name: string) {
@@ -36,7 +37,17 @@ export default function DashboardShell({
   }
 
   return (
-    <div className="wc-dash-shell">
+    <div
+      className={[
+        "wc-dash-shell",
+        pinned ? "wc-dash-shell-expanded" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <Suspense fallback={null}>
+        <LoginSplash />
+      </Suspense>
       <button
         type="button"
         className="wc-glass-menu-toggle print:hidden"
@@ -143,9 +154,6 @@ export default function DashboardShell({
                     <IconLogout />
                   </span>
                   <span className="wc-glass-nav-label">Log out</span>
-                  <span className="wc-glass-tooltip" role="tooltip">
-                    Log out
-                  </span>
                 </Button>
               </form>
             </div>
