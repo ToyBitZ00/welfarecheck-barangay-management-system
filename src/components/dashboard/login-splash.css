@@ -1,0 +1,166 @@
+.wc-login-splash {
+  --wc-splash-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: var(--login-bg, #f9f0dc);
+  overflow: hidden;
+  animation: wc-splash-fade-in 420ms var(--wc-splash-ease) both;
+}
+
+.wc-login-splash-exit {
+  animation: wc-splash-fade-out 520ms var(--wc-splash-ease) both;
+  pointer-events: none;
+}
+
+.wc-login-splash-glow {
+  position: absolute;
+  width: min(70vw, 28rem);
+  height: min(70vw, 28rem);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--login-gold, #e8b15a) 55%, transparent),
+    transparent 68%
+  );
+  filter: blur(8px);
+  opacity: 0.55;
+  animation: wc-splash-glow 1.6s var(--wc-splash-ease) both;
+  pointer-events: none;
+}
+
+.wc-login-splash-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 28%;
+  corner-shape: squircle;
+  background: color-mix(in srgb, var(--login-card, #fff) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 70%, transparent);
+  box-shadow: var(--elev-raised, 0 6px 18px rgb(63 42 30 / 0.16));
+  animation: wc-splash-mark 900ms var(--wc-splash-ease) both;
+}
+
+.wc-login-splash-seal {
+  width: 6.25rem;
+  height: 6.25rem;
+  object-fit: contain;
+  border-radius: 28%;
+  corner-shape: squircle;
+  animation: wc-splash-seal 1.1s var(--wc-splash-ease) 80ms both;
+}
+
+.wc-login-splash-brand {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--login-green, #1b4d3e);
+  animation: wc-splash-rise 800ms var(--wc-splash-ease) 220ms both;
+}
+
+.wc-login-splash-sub {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #5c4336);
+  animation: wc-splash-rise 800ms var(--wc-splash-ease) 320ms both;
+}
+
+@keyframes wc-splash-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wc-splash-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes wc-splash-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+
+@keyframes wc-splash-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes wc-splash-seal {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wc-splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-login-splash,
+  .wc-login-splash-exit,
+  .wc-login-splash-glow,
+  .wc-login-splash-mark,
+  .wc-login-splash-seal,
+  .wc-login-splash-brand,
+  .wc-login-splash-sub {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

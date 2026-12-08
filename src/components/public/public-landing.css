@@ -154,7 +154,8 @@
   align-items: center;
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--wc-public-terra-deep) 35%, transparent);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle, 1.375rem);
+  corner-shape: squircle;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--wc-public-terra) 92%, white),
@@ -342,7 +343,8 @@
   min-height: 2.85rem;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle, 1.375rem);
+  corner-shape: squircle;
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 700;

@@ -60,6 +60,10 @@
   --radius-control: 0.75rem;
   --radius-panel: 1rem;
   --radius-pill: 9999px;
+  /* Apple-style continuous corner (squircle); falls back to smooth rounded rect */
+  --radius-squircle: 1.375rem;
+  --radius-squircle-sm: 0.95rem;
+  --radius-squircle-icon: 28%;
   --touch: 2.75rem;
   --motion: 200ms;
 }
@@ -112,6 +116,7 @@
   --radius-control: 0.75rem;
   --radius-panel: 1rem;
   --radius-pill: 9999px;
+  --radius-squircle: 1.375rem;
 
   --shadow-soft: 0 4px 14px rgb(63 42 30 / 0.12);
   --shadow-raised: 0 6px 18px rgb(63 42 30 / 0.16);
@@ -127,6 +132,33 @@
 
 html {
   color-scheme: light;
+}
+
+/* Apple squircle — progressive enhancement via corner-shape */
+.wc-squircle,
+.wc-btn,
+.wc-quick-btn,
+.wc-login-back,
+.wc-glass-menu-toggle,
+.wc-glass-expand-btn {
+  border-radius: var(--radius-squircle);
+  corner-shape: squircle;
+}
+
+.wc-glass-brand-seal,
+.wc-glass-avatar,
+.wc-btn.wc-btn-icon,
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
+  .wc-glass-nav-link:hover
+  .wc-glass-nav-icon,
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
+  .wc-glass-logout:hover
+  .wc-glass-nav-icon,
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded)
+  .wc-glass-nav-link-active
+  .wc-glass-nav-icon {
+  border-radius: var(--radius-squircle-icon);
+  corner-shape: squircle;
 }
 
 body {
@@ -207,7 +239,7 @@ body {
   justify-content: center;
   gap: 0.35rem;
   border: 1.5px solid var(--login-gold);
-  border-radius: 1.75rem;
+  border-radius: var(--radius-squircle);
   background: var(--login-card);
   color: var(--login-green);
   box-shadow: var(--elev-raised);
@@ -444,7 +476,7 @@ body {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--wc-glass-border);
-  border-radius: 9999px;
+  border-radius: var(--radius-squircle-icon);
   background: color-mix(in srgb, var(--accent) 55%, white);
   color: var(--ink);
   box-shadow: 0 4px 14px rgb(63 42 30 / 0.16);
@@ -487,7 +519,7 @@ body {
   width: var(--wc-glass-slot);
   height: var(--wc-glass-slot);
   flex-shrink: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle-icon);
   object-fit: cover;
   box-shadow: var(--elev-soft);
   transition: transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1);
@@ -610,7 +642,8 @@ body {
   align-items: center;
   gap: 0.65rem;
   border: 1px solid transparent;
-  border-radius: 0.85rem;
+  border-radius: var(--radius-squircle-sm);
+  corner-shape: squircle;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -706,7 +739,7 @@ body {
   .wc-glass-logout:hover
   .wc-glass-nav-icon {
   background: rgb(255 255 255 / 0.45);
-  border-radius: 9999px;
+  border-radius: var(--radius-squircle-icon);
 }
 
 .wc-glass-nav-link-active {
@@ -726,7 +759,7 @@ body {
   .wc-glass-nav-link-active
   .wc-glass-nav-icon {
   background: color-mix(in srgb, var(--accent) 52%, white);
-  border-radius: 9999px;
+  border-radius: var(--radius-squircle-icon);
   box-shadow: 0 3px 10px rgb(63 42 30 / 0.1);
 }
 
@@ -778,7 +811,7 @@ body {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--wc-glass-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle-icon);
   background: color-mix(in srgb, var(--accent) 35%, white);
   color: var(--ink);
   font-size: 0.68rem;
@@ -912,7 +945,7 @@ body {
     margin: 0.65rem 0.65rem 0;
     min-height: 2.5rem;
     border: 1px solid var(--wc-glass-border);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-squircle);
     background: var(--wc-glass-bg-solid);
     background: var(--wc-glass-bg);
     color: var(--ink);
@@ -1150,7 +1183,7 @@ body {
   min-height: var(--touch);
   align-items: center;
   gap: 0.4rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle);
   background: var(--surface-header);
   color: var(--ink);
   box-shadow: var(--elev-soft);
@@ -1254,7 +1287,8 @@ body {
   display: inline-flex;
   min-height: 2.25rem;
   align-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle-sm);
+  corner-shape: squircle;
   background: var(--surface-header);
   color: var(--ink);
   box-shadow: var(--elev-soft);
@@ -1295,7 +1329,7 @@ body {
   cursor: pointer;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-squircle);
   padding: 0.5rem 1rem;
   font-size: 1rem;
   font-weight: 500;
