@@ -841,7 +841,35 @@
 
 .wc-public-officials-sk {
   border-top: var(--wc-public-frame-soft);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--wc-public-gold) 30%, transparent);
+  background:
+    radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      color-mix(in srgb, var(--login-green, #1b4d3e) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--login-green, #1b4d3e) 8%, #eef3ea) 0%,
+      color-mix(in srgb, var(--login-green-mid, #2f6b52) 6%, #e6efe4) 45%,
+      color-mix(in srgb, var(--wc-public-sand) 70%, #dce8d8) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--login-green-mid, #2f6b52) 22%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--login-gold, #e8b15a) 18%, transparent);
+}
+
+.wc-public-officials-sk .wc-public-mural {
+  opacity: 0.16;
+  filter: saturate(0.75) hue-rotate(28deg);
+}
+
+.wc-public-officials-sk .wc-public-officials-seal {
+  opacity: 0.14;
+}
+
+.wc-public-officials-sk .wc-public-officials-pill {
+  border-color: color-mix(in srgb, var(--login-green-mid, #2f6b52) 45%, var(--wc-public-gold));
+  color: var(--login-green-deep, #0f3a2e);
 }
 
 .wc-public-org-row > .wc-public-reveal {
