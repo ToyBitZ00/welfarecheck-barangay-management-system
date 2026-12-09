@@ -1123,6 +1123,48 @@ h6,
   padding: 1rem;
 }
 
+/* Users — compact create row + short role controls */
+.wc-users-create > label {
+  width: min(100%, 13.5rem);
+}
+
+.wc-users-create > label:nth-child(2) {
+  width: min(100%, 16rem);
+}
+
+.wc-users-create > label:nth-child(3) {
+  width: min(100%, 14rem);
+}
+
+.wc-users-create > label:nth-child(4) {
+  width: min(100%, 11rem);
+}
+
+.wc-users-create .wc-field,
+.wc-users-create .wc-soft-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.wc-users-role-form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wc-users-role-form .wc-soft-select {
+  width: 9.5rem;
+  min-width: 9.5rem;
+  max-width: 9.5rem;
+  flex: 0 0 9.5rem;
+}
+
+.wc-users-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
 .wc-stat-grid {
   display: grid;
   gap: 0.85rem;
