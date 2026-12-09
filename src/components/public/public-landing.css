@@ -839,6 +839,15 @@
   max-width: 68rem;
 }
 
+.wc-public-org-row-sk {
+  max-width: 72rem;
+}
+
+.wc-public-officials-sk {
+  border-top: var(--wc-public-frame-soft);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--wc-public-gold) 30%, transparent);
+}
+
 .wc-public-org-row > .wc-public-reveal {
   display: flex;
   width: min(100%, 11.5rem);

@@ -45,6 +45,13 @@ Keep all responses short. The first line is the answer or the next action. No pr
 - UI developers (two): implement Figma designs in `src/components/` and page layouts/styling. Pages stay server components that fetch data and pass props; presentational components take props and callbacks only and never import Supabase clients or Server Actions. Do not change function signatures, props contracts or add dependencies without asking Paul. Ask before changing a shared primitive in `src/components/ui/`.
 - Branches: `feature/ui-<name>`, one PR per screen, reviewed by Paul. Never commit to `main`. Fake data only. Never commit keys.
 
+
+## Performance and spacing rules
+- Every route segment has a `loading.tsx` using skeletons from `src/components/ui/Skeleton` that mirror the final layout. Slow independent sections sit in `<Suspense>`.
+- Fetch independent data in parallel (`Promise.all`), select only needed columns, paginate large lists server-side, and never cache user-specific or sensitive data across users.
+- Do not use `"use cache"`, `cacheComponents` or `partialPrefetching`.
+- Spacing and sizing follow an 8-point grid (8, 16, 24, 32, 40, 48, 64, ...); 4 only for tight gaps. No arbitrary pixel values in class names; use the design tokens. Print views are exempt.
+
 ### Done: roles and security
 
 Roles: `admin` (developer), `secretary`, `clerk`, `captain`, `resident`. RLS is role-based (migration 004). `profiles` row is auto-created on signup (default `resident`). Role changes are guarded by a DB trigger. `audit_log` is written by triggers only; never insert into it manually. Certificate header edit: admin and secretary only. Hard delete of residents: admin only (everyone else archives). User creation needs `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC`). Always enforce roles in Server Actions too, not only in the UI.
@@ -55,3 +62,4 @@ Hard delete of residents is admin only. Senior status is derived by `isSenior()`
 ### Next up
 KP/census/xlsx/backup optional; production privacy setup. VERIFY resident-account appointment portal later. UI developers implement finished screens in parallel.
 Spec: Barangay Buga requirements. VERIFY items stay configurable. Next new migration is 015.
+Polish passes before release: 8-point grid, then performance and skeletons.

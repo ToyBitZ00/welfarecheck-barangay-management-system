@@ -1149,6 +1149,48 @@ h6,
   padding: var(--space-16);
 }
 
+/* Users — compact create row + short role controls */
+.wc-users-create > label {
+  width: min(100%, 13.5rem);
+}
+
+.wc-users-create > label:nth-child(2) {
+  width: min(100%, 16rem);
+}
+
+.wc-users-create > label:nth-child(3) {
+  width: min(100%, 14rem);
+}
+
+.wc-users-create > label:nth-child(4) {
+  width: min(100%, 11rem);
+}
+
+.wc-users-create .wc-field,
+.wc-users-create .wc-soft-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.wc-users-role-form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wc-users-role-form .wc-soft-select {
+  width: 9.5rem;
+  min-width: 9.5rem;
+  max-width: 9.5rem;
+  flex: 0 0 9.5rem;
+}
+
+.wc-users-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
 .wc-stat-grid {
   display: grid;
   gap: var(--space-16);
@@ -1663,16 +1705,47 @@ button.wc-btn.wc-btn-row,
   height: var(--icon-20);
 }
 
-/* Modern select — Soft UI Evolution: 8–10px radius, not pill-shaped */
+/* Soft select — same box language as .wc-field */
+.wc-soft-select {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  min-width: 10.5rem;
+  vertical-align: top;
+  /* Kill outer box styles when callers pass Tailwind field classes */
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.wc-soft-select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .wc-select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
   min-height: var(--touch);
   width: 100%;
-  min-width: 10.5rem;
+  min-width: 0;
   cursor: pointer;
   border-radius: var(--radius-control);
   border: 1px solid var(--border);
@@ -1685,14 +1758,23 @@ button.wc-btn.wc-btn-row,
   padding: var(--space-8) var(--space-48) var(--space-8) var(--space-16);
   font-family: inherit;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--ink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  text-align: left;
+  box-shadow: var(--elev-soft);
+  outline: none;
   transition:
     border-color var(--motion) ease,
     background-color var(--motion) ease,
     box-shadow var(--motion) ease;
+}
+
+.wc-soft-select-value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .wc-select:hover {
@@ -1701,12 +1783,66 @@ button.wc-btn.wc-btn-row,
   box-shadow: var(--elev-soft);
 }
 
-.wc-select:focus-visible {
-  border-color: var(--accent);
+.wc-select:focus-visible,
+.wc-soft-select[data-open="true"] .wc-select {
+  border-color: var(--border-strong);
   background-color: var(--surface);
   box-shadow:
     var(--elev-soft),
     0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.wc-soft-select-menu {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: 0.4rem;
+  box-shadow: var(--elev-raised);
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.wc-soft-select-option {
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--motion) ease,
+    color var(--motion) ease;
+}
+
+.wc-soft-select-option.is-active,
+.wc-soft-select-option:hover {
+  background: var(--surface-hover);
+}
+
+.wc-soft-select-option.is-selected {
+  background: color-mix(in srgb, var(--accent-muted) 78%, var(--surface));
+  font-weight: 600;
+}
+
+.wc-soft-select-option.is-selected.is-active,
+.wc-soft-select-option.is-selected:hover {
+  background: color-mix(in srgb, var(--accent) 42%, var(--surface));
+}
+
+.wc-soft-select-option.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .wc-select option {
