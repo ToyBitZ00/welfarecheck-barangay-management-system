@@ -104,6 +104,18 @@ export default function SoftSelect({
     )
   );
 
+  function indexForValue(nextValue: string) {
+    return Math.max(
+      0,
+      options.findIndex((option) => option.value === nextValue)
+    );
+  }
+
+  function openMenu() {
+    setActiveIndex(indexForValue(currentValue));
+    setOpen(true);
+  }
+
   function updateMenuPosition() {
     const trigger = triggerRef.current;
     if (!trigger) return;
@@ -163,19 +175,14 @@ export default function SoftSelect({
 
   useEffect(() => {
     if (!open) return;
-    const index = Math.max(
-      0,
-      options.findIndex((option) => option.value === currentValue)
-    );
-    setActiveIndex(index);
     const frame = window.requestAnimationFrame(() => {
       const item = listRef.current?.querySelector<HTMLElement>(
-        `[data-index="${index}"]`
+        `[data-index="${activeIndex}"]`
       );
       item?.scrollIntoView({ block: "nearest" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [open, currentValue, options]);
+  }, [open, activeIndex]);
 
   function commit(next: string) {
     if (!isControlled) setInternalValue(next);
@@ -214,7 +221,7 @@ export default function SoftSelect({
     ) {
       event.preventDefault();
       if (!open) {
-        setOpen(true);
+        openMenu();
         return;
       }
       if (event.key === "ArrowDown") moveActive(1);
@@ -309,10 +316,19 @@ export default function SoftSelect({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         onClick={() => {
-          if (!disabled) setOpen((prev) => !prev);
+          if (disabled) return;
+          if (open) setOpen(false);
+          else openMenu();
         }}
         onKeyDown={onTriggerKeyDown}
-        onBlur={onBlur}
+        onBlur={() => {
+          const native = nativeRef.current;
+          if (!onBlur || !native) return;
+          onBlur({
+            target: native,
+            currentTarget: native,
+          } as Parameters<NonNullable<SelectProps["onBlur"]>>[0]);
+        }}
       >
         <span className="wc-soft-select-value">
           {selected?.label || "Select…"}
