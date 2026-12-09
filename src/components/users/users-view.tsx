@@ -38,33 +38,52 @@ export default function UsersView({
         </p>
       )}
 
-      <form action={createAccount} className="wc-page-form-panel">
-        <Input name="full_name" placeholder="Full name" className="wc-field" />
-        <Input
-          name="email"
-          type="email"
-          placeholder="Email"
-          required
-          className="wc-field"
-        />
-        <Input
-          name="password"
-          type="password"
-          placeholder="Temporary password"
-          required
-          minLength={6}
-          className="wc-field"
-        />
-        <Select name="role" required defaultValue="" className="wc-select">
-          <option value="" disabled>
-            Role
-          </option>
-          {availableRoles.map((option) => (
-            <option key={option} value={option}>
-              {option}
+      <form action={createAccount} className="wc-filter-bar wc-users-create">
+        <label>
+          Full name
+          <Input
+            name="full_name"
+            placeholder="Juan Dela Cruz"
+            className="wc-field"
+            autoComplete="name"
+          />
+        </label>
+        <label>
+          Email
+          <Input
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            required
+            className="wc-field"
+            autoComplete="email"
+          />
+        </label>
+        <label>
+          Temporary password
+          <Input
+            name="password"
+            type="password"
+            placeholder="Min. 6 characters"
+            required
+            minLength={6}
+            className="wc-field"
+            autoComplete="new-password"
+          />
+        </label>
+        <label>
+          Role
+          <Select name="role" required defaultValue="" className="wc-select">
+            <option value="" disabled>
+              Select role
             </option>
-          ))}
-        </Select>
+            {availableRoles.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
+        </label>
         <Button type="submit" className="wc-btn wc-btn-ink wc-btn-row">
           Create account
         </Button>
@@ -80,7 +99,7 @@ export default function UsersView({
         <EmptyState className="wc-dash-empty-panel">No users found.</EmptyState>
       ) : (
         <div className="wc-dash-table-wrap">
-          <Table className="wc-dash-table">
+          <Table className="wc-dash-table wc-users-table">
             <TableHead>
               <TableRow>
                 <TableHeaderCell>Name</TableHeaderCell>
@@ -94,12 +113,13 @@ export default function UsersView({
                   <TableCell>{profile.full_name || "-"}</TableCell>
                   <TableCell className="capitalize">{profile.role}</TableCell>
                   <TableCell>
-                    <form action={changeRole} className="flex flex-wrap gap-2">
+                    <form action={changeRole} className="wc-users-role-form">
                       <Input type="hidden" name="id" value={profile.id} />
                       <Select
                         name="role"
                         defaultValue={profile.role}
                         className="wc-select"
+                        aria-label={`Change role for ${profile.full_name || "user"}`}
                       >
                         {availableRoles.map((option) => (
                           <option key={option} value={option}>
@@ -107,7 +127,10 @@ export default function UsersView({
                           </option>
                         ))}
                       </Select>
-                      <Button type="submit" className="wc-btn wc-btn-secondary wc-btn-row">
+                      <Button
+                        type="submit"
+                        className="wc-btn wc-btn-secondary wc-btn-row"
+                      >
                         Save
                       </Button>
                     </form>

@@ -28,6 +28,16 @@ const SAMPLE_OFFICIALS: PublicOfficialCard[] = [
   { name: "Uncle Dags", title: "Barangay Kagawad" },
 ];
 
+const SAMPLE_SK_OFFICIALS: PublicOfficialCard[] = [
+  { name: "Wally Bayola", title: "SK Chairperson" },
+  { name: "Azi Acosta", title: "SK Kagawad" },
+  { name: "Aliya Raymundo", title: "SK Kagawad" },
+  { name: "AJ Raval", title: "SK Kagawad" },
+  { name: "Angela Khang", title: "SK Kagawad" },
+  { name: "Ayanna Misola", title: "SK Kagawad" },
+  { name: "Salome Salvi", title: "SK Kagawad" },
+];
+
 function excerpt(body: string, max = 110) {
   const text = body.trim().replace(/\s+/g, " ");
   if (!text) return "View details for this update.";
@@ -118,6 +128,79 @@ function BrandMark() {
   );
 }
 
+function OfficialsSection({
+  id,
+  title,
+  rows,
+  className = "",
+}: {
+  id: string;
+  title: string;
+  rows: PublicOfficialCard[][];
+  className?: string;
+}) {
+  const rowClass = (count: number, index: number) => {
+    if (index === 0 || count <= 1) return "wc-public-org-row-1";
+    if (count <= 2) return "wc-public-org-row-2";
+    if (count <= 5) return "wc-public-org-row-3";
+    return "wc-public-org-row-sk";
+  };
+
+  return (
+    <section
+      className={`wc-public-officials ${className}`.trim()}
+      aria-labelledby={id}
+    >
+      <div className="wc-public-officials-backdrop" aria-hidden="true">
+        <PublicMural className="wc-public-mural" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/barangay-seal.png"
+          alt=""
+          className="wc-public-officials-seal wc-public-officials-seal-buga"
+          width={280}
+          height={280}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/spusm-seal.png"
+          alt=""
+          className="wc-public-officials-seal wc-public-officials-seal-spu"
+          width={280}
+          height={280}
+        />
+      </div>
+
+      <div className="wc-public-officials-inner">
+        <PublicReveal>
+          <h2 id={id} className="wc-public-officials-pill">
+            {title}
+          </h2>
+        </PublicReveal>
+
+        <div className="wc-public-org">
+          {rows.map((row, rowIndex) =>
+            row.length ? (
+              <div
+                key={`${id}-row-${rowIndex}`}
+                className={`wc-public-org-row ${rowClass(row.length, rowIndex)}`}
+              >
+                {row.map((official, index) => (
+                  <OfficialCard
+                    key={`${official.name}-${official.title}-${index}`}
+                    official={official}
+                    delay={60 + rowIndex * 60 + index * 55}
+                  />
+                ))}
+              </div>
+            ) : null
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PublicLandingView({
   info,
   posts,
@@ -141,9 +224,15 @@ export default function PublicLandingView({
 
   const roster =
     officials && officials.length > 0 ? officials : SAMPLE_OFFICIALS;
-  const captain = roster[0];
-  const mid = roster.slice(1, 3);
-  const bottom = roster.slice(3, 8);
+  const barangayRows = [
+    roster.slice(0, 1),
+    roster.slice(1, 3),
+    roster.slice(3, 8),
+  ];
+  const skRows = [
+    SAMPLE_SK_OFFICIALS.slice(0, 1),
+    SAMPLE_SK_OFFICIALS.slice(1),
+  ];
 
   return (
     <div className="wc-public-page">
@@ -316,73 +405,18 @@ export default function PublicLandingView({
           </PublicReveal>
         </section>
 
-        <section
-          className="wc-public-officials"
-          aria-labelledby="wc-public-officials-title"
-        >
-          <div className="wc-public-officials-backdrop" aria-hidden="true">
-            <PublicMural className="wc-public-mural" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/barangay-seal.png"
-              alt=""
-              className="wc-public-officials-seal wc-public-officials-seal-buga"
-              width={280}
-              height={280}
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/spusm-seal.png"
-              alt=""
-              className="wc-public-officials-seal wc-public-officials-seal-spu"
-              width={280}
-              height={280}
-            />
-          </div>
+        <OfficialsSection
+          id="wc-public-officials-title"
+          title="Barangay Officials"
+          rows={barangayRows}
+        />
 
-          <div className="wc-public-officials-inner">
-            <PublicReveal>
-              <h2
-                id="wc-public-officials-title"
-                className="wc-public-officials-pill"
-              >
-                Barangay Officials
-              </h2>
-            </PublicReveal>
-
-            <div className="wc-public-org">
-              {captain ? (
-                <div className="wc-public-org-row wc-public-org-row-1">
-                  <OfficialCard official={captain} delay={60} />
-                </div>
-              ) : null}
-
-              {mid.length ? (
-                <div className="wc-public-org-row wc-public-org-row-2">
-                  {mid.map((official, index) => (
-                    <OfficialCard
-                      key={`${official.name}-${official.title}`}
-                      official={official}
-                      delay={120 + index * 70}
-                    />
-                  ))}
-                </div>
-              ) : null}
-
-              {bottom.length ? (
-                <div className="wc-public-org-row wc-public-org-row-3">
-                  {bottom.map((official, index) => (
-                    <OfficialCard
-                      key={`${official.name}-${official.title}`}
-                      official={official}
-                      delay={180 + index * 55}
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </section>
+        <OfficialsSection
+          id="wc-public-sk-title"
+          title="SK Officials"
+          rows={skRows}
+          className="wc-public-officials-sk"
+        />
 
         <section className="wc-public-strip" aria-label="Quick services">
           <div className="wc-public-rule" aria-hidden="true">
