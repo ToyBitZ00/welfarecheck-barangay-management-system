@@ -1,23 +1,22 @@
 import Link from "next/link";
+import { StatCardIcon } from "./stat-card-icons";
 import type { DashboardStatCard } from "./types";
 
 export default function StatCards({ cards }: { cards: DashboardStatCard[] }) {
   if (!cards.length) {
-    return <p className="text-sm text-gray-600">No counts available.</p>;
+    return <p className="text-sm text-ink-muted">No counts available.</p>;
   }
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+    <ul className="wc-stat-grid">
       {cards.map((card) => (
         <li key={card.key}>
-          <Link
-            href={card.href}
-            className="block rounded-control border p-4 hover:bg-gray-50"
-          >
-            <p className="text-sm text-gray-600">{card.label}</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums">
-              {card.value}
-            </p>
+          <Link href={card.href} className="wc-stat-card">
+            <div className="wc-stat-copy">
+              <p className="wc-stat-label">{card.label}</p>
+              <p className="wc-stat-value">{card.value}</p>
+            </div>
+            <StatCardIcon statKey={card.key} />
           </Link>
         </li>
       ))}

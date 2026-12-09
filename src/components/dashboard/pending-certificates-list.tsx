@@ -25,48 +25,48 @@ export default function PendingCertificatesList({
   rows: PendingCertificateRow[];
 }) {
   return (
-    <section>
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Pending certificate requests</h2>
+    <section className="wc-dash-section">
+      <div className="wc-dash-section-head">
+        <h2 className="wc-dash-section-title">Pending certificate requests</h2>
         <Link
           href="/dashboard/certificates?status=pending"
-          className="text-sm underline"
+          className="wc-dash-view-all"
         >
           View all
         </Link>
       </div>
       {rows.length === 0 ? (
-        <EmptyState className="text-sm text-gray-600">
+        <EmptyState className="wc-dash-empty-panel">
           No pending certificate requests.
         </EmptyState>
       ) : (
-        <Table className="w-full text-left text-sm">
-          <TableHead>
-            <TableRow className="border-b">
-              <TableHeaderCell className="p-2">Resident</TableHeaderCell>
-              <TableHeaderCell className="p-2">Type</TableHeaderCell>
-              <TableHeaderCell className="p-2">Date</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.id} className="border-b">
-                <TableCell className="p-2">
-                  <Link
-                    href={`/dashboard/certificates?status=pending`}
-                    className="underline"
-                  >
-                    {row.resident_name}
-                  </Link>
-                </TableCell>
-                <TableCell className="p-2">{row.type_name}</TableCell>
-                <TableCell className="p-2">
-                  {displayDate(row.created_at)}
-                </TableCell>
+        <div className="wc-dash-table-wrap">
+          <Table className="wc-dash-table">
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>Resident</TableHeaderCell>
+                <TableHeaderCell>Type</TableHeaderCell>
+                <TableHeaderCell>Date</TableHeaderCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell>
+                    <Link
+                      href="/dashboard/certificates?status=pending"
+                      className="wc-dash-row-link"
+                    >
+                      {row.resident_name}
+                    </Link>
+                  </TableCell>
+                  <TableCell>{row.type_name}</TableCell>
+                  <TableCell>{displayDate(row.created_at)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </section>
   );

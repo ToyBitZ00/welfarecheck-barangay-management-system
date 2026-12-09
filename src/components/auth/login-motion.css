@@ -1,0 +1,299 @@
+/* Login motion — matches landing Soft UI feel */
+
+.wc-login-page {
+  --wc-login-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
+}
+
+.wc-login-page::before,
+.wc-login-page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(52px);
+  opacity: 0.4;
+  animation: wc-login-orb 16s var(--wc-login-ease) infinite alternate;
+}
+
+.wc-login-page::before {
+  top: 12%;
+  left: 8%;
+  width: min(38vw, 22rem);
+  height: min(38vw, 22rem);
+  background: color-mix(in srgb, var(--login-gold) 45%, transparent);
+}
+
+.wc-login-page::after {
+  right: 6%;
+  bottom: 10%;
+  width: min(42vw, 24rem);
+  height: min(42vw, 24rem);
+  background: color-mix(in srgb, var(--login-green) 28%, transparent);
+  animation-duration: 22s;
+  animation-delay: -5s;
+}
+
+.wc-login-seal-left {
+  animation: wc-login-seal-left 14s ease-in-out infinite;
+}
+
+.wc-login-seal-right {
+  animation: wc-login-seal-right 16s ease-in-out infinite;
+}
+
+.wc-login-corner-tl {
+  animation: wc-login-corner-in 900ms var(--wc-login-ease) both;
+}
+
+.wc-login-corner-br {
+  animation: wc-login-corner-in 900ms var(--wc-login-ease) 120ms both;
+}
+
+.wc-login-back {
+  animation: wc-login-rise 700ms var(--wc-login-ease) 80ms both;
+  transition:
+    background-color 220ms ease,
+    box-shadow 280ms var(--wc-login-ease),
+    transform 280ms var(--wc-login-ease);
+}
+
+.wc-login-back:hover {
+  transform: translateY(-2px);
+}
+
+.wc-login-back:active {
+  transform: translateY(0);
+}
+
+.wc-login-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--login-card) 92%, transparent);
+  animation: wc-login-card-in 850ms var(--wc-login-ease) 100ms both;
+  transition:
+    transform 350ms var(--wc-login-ease),
+    box-shadow 350ms var(--wc-login-ease);
+}
+
+.wc-login-card:focus-within {
+  box-shadow:
+    var(--elev-raised),
+    0 0 0 3px color-mix(in srgb, var(--login-gold) 28%, transparent);
+}
+
+.wc-login-title {
+  animation: wc-login-rise 800ms var(--wc-login-ease) 180ms both;
+}
+
+.wc-login-field {
+  animation: wc-login-rise 750ms var(--wc-login-ease) both;
+}
+
+.wc-login-field-delay-1 {
+  animation-delay: 260ms;
+}
+
+.wc-login-field-delay-2 {
+  animation-delay: 340ms;
+}
+
+.wc-login-field .wc-field {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    transform 220ms var(--wc-login-ease);
+}
+
+.wc-login-field .wc-field:focus {
+  border-color: color-mix(in srgb, var(--login-green) 45%, var(--login-field-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-gold) 30%, transparent);
+  transform: translateY(-1px);
+}
+
+.wc-login-field-icon {
+  transition: color 200ms ease, transform 280ms var(--wc-login-ease);
+}
+
+.wc-login-field:focus-within .wc-login-field-icon {
+  color: var(--login-green);
+  transform: scale(1.06);
+}
+
+.wc-login-field-toggle {
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    transform 220ms var(--wc-login-ease);
+}
+
+.wc-login-field-toggle:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.wc-login-card .wc-btn-primary {
+  animation: wc-login-rise 750ms var(--wc-login-ease) 420ms both;
+  transition:
+    transform 280ms var(--wc-login-ease),
+    box-shadow 280ms var(--wc-login-ease),
+    filter 220ms ease;
+}
+
+.wc-login-card .wc-btn-primary:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: brightness(1.04);
+  box-shadow: none;
+}
+
+.wc-login-card .wc-btn-primary:active {
+  transform: translateY(0);
+}
+
+@keyframes wc-login-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes wc-login-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.35rem) scale(0.97);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes wc-login-corner-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wc-login-corner-br {
+  animation-name: wc-login-corner-br-in;
+}
+
+@keyframes wc-login-corner-br-in {
+  from {
+    opacity: 0;
+    transform: rotate(180deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes wc-login-seal-left {
+  0%,
+  100% {
+    transform: translate(-22%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-22%, -50%) translateY(-12px);
+  }
+}
+
+@keyframes wc-login-seal-right {
+  0%,
+  100% {
+    transform: translate(22%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(22%, -50%) translateY(10px);
+  }
+}
+
+@keyframes wc-login-orb {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 5%, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 768px) {
+  .wc-login-seal-left {
+    animation-name: wc-login-seal-left-sm;
+  }
+
+  .wc-login-seal-right {
+    animation-name: wc-login-seal-right-sm;
+  }
+
+  @keyframes wc-login-seal-left-sm {
+    0%,
+    100% {
+      transform: translate(-28%, -50%) translateY(0);
+    }
+    50% {
+      transform: translate(-28%, -50%) translateY(-10px);
+    }
+  }
+
+  @keyframes wc-login-seal-right-sm {
+    0%,
+    100% {
+      transform: translate(28%, -50%) translateY(0);
+    }
+    50% {
+      transform: translate(28%, -50%) translateY(8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-login-page::before,
+  .wc-login-page::after,
+  .wc-login-seal-left,
+  .wc-login-seal-right,
+  .wc-login-corner-tl,
+  .wc-login-corner-br,
+  .wc-login-back,
+  .wc-login-card,
+  .wc-login-title,
+  .wc-login-field,
+  .wc-login-card .wc-btn-primary {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .wc-login-corner-br {
+    transform: rotate(180deg) !important;
+  }
+
+  .wc-login-seal-left {
+    transform: translate(-22%, -50%) !important;
+  }
+
+  .wc-login-seal-right {
+    transform: translate(22%, -50%) !important;
+  }
+
+  .wc-login-field-toggle:hover {
+    transform: translateY(-50%) !important;
+  }
+}

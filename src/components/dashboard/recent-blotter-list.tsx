@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  Badge,
   EmptyState,
   Table,
   TableBody,
@@ -27,57 +28,69 @@ function labelStatus(value: string) {
   return value.replaceAll("_", " ");
 }
 
+function statusBadgeClass(status: string) {
+  const normalized = status.toLowerCase();
+  if (normalized.includes("open") || normalized.includes("ongoing")) {
+    return "wc-status-badge wc-status-badge-open";
+  }
+  return "wc-status-badge wc-status-badge-closed";
+}
+
 export default function RecentBlotterList({
   rows,
 }: {
   rows: RecentBlotterRow[];
 }) {
   return (
-    <section>
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Recent blotter entries</h2>
-        <Link href="/dashboard/blotter" className="text-sm underline">
+    <section className="wc-dash-section">
+      <div className="wc-dash-section-head">
+        <h2 className="wc-dash-section-title">Recent blotter entries</h2>
+        <Link href="/dashboard/blotter" className="wc-dash-view-all">
           View all
         </Link>
       </div>
       {rows.length === 0 ? (
-        <EmptyState className="text-sm text-gray-600">
+        <EmptyState className="wc-dash-empty-panel">
           No blotter entries yet.
         </EmptyState>
       ) : (
-        <Table className="w-full text-left text-sm">
-          <TableHead>
-            <TableRow className="border-b">
-              <TableHeaderCell className="p-2">Entry no.</TableHeaderCell>
-              <TableHeaderCell className="p-2">Type</TableHeaderCell>
-              <TableHeaderCell className="p-2">Status</TableHeaderCell>
-              <TableHeaderCell className="p-2">Incident date</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.id} className="border-b">
-                <TableCell className="p-2">
-                  <Link
-                    href={`/dashboard/blotter/${row.id}`}
-                    className="underline"
-                  >
-                    {row.entry_no}
-                  </Link>
-                </TableCell>
-                <TableCell className="p-2 capitalize">
-                  {labelType(row.entry_type)}
-                </TableCell>
-                <TableCell className="p-2 capitalize">
-                  {labelStatus(row.status)}
-                </TableCell>
-                <TableCell className="p-2">
-                  {displayDate(row.incident_at)}
-                </TableCell>
+        <div className="wc-dash-table-wrap">
+          <Table className="wc-dash-table">
+            <TableHead className="wc-dash-table-head">
+              <TableRow>
+                <TableHeaderCell>Entry No.</TableHeaderCell>
+                <TableHeaderCell>Type</TableHeaderCell>
+                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>Incident Date</TableHeaderCell>
+                <TableHeaderCell>Actions</TableHeaderCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="font-semibold">{row.entry_no}</TableCell>
+                  <TableCell className="capitalize">
+                    {labelType(row.entry_type)}
+                  </TableCell>
+                  <TableCell>
+                    <Badge className={statusBadgeClass(row.status)}>
+                      {labelStatus(row.status)}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>{displayDate(row.incident_at)}</TableCell>
+                  <TableCell>
+                    <Link
+                      href={`/dashboard/blotter/${row.id}`}
+                      className="wc-dash-view-btn"
+                    >
+                      View
+                    </Link>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </section>
   );

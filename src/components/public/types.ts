@@ -41,9 +41,17 @@ export type PublicActionState = {
   fields?: Record<string, string>;
 };
 
+export type PublicOfficialCard = {
+  name: string;
+  title: string;
+  committee?: string | null;
+};
+
 export type PublicLandingViewProps = {
   info: PublicBarangayInfo | null;
   posts: PublicPost[];
+  /** Optional public officials for the org chart (presentational). */
+  officials?: PublicOfficialCard[];
 };
 
 export type PublicPostDetailViewProps = {

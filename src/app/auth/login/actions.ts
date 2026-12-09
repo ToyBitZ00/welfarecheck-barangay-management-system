@@ -8,8 +8,9 @@ export async function login(formData: FormData) {
     email: String(formData.get("email")),
     password: String(formData.get("password")),
   });
-  if (error) redirect("/login?error=" + encodeURIComponent(error.message));
-  redirect("/dashboard");
+  if (error)
+    redirect("/auth/login?error=" + encodeURIComponent(error.message));
+  redirect("/dashboard?splash=1");
 }
 
 export async function logout() {

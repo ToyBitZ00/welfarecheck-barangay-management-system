@@ -62,12 +62,9 @@ export default function ResidentsView({
 
   return (
     <div className="w-full max-w-full" style={{ color: "var(--ink)" }}>
-      <div className="mb-8 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)] lg:items-center lg:gap-x-8 lg:gap-y-0">
-        <PageHeader
-          title="Residents"
-          titleClassName="font-sans text-4xl font-extrabold leading-none tracking-tight text-[color:var(--ink)]"
-        />
-        <div className="min-w-0 w-full lg:justify-self-stretch">
+      <div className="mb-8 flex flex-col gap-4 xl:flex-row xl:items-center xl:gap-6">
+        <PageHeader title="Residents" titleClassName="wc-page-title" />
+        <div className="min-w-0 w-full flex-1">
           <Suspense
             fallback={
               <div
@@ -88,13 +85,13 @@ export default function ResidentsView({
           </Suspense>
         </div>
         {(canManage || canTransfer) && (
-          <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row lg:w-48 lg:flex-col">
+          <div className="wc-page-actions shrink-0">
             {canTransfer && (
               <Link
                 href="/dashboard/transfers/new/out"
-                className="wc-btn wc-btn-primary"
+                className="wc-btn wc-btn-primary wc-btn-row"
               >
-                Transfer Resident
+                Transfer&nbsp;Resident
               </Link>
             )}
             {canManage &&
@@ -107,9 +104,9 @@ export default function ResidentsView({
               ) : (
                 <Link
                   href="/dashboard/residents/new"
-                  className="wc-btn wc-btn-secondary"
+                  className="wc-btn wc-btn-secondary wc-btn-row"
                 >
-                  Add Resident
+                  Add&nbsp;Resident
                 </Link>
               ))}
           </div>

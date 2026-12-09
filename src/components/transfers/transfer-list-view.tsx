@@ -32,54 +32,55 @@ export default function TransferListView({
   status,
 }: TransferListProps) {
   const canWrite = !!role && ["admin", "secretary"].includes(role);
-  const input = "rounded-control border p-control text-sm";
 
   return (
-    <div>
-      <PageHeader
-        title="Transfers"
-        titleClassName="text-2xl font-semibold"
-        actions={
-          canWrite ? (
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/dashboard/transfers/new/out"
-                className="rounded-control bg-action px-3 py-2 text-sm text-white"
-              >
-                New transfer out
-              </Link>
-              <Link
-                href="/dashboard/transfers/new/in"
-                className="rounded-control border px-3 py-2 text-sm"
-              >
-                New transfer in
-              </Link>
-            </div>
-          ) : undefined
-        }
-      />
+    <div className="wc-page">
+      <div className="wc-page-header">
+        <div>
+          <PageHeader title="Transfers" titleClassName="wc-page-title" />
+          <p className="wc-page-subtitle">
+            Resident transfers in and out of the barangay.
+          </p>
+        </div>
+        {canWrite ? (
+          <div className="wc-page-actions">
+            <Link
+              href="/dashboard/transfers/new/out"
+              className="wc-btn wc-btn-ink wc-btn-row"
+            >
+              + New transfer out
+            </Link>
+            <Link
+              href="/dashboard/transfers/new/in"
+              className="wc-btn wc-btn-secondary wc-btn-row"
+            >
+              New transfer in
+            </Link>
+          </div>
+        ) : null}
+      </div>
 
-      <form method="get" className="my-4 flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-sm">
+      <form method="get" className="wc-filter-bar">
+        <label>
           Search
           <Input
             name="q"
             defaultValue={query}
             placeholder="Name or barangay"
-            className={input}
+            className="wc-field"
           />
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           Direction
-          <Select name="direction" defaultValue={direction} className={input}>
+          <Select name="direction" defaultValue={direction} className="wc-select">
             <option value="">All</option>
             <option value="out">Out</option>
             <option value="in">In</option>
           </Select>
         </label>
-        <label className="grid gap-1 text-sm">
+        <label>
           Status
-          <Select name="status" defaultValue={status} className={input}>
+          <Select name="status" defaultValue={status} className="wc-select">
             <option value="">All</option>
             <option value="pending">Pending</option>
             <option value="endorsed">Endorsed</option>
@@ -87,56 +88,53 @@ export default function TransferListView({
             <option value="cancelled">Cancelled</option>
           </Select>
         </label>
-        <button
-          type="submit"
-          className="rounded-control border px-3 py-2 text-sm"
-        >
+        <button type="submit" className="wc-btn wc-btn-secondary wc-btn-row">
           Filter
         </button>
       </form>
 
       {!transfers.length ? (
-        <EmptyState className="text-sm text-gray-600">
+        <EmptyState className="wc-dash-empty-panel">
           No transfers match these filters.
         </EmptyState>
       ) : (
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableHeaderCell>Person</TableHeaderCell>
-              <TableHeaderCell>Direction</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>From / To</TableHeaderCell>
-              <TableHeaderCell>Created</TableHeaderCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {transfers.map((transfer) => (
-              <TableRow key={transfer.id}>
-                <TableCell>
-                  <Link
-                    href={`/dashboard/transfers/${transfer.id}`}
-                    className="underline"
-                  >
-                    {personName(transfer)}
-                  </Link>
-                </TableCell>
-                <TableCell>
-                  <TransferDirectionBadge direction={transfer.direction} />
-                </TableCell>
-                <TableCell>
-                  <TransferStatusBadge status={transfer.status} />
-                </TableCell>
-                <TableCell className="text-sm">
-                  {transfer.from_barangay} → {transfer.to_barangay}
-                </TableCell>
-                <TableCell className="text-sm">
-                  {formatDate(transfer.created_at)}
-                </TableCell>
+        <div className="wc-dash-table-wrap">
+          <Table className="wc-dash-table">
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>Person</TableHeaderCell>
+                <TableHeaderCell>Direction</TableHeaderCell>
+                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>From / To</TableHeaderCell>
+                <TableHeaderCell>Created</TableHeaderCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {transfers.map((transfer) => (
+                <TableRow key={transfer.id}>
+                  <TableCell>
+                    <Link
+                      href={`/dashboard/transfers/${transfer.id}`}
+                      className="wc-dash-row-link"
+                    >
+                      {personName(transfer)}
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <TransferDirectionBadge direction={transfer.direction} />
+                  </TableCell>
+                  <TableCell>
+                    <TransferStatusBadge status={transfer.status} />
+                  </TableCell>
+                  <TableCell>
+                    {transfer.from_barangay} → {transfer.to_barangay}
+                  </TableCell>
+                  <TableCell>{formatDate(transfer.created_at)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   );

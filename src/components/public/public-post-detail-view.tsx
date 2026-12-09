@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PublicPostDetailViewProps } from "./types";
+import "./public-landing.css";
 
 function kindLabel(kind: string) {
   return kind === "project" ? "Project" : "Activity";
@@ -13,71 +14,91 @@ export default function PublicPostDetailView({
   const images = post.images ?? [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-stone-50 text-stone-900">
-      <header className="border-b border-emerald-900/10 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
-          <Link href="/" className="text-sm font-medium text-emerald-900">
-            ← {name}
+    <div className="wc-public-shell">
+      <header className="wc-public-nav">
+        <div className="wc-public-nav-inner">
+          <Link href="/" className="wc-public-brand">
+            <span className="wc-public-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28">
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M16 23s-7-4.2-7-9a3.8 3.8 0 0 1 7-1.2A3.8 3.8 0 0 1 23 14c0 4.8-7 9-7 9z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span>WelfareCheck</span>
           </Link>
-          <Link
-            href="/auth/login"
-            className="shrink-0 rounded-md border border-emerald-900/20 px-3 py-2 text-sm font-medium text-emerald-950 hover:bg-emerald-50"
-          >
-            Staff login
-          </Link>
+          <nav className="wc-public-nav-actions" aria-label="Public actions">
+            <Link href="/" className="wc-public-nav-btn">
+              Back to {name}
+            </Link>
+            <Link href="/auth/login" className="wc-public-nav-btn">
+              Staff log-in
+            </Link>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-8">
-        <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-stone-500">
-          <span className="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-900">
-            {kindLabel(post.kind)}
-          </span>
-          {post.event_on ? (
-            <time dateTime={post.event_on}>{post.event_on}</time>
+      <main className="wc-public-shell-main">
+        <article className="wc-public-shell-card">
+          <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[color:var(--ink-muted)]">
+            <span className="rounded-full bg-[color:var(--accent-muted)] px-2.5 py-0.5 font-bold text-[color:var(--ink)]">
+              {kindLabel(post.kind)}
+            </span>
+            {post.event_on ? (
+              <time dateTime={post.event_on}>{post.event_on}</time>
+            ) : null}
+          </div>
+          <h1 className="m-0 text-3xl font-extrabold tracking-tight text-[color:var(--ink)]">
+            {post.title}
+          </h1>
+          <p className="mt-4 whitespace-pre-wrap text-base leading-relaxed text-[color:var(--ink-muted)]">
+            {post.body || "No additional details."}
+          </p>
+
+          {post.cover_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.cover_url}
+              alt=""
+              className="mt-6 w-full rounded-2xl border border-[color:var(--border)] object-cover"
+            />
           ) : null}
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-emerald-950">
-          {post.title}
-        </h1>
-        <p className="mt-4 whitespace-pre-wrap text-base leading-relaxed text-stone-700">
-          {post.body || "No additional details."}
-        </p>
 
-        {post.cover_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={post.cover_url}
-            alt=""
-            className="mt-6 w-full rounded-lg border border-stone-200 object-cover"
-          />
-        ) : null}
-
-        {images.length > 0 ? (
-          <section className="mt-8">
-            <h2 className="mb-3 text-lg font-semibold text-emerald-950">
-              Photos
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {images.map((image) => (
-                <li key={image.id}>
-                  {image.url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={image.url}
-                      alt={image.alt_text || "Barangay activity photo"}
-                      className="h-48 w-full rounded-lg border border-stone-200 object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-stone-300 text-sm text-stone-500">
-                      Image unavailable
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+          {images.length > 0 ? (
+            <section className="mt-8">
+              <h2 className="mb-3 text-lg font-bold text-[color:var(--ink)]">
+                Photos
+              </h2>
+              <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+                {images.map((image) => (
+                  <li key={image.id}>
+                    {image.url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={image.url}
+                        alt={image.alt_text || "Barangay activity photo"}
+                        className="h-48 w-full rounded-xl border border-[color:var(--border)] object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-[color:var(--border)] text-sm text-[color:var(--ink-muted)]">
+                        Image unavailable
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </article>
       </main>
     </div>
   );

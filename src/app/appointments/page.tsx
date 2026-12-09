@@ -48,12 +48,10 @@ export default async function AppointmentsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-stone-50 text-stone-900">
-      <PublicAppointmentForm
-        info={info}
-        documentTypes={documentTypes}
-        action={requestAppointment}
-      />
-    </div>
+    <PublicAppointmentForm
+      info={info}
+      documentTypes={documentTypes}
+      action={requestAppointment}
+    />
   );
 }

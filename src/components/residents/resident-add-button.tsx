@@ -22,10 +22,10 @@ export default function ResidentAddButton({
     <>
       <Button
         type="button"
-        className="wc-btn wc-btn-secondary"
+        className="wc-btn wc-btn-secondary wc-btn-row"
         onClick={() => setOpen(true)}
       >
-        Add Resident
+        Add&nbsp;Resident
       </Button>
       <ResidentAddModal
         open={open}
