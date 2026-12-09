@@ -19,7 +19,7 @@ export default function ReportDetailView({
 
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div>
           <PageHeader
             title={typeName}
@@ -48,19 +48,19 @@ export default function ReportDetailView({
         <div className="flex flex-wrap gap-2 text-sm">
           <Link
             href={`/dashboard/reports/${submission.id}/print`}
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Print
           </Link>
           <Link
             href={`/dashboard/reports/${submission.id}/csv`}
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Download CSV
           </Link>
           <Link
             href="/dashboard/reports"
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Back
           </Link>
@@ -68,13 +68,13 @@ export default function ReportDetailView({
       </div>
 
       {error && (
-        <p role="alert" className="mb-3 text-sm text-red-600">
+        <p role="alert" className="mb-2 text-sm text-red-600">
           {error}
         </p>
       )}
 
       {!isDraft && (
-        <p className="mb-4 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm">
+        <p className="mb-4 rounded border border-amber-200 bg-amber-50 px-4 py-2 text-sm">
           Submitted reports are read-only. Create a new report for the same
           period to correct figures.
         </p>
@@ -83,14 +83,14 @@ export default function ReportDetailView({
       {canWrite && isDraft && (
         <div className="mb-4 flex flex-wrap gap-2">
           <form action={regenerate}>
-            <Button className="rounded-control border px-3 py-2 text-sm">
+            <Button className="rounded-control border px-4 py-2 text-sm">
               Regenerate
             </Button>
           </form>
           <form action={submitReport}>
             <ConfirmDialog
               confirmation="Mark this report as submitted? The snapshot shown will be frozen and become read-only."
-              className="rounded-control bg-action px-3 py-2 text-sm text-white"
+              className="rounded-control bg-action px-4 py-2 text-sm text-white"
             >
               Mark as submitted
             </ConfirmDialog>
@@ -98,7 +98,7 @@ export default function ReportDetailView({
           <form action={deleteReport}>
             <ConfirmDialog
               confirmation="Delete this draft report?"
-              className="rounded-control border border-red-300 px-3 py-2 text-sm text-red-700"
+              className="rounded-control border border-red-300 px-4 py-2 text-sm text-red-700"
             >
               Delete
             </ConfirmDialog>
@@ -121,7 +121,7 @@ export default function ReportDetailView({
               defaultValue={submission.notes ?? ""}
               className="w-full rounded-control border p-control text-sm"
             />
-            <Button className="w-fit rounded-control border px-3 py-2 text-sm">
+            <Button className="w-fit rounded-control border px-4 py-2 text-sm">
               Save notes
             </Button>
           </form>

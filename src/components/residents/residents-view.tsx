@@ -38,7 +38,7 @@ export default function ResidentsView({
     return (
       <div
         role="alert"
-        className="rounded-panel px-4 py-3 text-base shadow-soft"
+        className="rounded-panel px-4 py-4 text-base shadow-soft"
         style={{
           border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
           background: "var(--danger-soft)",
@@ -68,7 +68,7 @@ export default function ResidentsView({
           <Suspense
             fallback={
               <div
-                className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
+                className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-2"
                 style={{ minHeight: "var(--touch)" }}
                 aria-hidden
               />
@@ -119,25 +119,25 @@ export default function ResidentsView({
             <Table className="w-full min-w-[56rem] border-separate border-spacing-0 text-left text-base leading-normal">
               <TableHead>
                 <TableRow className="wc-table-head">
-                  <TableHeaderCell className="rounded-l-panel px-4 py-3 text-base first:pl-5">
+                  <TableHeaderCell className="rounded-l-panel px-4 py-2 text-base first:pl-6">
                     Name
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-base">
+                  <TableHeaderCell className="px-4 py-2 text-base">
                     Birthdate
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-base">
+                  <TableHeaderCell className="px-4 py-2 text-base">
                     Sex
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-base">
+                  <TableHeaderCell className="px-4 py-2 text-base">
                     Contact
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-base">
+                  <TableHeaderCell className="px-4 py-2 text-base">
                     Status
                   </TableHeaderCell>
-                  <TableHeaderCell className="px-4 py-3 text-base">
+                  <TableHeaderCell className="px-4 py-2 text-base">
                     Sector
                   </TableHeaderCell>
-                  <TableHeaderCell className="rounded-r-panel px-4 py-3 text-base last:pr-5">
+                  <TableHeaderCell className="rounded-r-panel px-4 py-2 text-base last:pr-6">
                     Actions
                   </TableHeaderCell>
                 </TableRow>
@@ -151,7 +151,7 @@ export default function ResidentsView({
                   return (
                     <TableRow key={resident.id} className="wc-row">
                       <TableCell
-                        className="px-4 py-3 first:pl-5"
+                        className="px-4 py-2 first:pl-6"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
@@ -168,7 +168,7 @@ export default function ResidentsView({
                         </Link>
                       </TableCell>
                       <TableCell
-                        className="whitespace-nowrap px-4 py-3 font-normal"
+                        className="whitespace-nowrap px-4 py-2 font-normal"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
@@ -177,7 +177,7 @@ export default function ResidentsView({
                         {resident.birthdate}
                       </TableCell>
                       <TableCell
-                        className="px-4 py-3 font-normal capitalize"
+                        className="px-4 py-2 font-normal capitalize"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
@@ -186,7 +186,7 @@ export default function ResidentsView({
                         {resident.sex}
                       </TableCell>
                       <TableCell
-                        className="whitespace-nowrap px-4 py-3 font-normal"
+                        className="whitespace-nowrap px-4 py-2 font-normal"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
@@ -195,7 +195,7 @@ export default function ResidentsView({
                         {resident.contact_no}
                       </TableCell>
                       <TableCell
-                        className="px-4 py-3 font-normal capitalize"
+                        className="px-4 py-2 font-normal capitalize"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
@@ -212,7 +212,7 @@ export default function ResidentsView({
                         )}
                       </TableCell>
                       <TableCell
-                        className="px-4 py-3"
+                        className="px-4 py-2"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
@@ -248,13 +248,13 @@ export default function ResidentsView({
                         </div>
                       </TableCell>
                       <TableCell
-                        className="px-4 py-3 last:pr-5"
+                        className="px-4 py-2 last:pr-6"
                         style={{
                           borderBottom:
                             "1px solid color-mix(in srgb, var(--border) 40%, transparent)",
                         }}
                       >
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           {canManage && !resident.archived_at && (
                             <Link
                               href={`/dashboard/certificates/new?${new URLSearchParams({ residentId: resident.id, returnTo })}`}

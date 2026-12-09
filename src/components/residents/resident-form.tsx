@@ -98,7 +98,7 @@ export default function ResidentForm({
       )}
       {state.duplicate && (
         <div
-          className="rounded-control p-3 text-base"
+          className="rounded-control p-4 text-base"
           style={{
             border: "1px solid var(--badge-recheck)",
             background: "var(--accent-muted)",
@@ -307,7 +307,7 @@ export default function ResidentForm({
           </option>
         ))}
       </Select>
-      <div className="flex flex-row items-center gap-3 pt-1">
+      <div className="flex flex-row items-center gap-2 pt-1">
         <Button
           disabled={pending}
           className="wc-btn wc-btn-primary wc-btn-row disabled:opacity-50"

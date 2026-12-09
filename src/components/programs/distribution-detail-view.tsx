@@ -63,7 +63,7 @@ export default function DistributionDetailView({
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <PageHeader
             title={distribution.title}
@@ -78,20 +78,20 @@ export default function DistributionDetailView({
         <div className="flex flex-wrap gap-2 text-sm">
           <Link
             href={`/dashboard/programs/${program.id}/distributions/${distribution.id}/print`}
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Print roster
           </Link>
           <Link
             href={`/dashboard/programs/${program.id}`}
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Back to program
           </Link>
         </div>
       </div>
 
-      <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <dt className="text-gray-600">Source</dt>
           <dd className="capitalize">
@@ -126,7 +126,7 @@ export default function DistributionDetailView({
       </dl>
 
       {!isDraft && (
-        <p className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm">
+        <p className="rounded border border-amber-200 bg-amber-50 px-4 py-2 text-sm">
           This distribution is finalized and read-only.
         </p>
       )}
@@ -137,7 +137,7 @@ export default function DistributionDetailView({
             <form action={finalizeAction}>
               <ConfirmDialog
                 confirmation="Finalize this distribution? Payouts will become read-only."
-                className="rounded-control bg-action px-3 py-2 text-sm text-white"
+                className="rounded-control bg-action px-4 py-2 text-sm text-white"
               >
                 Finalize
               </ConfirmDialog>
@@ -147,7 +147,7 @@ export default function DistributionDetailView({
             <form action={deleteDistributionAction}>
               <ConfirmDialog
                 confirmation="Delete this draft distribution and its payouts?"
-                className="rounded-control border border-red-300 px-3 py-2 text-sm text-red-700"
+                className="rounded-control border border-red-300 px-4 py-2 text-sm text-red-700"
               >
                 Delete distribution
               </ConfirmDialog>
@@ -157,14 +157,14 @@ export default function DistributionDetailView({
       )}
 
       {canManagePayouts && isDraft && (
-        <form action={addFormAction} className="space-y-3 rounded border p-3">
+        <form action={addFormAction} className="space-y-2 rounded border p-4">
           <h3 className="text-sm font-medium">Add payout</h3>
           {addState.error && (
             <p role="alert" className="text-sm text-red-600">
               {addState.error}
             </p>
           )}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             <label className="block space-y-1 text-sm">
               <span>Member</span>
               <Select name="resident_id" required className={input}>
@@ -202,14 +202,14 @@ export default function DistributionDetailView({
           <Button
             type="submit"
             disabled={addPending || availableMembers.length === 0}
-            className="rounded-control bg-action px-3 py-2 text-sm text-white disabled:opacity-60"
+            className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-60"
           >
             {addPending ? "Adding…" : "Add payout"}
           </Button>
         </form>
       )}
 
-      <section className="space-y-3">
+      <section className="space-y-2">
         <h2 className="text-lg font-semibold">Payouts ({payouts.length})</h2>
         {!payouts.length ? (
           <EmptyState className="text-sm text-gray-600">

@@ -3,14 +3,14 @@
 .wc-cms-link {
   display: inline-flex;
   align-items: center;
-  margin-top: 0.55rem;
+  margin-top: var(--space-8);
   border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 45%, transparent);
-  border-radius: var(--radius-squircle, 1.375rem);
+  border-radius: var(--radius-panel);
   background: color-mix(in srgb, var(--accent) 18%, white);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 700;
-  padding: 0.4rem 0.85rem;
+  padding: var(--space-8) var(--space-16);
   text-decoration: none;
   transition:
     background-color 220ms ease,
@@ -24,17 +24,17 @@
 
 .wc-cms-card {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--space-16);
   border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
-  border-radius: 1.25rem;
+  border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: none;
-  padding: 1.25rem 1.3rem 1.2rem;
+  padding: var(--space-24);
 }
 
 .wc-cms-card-title {
   margin: 0;
-  padding-bottom: 0.75rem;
+  padding-bottom: var(--space-8);
   border-bottom: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 35%, transparent);
   font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 1.1rem;
@@ -45,7 +45,7 @@
 
 .wc-cms-field {
   display: grid;
-  gap: 0.4rem;
+  gap: var(--space-8);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--login-green, #1b4d3e);
@@ -78,13 +78,13 @@
   color: var(--danger);
   font-size: 0.875rem;
   font-weight: 500;
-  padding: 0.7rem 0.85rem;
+  padding: var(--space-8) var(--space-16);
 }
 
 .wc-cms-actions {
   display: flex;
   justify-content: flex-end;
-  padding-top: 0.15rem;
+  padding-top: var(--space-4);
 }
 
 .wc-cms-actions .wc-btn {
@@ -94,7 +94,7 @@
 
 .wc-cms-table-card {
   border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
-  border-radius: 1.25rem;
+  border-radius: var(--radius-panel);
   background: var(--surface);
   overflow: hidden;
   box-shadow: none;
@@ -112,12 +112,12 @@
   display: inline-flex;
   align-items: center;
   border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 40%, transparent);
-  border-radius: var(--radius-squircle-sm, 0.95rem);
+  border-radius: var(--radius-panel);
   background: color-mix(in srgb, var(--accent) 18%, white);
   color: var(--ink);
   font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.2rem 0.55rem;
+  padding: var(--space-4) var(--space-8);
   white-space: nowrap;
 }
 

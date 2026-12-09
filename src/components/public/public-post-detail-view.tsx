@@ -50,7 +50,7 @@ export default function PublicPostDetailView({
       <main className="wc-public-shell-main">
         <article className="wc-public-shell-card">
           <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[color:var(--ink-muted)]">
-            <span className="rounded-full bg-[color:var(--accent-muted)] px-2.5 py-0.5 font-bold text-[color:var(--ink)]">
+            <span className="rounded-full bg-[color:var(--accent-muted)] px-2 py-1 font-bold text-[color:var(--ink)]">
               {kindLabel(post.kind)}
             </span>
             {post.event_on ? (
@@ -75,10 +75,10 @@ export default function PublicPostDetailView({
 
           {images.length > 0 ? (
             <section className="mt-8">
-              <h2 className="mb-3 text-lg font-bold text-[color:var(--ink)]">
+              <h2 className="mb-2 text-lg font-bold text-[color:var(--ink)]">
                 Photos
               </h2>
-              <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+              <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
                 {images.map((image) => (
                   <li key={image.id}>
                     {image.url ? (

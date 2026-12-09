@@ -39,7 +39,7 @@ export default function BlotterDetailView({
         titleClassName="text-2xl font-semibold"
         actions={
           canWrite ? (
-            <div className="mt-2 flex flex-wrap gap-3 text-sm">
+            <div className="mt-2 flex flex-wrap gap-2 text-sm">
               <Link
                 href={`/dashboard/blotter/${entry.id}/edit`}
                 className="underline"
@@ -70,7 +70,7 @@ export default function BlotterDetailView({
         }
       />
 
-      <section className="space-y-3 rounded border p-4">
+      <section className="space-y-2 rounded border p-4">
         <div className="flex flex-wrap gap-2">
           <BlotterTypeBadge type={entry.entry_type} />
           <BlotterStatusBadge status={entry.status} />
@@ -80,7 +80,7 @@ export default function BlotterDetailView({
             </span>
           )}
         </div>
-        <dl className="grid gap-3 text-sm sm:grid-cols-2">
+        <dl className="grid gap-2 text-sm sm:grid-cols-2">
           <DetailItem
             label="Incident"
             value={formatDateTime(entry.incident_at)}
@@ -107,7 +107,7 @@ export default function BlotterDetailView({
           {parties.map((party) => (
             <div
               key={party.id ?? `${party.role}-${party.full_name}`}
-              className="rounded border p-3 text-sm"
+              className="rounded border p-4 text-sm"
             >
               <p className="font-medium capitalize">{party.role}</p>
               <p>{party.full_name}</p>
@@ -123,8 +123,8 @@ export default function BlotterDetailView({
 
       {canWrite && (
         <section className="rounded border p-4">
-          <h2 className="mb-3 font-semibold">Add update</h2>
-          <form action={formAction} className="grid gap-3">
+          <h2 className="mb-2 font-semibold">Add update</h2>
+          <form action={formAction} className="grid gap-2">
             {state.error && (
               <p role="alert" className="text-sm text-red-600">
                 {state.error}
@@ -163,7 +163,7 @@ export default function BlotterDetailView({
             )}
             <Button
               disabled={pending}
-              className="justify-self-start rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-50"
+              className="min-h-10 justify-self-start rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-50"
             >
               Add update
             </Button>
@@ -175,7 +175,7 @@ export default function BlotterDetailView({
         <h2 className="mb-2 font-semibold">Timeline</h2>
         <div className="space-y-2">
           {updates.map((update) => (
-            <article key={update.id} className="rounded border p-3 text-sm">
+            <article key={update.id} className="rounded border p-4 text-sm">
               <p className="whitespace-pre-wrap">{update.note}</p>
               <p className="mt-2 text-xs text-gray-600">
                 {update.created_by_name ?? "Unknown"} -{" "}

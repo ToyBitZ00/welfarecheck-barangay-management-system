@@ -88,7 +88,7 @@ export default function HouseholdDeleteButton({
                 <div className="wc-modal-body">
                   <form action={action} className="wc-form-stack">
                     <Input type="hidden" name="id" value={householdId} />
-                    <div className="flex flex-row items-center gap-3 pt-1">
+                    <div className="flex flex-row items-center gap-2 pt-1">
                       <Button
                         type="submit"
                         className="wc-btn min-w-0 flex-1"

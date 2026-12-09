@@ -2,11 +2,11 @@
 
 .wc-officials-stack {
   display: grid;
-  gap: 1.75rem;
+  gap: var(--space-24);
 }
 
 .wc-officials-section-title {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--space-4);
   font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
@@ -15,33 +15,33 @@
 }
 
 .wc-officials-section-lead {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-16);
   color: var(--ink-muted);
   font-size: 0.9rem;
-  line-height: 1.45;
+  line-height: var(--leading-20);
 }
 
 .wc-officials-list {
   display: grid;
-  gap: 0.85rem;
+  gap: var(--space-16);
 }
 
 .wc-official-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 0.85rem 1rem;
+  gap: var(--space-16);
   border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
-  border-radius: 1.15rem;
+  border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: none;
-  padding: 1.1rem 1.15rem;
+  padding: var(--space-16);
 }
 
 .wc-official-card-main {
   min-width: 0;
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-8);
 }
 
 .wc-official-position {
@@ -53,7 +53,7 @@
 
 .wc-official-field {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space-4);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -77,20 +77,20 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .wc-official-active {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-8);
   border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 40%, transparent);
-  border-radius: var(--radius-squircle, 1.375rem);
+  border-radius: var(--radius-panel);
   background: color-mix(in srgb, var(--surface-muted) 70%, white);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.45rem 0.75rem;
+  padding: var(--space-8) var(--space-16);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -103,22 +103,22 @@
 
 .wc-signatory-list {
   display: grid;
-  gap: 1.15rem;
+  gap: var(--space-16);
 }
 
 .wc-signatory-card {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-16);
   border: 1.5px solid color-mix(in srgb, var(--login-gold, #e8b15a) 55%, var(--border));
-  border-radius: 1.25rem;
+  border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: none;
-  padding: 1.25rem 1.3rem 1.15rem;
+  padding: var(--space-24) var(--space-24) var(--space-16);
 }
 
 .wc-signatory-card-title {
   margin: 0;
-  padding-bottom: 0.75rem;
+  padding-bottom: var(--space-16);
   border-bottom: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 35%, transparent);
   font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 1.05rem;
@@ -135,8 +135,8 @@
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.45;
-  padding: 0.7rem 0.85rem;
+  line-height: var(--leading-20);
+  padding: var(--space-8) var(--space-16);
 }
 
 .wc-signatory-empty {
@@ -147,7 +147,7 @@
 
 .wc-signatory-options {
   display: grid;
-  gap: 0.55rem;
+  gap: var(--space-8);
   grid-template-columns: 1fr;
 }
 
@@ -160,14 +160,14 @@
 .wc-signatory-option {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-8);
   border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 40%, transparent);
-  border-radius: 0.85rem;
+  border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--surface-muted) 45%, white);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.65rem 0.75rem;
+  padding: var(--space-8) var(--space-16);
   cursor: pointer;
   transition:
     background-color 220ms ease,
@@ -181,7 +181,7 @@
 
 .wc-signatory-order {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -190,11 +190,11 @@
 .wc-signatory-order-item {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--space-8);
   border: 1px solid color-mix(in srgb, var(--border) 70%, white);
-  border-radius: 0.85rem;
+  border-radius: var(--radius-control);
   background: #fffdf8;
-  padding: 0.55rem 0.65rem;
+  padding: var(--space-8);
 }
 
 .wc-signatory-order-label {
@@ -207,18 +207,18 @@
 
 .wc-signatory-move {
   display: inline-flex;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--space-32);
+  height: var(--space-32);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 45%, transparent);
-  border-radius: var(--radius-squircle-icon, 28%);
+  border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--accent) 22%, white);
   color: var(--ink);
   cursor: pointer;
   font-size: 0.95rem;
-  line-height: 1;
+  line-height: var(--space-16);
   padding: 0;
 }
 
@@ -234,7 +234,7 @@
 .wc-signatory-actions {
   display: flex;
   justify-content: flex-end;
-  padding-top: 0.15rem;
+  padding-top: var(--space-4);
 }
 
 .wc-signatory-actions .wc-btn {

@@ -28,7 +28,7 @@ export default function PartyPicker({
   }
 
   return (
-    <fieldset className="space-y-3 rounded border p-3">
+    <fieldset className="space-y-2 rounded border p-4">
       <legend className="px-1 text-sm font-medium">Parties</legend>
       {parties.map((party, index) => (
         <PartyRow
@@ -55,7 +55,7 @@ export default function PartyPicker({
             },
           ])
         }
-        className="rounded-control border px-3 py-1.5 text-sm"
+        className="h-8 rounded-control border px-4 py-1 text-sm"
       >
         Add party
       </Button>
@@ -93,8 +93,8 @@ function PartyRow({
 
   const input = "w-full rounded-control border p-control text-sm";
   return (
-    <div className="grid gap-2 rounded border p-3">
-      <div className="grid gap-2 sm:grid-cols-[150px_1fr]">
+    <div className="grid gap-2 rounded border p-4">
+      <div className="grid gap-2 sm:grid-cols-[var(--blotter-role-width)_1fr]">
         <Select
           value={party.role}
           onChange={(event) =>
@@ -140,7 +140,7 @@ function PartyRow({
                   contact_number: match.contact_number,
                 })
               }
-              className="block rounded border px-2 py-1 text-left text-sm"
+              className="block min-h-8 rounded border px-2 py-1 text-left text-sm"
             >
               {match.full_name}
               {match.address ? ` - ${match.address}` : ""}
