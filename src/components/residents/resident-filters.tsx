@@ -52,7 +52,7 @@ export default function ResidentFilters({
   }
 
   return (
-    <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+    <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
       <label className="relative block w-full min-w-0 sm:w-72 sm:flex-none">
         <span className="sr-only">Search Name</span>
         <span className="wc-search-icon" aria-hidden="true">
@@ -78,7 +78,7 @@ export default function ResidentFilters({
           className="wc-field wc-field-search"
         />
       </label>
-      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-2">
         <label className="flex w-full min-w-0 flex-col gap-1 sm:w-auto">
           <span className="sr-only">All Sectors</span>
           <Select

@@ -183,7 +183,7 @@ export default function HouseholdAddModal({
                 }
               />
             </label>
-            <div className="flex flex-row items-center gap-3 pt-1">
+            <div className="flex flex-row items-center gap-2 pt-1">
               <Button
                 type="submit"
                 className="wc-btn wc-btn-primary min-w-0 flex-1"
@@ -231,7 +231,7 @@ export default function HouseholdAddModal({
               </div>
             </header>
             <div className="wc-modal-body">
-              <div className="flex flex-row items-center gap-3">
+              <div className="flex flex-row items-center gap-2">
                 <Button
                   type="button"
                   onClick={discardAndClose}

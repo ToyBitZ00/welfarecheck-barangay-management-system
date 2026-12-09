@@ -88,7 +88,7 @@ export default async function EditPublicPostPage({
       </div>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Images</h2>
+        <h2 className="mb-2 text-lg font-semibold">Images</h2>
         <PublicPostImagesForm
           postId={id}
           images={images}
@@ -103,7 +103,7 @@ export default async function EditPublicPostPage({
         <input type="hidden" name="post_id" value={id} />
         <Button
           type="submit"
-          className="rounded-control border border-red-200 px-3 py-2 text-sm text-red-700"
+          className="rounded-control border border-red-200 px-4 py-2 text-sm text-red-700"
         >
           Delete post
         </Button>

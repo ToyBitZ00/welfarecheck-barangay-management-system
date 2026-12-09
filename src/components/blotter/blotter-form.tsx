@@ -225,7 +225,7 @@ export default function BlotterForm({
           {state.fields.parties ?? state.fields.respondent}
         </p>
       )}
-      <div className="flex gap-3">
+      <div className="flex gap-2">
         <Button
           disabled={pending}
           className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-50"

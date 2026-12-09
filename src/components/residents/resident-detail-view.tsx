@@ -37,7 +37,7 @@ export default function ResidentDetailView({
       >
         Back to residents
       </Link>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <PageHeader
           title={fullName}
           titleClassName="text-2xl font-semibold"
@@ -46,7 +46,7 @@ export default function ResidentDetailView({
           {canCreateCertificate && !resident.archived_at && (
             <Link
               href={`/dashboard/certificates/new?residentId=${resident.id}&returnTo=${encodeURIComponent(`/dashboard/residents/${resident.id}`)}`}
-              className="rounded-control bg-action px-3 py-2 text-sm text-white"
+              className="rounded-control bg-action px-4 py-2 text-sm text-white"
             >
               New Certificate
             </Link>
@@ -56,7 +56,7 @@ export default function ResidentDetailView({
             (resident.status === "active" || openTransferId) && (
               <Link
                 href={transferHref}
-                className="rounded-control border px-3 py-2 text-sm"
+                className="rounded-control border px-4 py-2 text-sm"
               >
                 {openTransferId ? "Open transfer" : "Create transfer out"}
               </Link>
@@ -71,7 +71,7 @@ export default function ResidentDetailView({
           )}
         </div>
       </div>
-      <dl className="grid gap-3 sm:grid-cols-2">
+      <dl className="grid gap-2 sm:grid-cols-2">
         <div>
           <dt className="text-sm text-gray-500">Status</dt>
           <dd className="capitalize">

@@ -58,7 +58,7 @@ export default function EnrollMemberForm({
   }
 
   return (
-    <form action={formAction} className="space-y-3 rounded border p-3">
+    <form action={formAction} className="space-y-2 rounded border p-4">
       <h3 className="text-sm font-medium">Enroll resident</h3>
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
@@ -108,7 +108,7 @@ export default function EnrollMemberForm({
                   <li key={match.id}>
                     <button
                       type="button"
-                      className="w-full px-3 py-2 text-left hover:bg-gray-50"
+                      className="w-full px-4 py-2 text-left hover:bg-gray-50"
                       onClick={() => {
                         setSelected(match);
                         setQuery(match.full_name);
@@ -132,7 +132,7 @@ export default function EnrollMemberForm({
       </label>
 
       {softWarning && (
-        <p className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="rounded border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900">
           {programTypeCode === "senior_group"
             ? "This resident is not marked as a senior citizen (age 60+). You can still enroll."
             : "This resident is not marked as PWD. You can still enroll."}
@@ -154,7 +154,7 @@ export default function EnrollMemberForm({
       <Button
         type="submit"
         disabled={pending || !selected}
-        className="rounded-control bg-action px-3 py-2 text-sm text-white disabled:opacity-60"
+        className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-60"
       >
         {pending ? "Enrolling…" : "Enroll"}
       </Button>

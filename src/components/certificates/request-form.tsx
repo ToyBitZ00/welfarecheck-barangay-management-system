@@ -111,7 +111,7 @@ export default function CertificateRequestForm({
       </FormField>
       {selectedType?.requires_appearance && (
         <p
-          className="rounded-control px-3 py-3 text-sm"
+          className="rounded-control px-4 py-4 text-sm"
           style={{
             border: "1px solid color-mix(in srgb, var(--accent) 55%, transparent)",
             background: "var(--accent-muted)",
@@ -176,7 +176,7 @@ export default function CertificateRequestForm({
         />
       </FormField>
 
-      <div className="mt-2 flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-2 flex w-full flex-col gap-2 sm:flex-row sm:items-center">
         <Button type="submit" className="wc-btn wc-btn-primary wc-btn-row">
           Create request
         </Button>

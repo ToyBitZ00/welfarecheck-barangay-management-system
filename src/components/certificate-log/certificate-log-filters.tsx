@@ -110,7 +110,7 @@ export default function CertificateLogFilters({
               className="wc-filter-panel-body"
               style={{ background: "transparent", boxShadow: "none" }}
             >
-              <div className="flex flex-row flex-nowrap items-end justify-end gap-3 bg-transparent">
+              <div className="flex flex-row flex-nowrap items-end justify-end gap-2 bg-transparent">
                 <label className="flex w-[11rem] shrink-0 flex-col gap-1 text-sm font-medium">
                   <span style={{ color: "var(--ink-muted)" }}>Type</span>
                   <Select
