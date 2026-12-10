@@ -659,7 +659,7 @@ h6,
   margin: 0;
   max-height: 0;
   padding: 0 var(--space-8);
-  overflow: hidden;
+  /* overflow: hidden; */
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1195,9 +1195,15 @@ h6,
   display: grid;
   gap: var(--space-16);
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.wc-stat-grid > li {
+  display: flex;
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -1214,16 +1220,19 @@ h6,
 
 .wc-stat-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px 4.85rem;
-  align-items: stretch;
-  min-height: 7.35rem;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 7.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--border) 55%, white);
   border-radius: var(--radius-panel);
   background: var(--surface);
   box-shadow: none;
-  padding: 0;
+  padding: var(--space-16) 0.85rem var(--space-16) 1.15rem;
   color: var(--ink);
   text-decoration: none;
   transition:
@@ -1242,38 +1251,34 @@ h6,
   z-index: 1;
   display: flex;
   min-width: 0;
+  flex: 1 1 auto;
   flex-direction: column;
   justify-content: center;
   gap: var(--space-8);
-  padding: 1.05rem 0.9rem 1.05rem 1.15rem;
 }
 
 .wc-stat-label {
   margin: 0;
+  min-height: calc(2 * var(--leading-20));
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink);
   line-height: var(--leading-20);
 }
 
-.wc-stat-divider {
-  display: block;
-  width: 1px;
-  height: auto;
-  align-self: stretch;
-  margin: 0.85rem 0;
-  background: color-mix(in srgb, var(--border-strong) 35%, var(--border));
-}
-
 .wc-stat-icon {
   position: relative;
   z-index: 0;
   display: inline-flex;
-  width: 100%;
-  height: 100%;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 3.5rem;
   align-items: center;
   justify-content: center;
-  padding-right: 0.35rem;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -1287,8 +1292,8 @@ h6,
 
 .wc-stat-icon-svg {
   display: block;
-  width: 2.85rem;
-  height: 2.85rem;
+  width: 2.65rem;
+  height: 2.65rem;
 }
 
 .wc-stat-value {
