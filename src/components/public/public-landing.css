@@ -121,13 +121,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.25rem;
+  padding: var(--space-16) var(--space-24);
 }
 
 .wc-public-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-8);
   color: var(--ink);
   font-size: 1.15rem;
   font-weight: 800;
@@ -155,16 +155,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .wc-public-nav-btn {
   display: inline-flex;
-  min-height: 2.55rem;
+  min-height: var(--space-40);
   align-items: center;
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--wc-public-terra-deep) 35%, transparent);
-  border-radius: var(--radius-squircle, 1.375rem);
+  border-radius: var(--radius-panel);
   corner-shape: squircle;
   background: linear-gradient(
     180deg,
@@ -176,7 +176,7 @@
   cursor: pointer;
   font-size: 0.8125rem;
   font-weight: 700;
-  padding: 0.45rem 1rem;
+  padding: var(--space-8) var(--space-16);
   text-decoration: none;
   transition:
     transform 280ms var(--wc-public-ease),
@@ -217,7 +217,7 @@
   margin: 0;
   place-items: center;
   overflow: visible;
-  padding: 3.5rem 1.25rem 2.75rem;
+  padding: var(--space-48) var(--space-24) var(--space-40);
   text-align: center;
   min-height: min(78vh, 40rem);
 }
@@ -250,7 +250,7 @@
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  padding: 2rem 1.5rem 1.75rem;
+  padding: var(--space-32) var(--space-24);
   animation: wc-public-rise 900ms var(--wc-public-ease) 80ms both;
 }
 
@@ -305,7 +305,7 @@
   max-width: 44rem;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .wc-public-eyebrow,
@@ -320,7 +320,7 @@
 .wc-public-eyebrow {
   margin: 0;
   border: 1px solid color-mix(in srgb, var(--wc-public-gold) 65%, var(--border));
-  border-radius: var(--radius-squircle, 1.375rem);
+  border-radius: var(--radius-panel);
   corner-shape: squircle;
   background: color-mix(in srgb, var(--wc-public-gold) 16%, white);
   box-shadow: none;
@@ -328,7 +328,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 0.35rem 0.8rem;
+  padding: var(--space-4) var(--space-16);
   text-transform: uppercase;
   animation-delay: 40ms;
 }
@@ -339,8 +339,8 @@
   margin: 0 auto;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 0.25rem 1.25rem 0.85rem;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-24) var(--space-16);
 }
 
 .wc-public-rule-line {
@@ -357,11 +357,11 @@
 }
 
 .wc-public-rule-gem {
-  width: 0.65rem;
-  height: 0.65rem;
+  width: var(--space-8);
+  height: var(--space-8);
   flex-shrink: 0;
   border: 1.5px solid var(--wc-public-gold);
-  border-radius: 0.15rem;
+  border-radius: var(--space-4);
   background: color-mix(in srgb, var(--wc-public-gold) 45%, white);
   box-shadow: var(--elev-soft);
   transform: rotate(45deg);
@@ -376,7 +376,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.25rem;
-  margin-bottom: 0.15rem;
+  margin-bottom: var(--space-4);
 }
 
 .wc-public-section-kicker {
@@ -398,7 +398,7 @@
 }
 
 .wc-public-hero-brand {
-  margin: 0.15rem 0 0;
+  margin: var(--space-4) 0 0;
   color: var(--wc-public-terra-deep);
   font-size: clamp(1.05rem, 2.4vw, 1.35rem);
   font-weight: 800;
@@ -414,7 +414,11 @@
   font-size: clamp(2.75rem, 8vw, 5rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 0.98;
+  line-height: round(
+    up,
+    calc(clamp(2.75rem, 8vw, 5rem) * 0.98),
+    var(--space-4)
+  );
   text-wrap: balance;
   animation-delay: 200ms;
 }
@@ -428,11 +432,11 @@
 }
 
 .wc-public-hero-intro {
-  margin: 0.45rem 0 0;
+  margin: var(--space-8) 0 0;
   max-width: 34rem;
   color: var(--ink-muted);
   font-size: 1.02rem;
-  line-height: 1.65;
+  line-height: var(--leading-28);
   animation-delay: 360ms;
 }
 
@@ -442,8 +446,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  margin-top: 0.85rem;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
 }
 
 .wc-public-hero-cta {
@@ -453,15 +457,15 @@
 .wc-public-cta-primary,
 .wc-public-cta-ghost {
   display: inline-flex;
-  min-height: 2.85rem;
+  min-height: var(--touch);
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-squircle, 1.375rem);
+  border-radius: var(--radius-panel);
   corner-shape: squircle;
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 700;
-  padding: 0.55rem 1.25rem;
+  padding: var(--space-8) var(--space-24);
   text-decoration: none;
   transition:
     transform 280ms var(--wc-public-ease),
@@ -516,8 +520,8 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--touch);
+  height: var(--touch);
   border: none;
   border-radius: 0;
   background: transparent;
@@ -541,16 +545,16 @@
   display: grid;
   max-width: 72rem;
   margin: 0 auto;
-  gap: 1.25rem;
-  padding: 0.5rem 1.25rem 2.75rem;
+  gap: var(--space-24);
+  padding: var(--space-8) var(--space-24) var(--space-40);
   /* Clear sticky public nav when jumping to #updates */
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: var(--space-80);
 }
 
 @media (min-width: 900px) {
   .wc-public-boards {
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: var(--space-24);
   }
 }
 
@@ -560,7 +564,7 @@
   flex-direction: column;
   overflow: hidden;
   border: var(--wc-public-frame);
-  border-radius: 1.5rem;
+  border-radius: var(--radius-panel);
   background: color-mix(in srgb, white 92%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
@@ -583,14 +587,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-8);
   border-bottom: var(--wc-public-frame-soft);
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--wc-public-gold) 18%, white),
     color-mix(in srgb, var(--surface-header, #d4c4a8) 35%, white)
   );
-  padding: 1rem 1.35rem;
+  padding: var(--space-16) var(--space-24);
 }
 
 .wc-public-board-head h2 {
@@ -606,7 +610,7 @@
 
 .wc-public-board-count {
   border: 1px solid color-mix(in srgb, var(--wc-public-gold) 55%, transparent);
-  border-radius: var(--radius-squircle-sm, 0.95rem);
+  border-radius: var(--radius-panel);
   corner-shape: squircle;
   background: color-mix(in srgb, var(--wc-public-gold) 22%, white);
   box-shadow: none;
@@ -614,7 +618,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 0.3rem 0.65rem;
+  padding: var(--space-4) var(--space-8);
   text-transform: uppercase;
 }
 
@@ -622,11 +626,11 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  padding: 0.35rem 1.35rem 1.15rem;
+  padding: var(--space-4) var(--space-24) var(--space-16);
 }
 
 .wc-public-board-empty {
-  margin: 0.75rem 0;
+  margin: var(--space-8) 0;
   color: var(--ink-muted);
   font-size: 0.9rem;
 }
@@ -634,13 +638,13 @@
 .wc-public-feed-item {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-4);
   border: var(--wc-public-frame-soft);
   border-radius: 1rem;
   background: color-mix(in srgb, white 70%, transparent);
   box-shadow: var(--elev-soft);
-  margin: 0 0 0.65rem;
-  padding: 0.9rem 0.95rem 0.85rem;
+  margin: 0 0 var(--space-8);
+  padding: var(--space-16);
   transition:
     background-color 220ms ease,
     transform 220ms var(--wc-public-ease),
@@ -673,7 +677,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.35rem 0.75rem;
+  gap: var(--space-4) var(--space-8);
 }
 
 .wc-public-feed-title {
@@ -695,12 +699,12 @@
   margin: 0;
   color: var(--ink-muted);
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: var(--space-24);
 }
 
 .wc-public-feed-more {
   align-self: flex-end;
-  margin-top: 0.15rem;
+  margin-top: var(--space-4);
   color: var(--ink);
   cursor: pointer;
   font-size: 0.8rem;
@@ -722,7 +726,7 @@
   border-top: var(--wc-public-frame-soft);
   border-bottom: none;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--wc-public-gold) 30%, transparent);
-  padding: 2.75rem 1.25rem 2.5rem;
+  padding: var(--space-40) var(--space-24);
   min-height: 34rem;
 }
 
@@ -787,13 +791,13 @@
   margin: 0 auto;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
+  gap: var(--space-24);
 }
 
 .wc-public-officials-pill {
   margin: 0;
   border: var(--wc-public-frame);
-  border-radius: var(--radius-squircle, 1.375rem);
+  border-radius: var(--radius-panel);
   corner-shape: squircle;
   background: rgb(255 255 255 / 0.94);
   -webkit-backdrop-filter: blur(10px);
@@ -803,7 +807,7 @@
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  padding: 0.7rem 1.4rem;
+  padding: var(--space-8) var(--space-24);
 }
 
 .wc-public-org {
@@ -819,7 +823,7 @@
   flex-wrap: wrap;
   align-items: stretch;
   justify-content: center;
-  gap: 0.85rem;
+  gap: var(--space-16);
   width: 100%;
 }
 
@@ -886,14 +890,14 @@
   width: min(100%, 11.5rem);
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--space-4);
   border: var(--wc-public-frame);
-  border-radius: 1.1rem;
+  border-radius: var(--radius-panel);
   background: rgb(255 255 255 / 0.94);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: var(--elev-soft);
-  padding: 1rem 0.85rem 1.05rem;
+  padding: var(--space-16);
   text-align: center;
   transition:
     transform 320ms var(--wc-public-ease),
@@ -909,7 +913,7 @@
 
 .wc-public-official-avatar {
   display: inline-flex;
-  margin-bottom: 0.2rem;
+  margin-bottom: var(--space-4);
   transition: transform 320ms var(--wc-public-ease);
 }
 
@@ -922,7 +926,7 @@
   color: #1a120e;
   font-size: 0.92rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: var(--leading-20);
 }
 
 .wc-public-official-role {
@@ -945,8 +949,8 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-  gap: 1.35rem;
-  padding: 1.75rem 1.25rem;
+  gap: var(--space-24);
+  padding: var(--space-24);
 }
 
 .wc-public-strip > .wc-public-rule {
@@ -966,16 +970,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: var(--space-24);
   border: var(--wc-public-frame);
-  border-radius: 1.5rem;
+  border-radius: var(--radius-panel);
   background:
     linear-gradient(135deg, rgb(255 255 255 / 0.88), rgb(255 250 240 / 0.55)),
     var(--surface);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: none;
-  padding: 1.65rem 1.6rem;
+  padding: var(--space-24);
   transition:
     transform 400ms var(--wc-public-ease),
     border-color 400ms ease;
@@ -988,7 +992,7 @@
 }
 
 .wc-public-strip-inner h2 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--space-4);
   color: var(--ink);
   font-size: 1.25rem;
   font-weight: 800;
@@ -999,14 +1003,14 @@
   max-width: 36rem;
   color: var(--ink-muted);
   font-size: 0.92rem;
-  line-height: 1.5;
+  line-height: var(--space-24);
 }
 
 .wc-public-footer {
   border-top: none;
   box-shadow: none;
   background: color-mix(in srgb, var(--wc-public-beige) 55%, transparent);
-  padding: 1.5rem 1.25rem 2rem;
+  padding: var(--space-24) var(--space-24) var(--space-32);
 }
 
 .wc-public-footer-inner {
@@ -1014,11 +1018,11 @@
   margin: 0 auto;
   color: var(--ink-muted);
   font-size: 0.8rem;
-  line-height: 1.5;
+  line-height: var(--leading-20);
 }
 
 .wc-public-footer-inner p {
-  margin: 0.15rem 0;
+  margin: var(--space-4) 0;
 }
 
 .wc-public-footer strong {
@@ -1038,15 +1042,15 @@
 .wc-public-shell-main {
   max-width: 46rem;
   margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  padding: var(--space-32) var(--space-24) var(--space-48);
 }
 
 .wc-public-shell-card {
   border: 1px solid color-mix(in srgb, var(--border) 65%, white);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-panel);
   background: white;
   box-shadow: var(--elev-raised);
-  padding: 1.5rem 1.35rem;
+  padding: var(--space-24);
   animation: wc-public-rise 700ms var(--wc-public-ease) both;
 }
 
@@ -1164,8 +1168,7 @@
 
   .wc-public-hero {
     min-height: auto;
-    padding-top: 2.5rem;
-    padding-bottom: 3.5rem;
+    padding: var(--space-40) var(--space-16) var(--space-48);
   }
 
   .wc-public-scroll-hint {

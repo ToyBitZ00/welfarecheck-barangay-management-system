@@ -89,8 +89,8 @@ export default function DashboardShell({
         >
           <svg
             className="wc-glass-expand-icon"
-            width="14"
-            height="14"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             aria-hidden="true"
           >

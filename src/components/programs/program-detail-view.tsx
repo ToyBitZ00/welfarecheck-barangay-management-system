@@ -63,7 +63,7 @@ export default function ProgramDetailView({
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <PageHeader
             title={program.title}
@@ -81,28 +81,28 @@ export default function ProgramDetailView({
         <div className="flex flex-wrap gap-2 text-sm">
           <Link
             href={`/dashboard/programs/${program.id}/members/print`}
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Print members
           </Link>
           {canManageProgram && (
             <Link
               href={`/dashboard/programs/${program.id}/edit`}
-              className="rounded-control border px-3 py-2"
+              className="rounded-control border px-4 py-2"
             >
               Edit
             </Link>
           )}
           <Link
             href="/dashboard/programs"
-            className="rounded-control border px-3 py-2"
+            className="rounded-control border px-4 py-2"
           >
             Back
           </Link>
         </div>
       </div>
 
-      <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <dt className="text-gray-600">Dates</dt>
           <dd>
@@ -133,7 +133,7 @@ export default function ProgramDetailView({
         <div className="flex flex-wrap gap-2">
           {activateProgramAction && program.status !== "active" && (
             <form action={activateProgramAction}>
-              <Button className="rounded-control border px-3 py-2 text-sm">
+              <Button className="rounded-control border px-4 py-2 text-sm">
                 Mark active
               </Button>
             </form>
@@ -142,7 +142,7 @@ export default function ProgramDetailView({
             <form action={closeProgramAction}>
               <ConfirmDialog
                 confirmation="Close this program? New members and distributions will be blocked."
-                className="rounded-control border px-3 py-2 text-sm"
+                className="rounded-control border px-4 py-2 text-sm"
               >
                 Close program
               </ConfirmDialog>
@@ -152,7 +152,7 @@ export default function ProgramDetailView({
             <form action={deleteProgramAction}>
               <ConfirmDialog
                 confirmation="Hard-delete this program and all members/distributions?"
-                className="rounded-control border border-red-300 px-3 py-2 text-sm text-red-700"
+                className="rounded-control border border-red-300 px-4 py-2 text-sm text-red-700"
               >
                 Delete program
               </ConfirmDialog>
@@ -245,7 +245,7 @@ export default function ProgramDetailView({
           {canManagePayouts && !closed && (
             <form
               action={distFormAction}
-              className="space-y-3 rounded border p-3"
+              className="space-y-2 rounded border p-4"
             >
               <h3 className="text-sm font-medium">New distribution</h3>
               {distState.error && (
@@ -253,7 +253,7 @@ export default function ProgramDetailView({
                   {distState.error}
                 </p>
               )}
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-2 sm:grid-cols-2">
                 <label className="block space-y-1 text-sm">
                   <span>Title</span>
                   <Input name="title" required className={input} />
@@ -302,7 +302,7 @@ export default function ProgramDetailView({
               <Button
                 type="submit"
                 disabled={distPending}
-                className="rounded-control bg-action px-3 py-2 text-sm text-white disabled:opacity-60"
+                className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-60"
               >
                 {distPending ? "Creating…" : "Create distribution"}
               </Button>
