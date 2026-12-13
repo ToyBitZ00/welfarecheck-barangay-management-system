@@ -100,13 +100,12 @@ export function IconPrograms() {
 export function IconBlotter() {
   return (
     <Icon>
-      <path
-        d="M4.5 14.2c1.2 0 2.4-.4 3.4-1.1l9.4-5.8v8.2l-9.4-5.8A6.2 6.2 0 0 1 4.5 14.2Z"
-        {...s}
-      />
-      <path d="M17.3 7.3v8.2" {...s} />
-      <path d="M7.9 13.1v4.2c0 .8-.7 1.5-1.5 1.5h-.4" {...s} />
-      <path d="M19.2 9.2c.7.8 1.1 1.8 1.1 2.8s-.4 2-1.1 2.8" {...s} />
+      {/* cone flaring right */}
+      <path d="M3.8 10.2 19.5 4.8v14.4L3.8 13.8v-3.6Z" {...s} />
+      {/* handle grip */}
+      <path d="M11.8 16.6a3.2 3.2 0 0 1-5.8-1.6" {...s} />
+      {/* sound arc */}
+      <path d="M21.5 9c.7.9 1.1 1.9 1.1 3s-.4 2.1-1.1 3" {...s} />
     </Icon>
   );
 }
