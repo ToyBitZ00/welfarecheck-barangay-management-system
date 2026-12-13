@@ -1878,6 +1878,31 @@ button.wc-btn.wc-btn-row,
   color: var(--ink);
 }
 
+/* Loading skeletons (perf pass) */
+.wc-skeleton {
+  display: block;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--surface-muted) 55%, var(--border) 45%);
+  opacity: 0.7;
+}
+
+@keyframes wc-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wc-skeleton {
+    opacity: 1;
+    animation: wc-skeleton-pulse 1.2s ease-in-out infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
