@@ -929,6 +929,62 @@ h6,
   margin: 0;
 }
 
+/* Collapsed sidebar: floating label to the right of the icon */
+.wc-glass-tooltip-anchor {
+  display: block;
+  width: 100%;
+}
+
+.wc-glass-nav-tooltip {
+  position: fixed;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  max-width: min(16rem, calc(100vw - var(--space-32)));
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid color-mix(in srgb, var(--ink) 88%, black);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: var(--leading-20);
+  white-space: nowrap;
+  box-shadow: var(--elev-raised);
+  pointer-events: none;
+  transform: translateY(-50%);
+  animation: wc-glass-tooltip-in 140ms ease;
+}
+
+.wc-glass-nav-tooltip-arrow {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  background: var(--ink);
+  border-left: 1px solid color-mix(in srgb, var(--ink) 88%, black);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 88%, black);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@keyframes wc-glass-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(calc(var(--space-4) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-glass-nav-tooltip {
+    animation: none;
+  }
+}
+
 .wc-glass-nav-link:focus-visible,
 .wc-glass-logout:focus-visible,
 .wc-glass-menu-toggle:focus-visible,
@@ -1292,8 +1348,8 @@ h6,
 
 .wc-stat-icon-svg {
   display: block;
-  width: 2.65rem;
-  height: 2.65rem;
+  width: 2.85rem;
+  height: 2.85rem;
 }
 
 .wc-stat-value {

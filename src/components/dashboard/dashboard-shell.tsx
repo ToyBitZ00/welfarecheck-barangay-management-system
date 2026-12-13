@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/primitives";
+import CollapsedNavTooltip from "./collapsed-nav-tooltip";
 import { IconLogout } from "./dashboard-nav-icons";
 import DashboardNav from "./dashboard-nav";
 import LoginSplash from "./login-splash";
@@ -130,6 +131,7 @@ export default function DashboardShell({
                 role={role}
                 navBadges={navBadges}
                 onNavigate={closeMobile}
+                collapsed={!expanded}
               />
             </div>
 
@@ -147,17 +149,19 @@ export default function DashboardShell({
                 </span>
               </div>
               <form action={logout} className="wc-glass-logout-form">
-                <Button
-                  type="submit"
-                  className="wc-glass-logout"
-                  aria-label="Log out"
-                  title="Log out"
-                >
-                  <span className="wc-glass-nav-icon">
-                    <IconLogout />
-                  </span>
-                  <span className="wc-glass-nav-label">Log out</span>
-                </Button>
+                <CollapsedNavTooltip label="Log out" enabled={!expanded}>
+                  <Button
+                    type="submit"
+                    className="wc-glass-logout"
+                    aria-label="Log out"
+                    title={expanded ? "Log out" : undefined}
+                  >
+                    <span className="wc-glass-nav-icon">
+                      <IconLogout />
+                    </span>
+                    <span className="wc-glass-nav-label">Log out</span>
+                  </Button>
+                </CollapsedNavTooltip>
               </form>
             </div>
           </div>

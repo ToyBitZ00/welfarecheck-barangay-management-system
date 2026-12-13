@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import CollapsedNavTooltip from "./collapsed-nav-tooltip";
 import { iconForLabel } from "./dashboard-nav-icons";
 import type { DashboardRole } from "./types";
 
@@ -113,10 +114,12 @@ export default function DashboardNav({
   role,
   navBadges,
   onNavigate,
+  collapsed = false,
 }: {
   role: DashboardRole;
   navBadges?: Record<string, number>;
   onNavigate?: () => void;
+  collapsed?: boolean;
 }) {
   const pathname = usePathname();
   const sections = sectionsForRole(role);
@@ -135,28 +138,33 @@ export default function DashboardNav({
               const badge = navBadges?.[item.href];
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={
-                      active
-                        ? "wc-glass-nav-link wc-glass-nav-link-active"
-                        : "wc-glass-nav-link"
-                    }
-                    aria-label={item.label}
-                    title={item.label}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => onNavigate?.()}
-                  >
-                    <span className="wc-glass-nav-icon">
-                      {iconForLabel(item.label)}
-                      {typeof badge === "number" && badge > 0 ? (
-                        <span className="wc-glass-nav-badge" aria-hidden="true">
-                          {badge > 99 ? "99+" : badge}
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="wc-glass-nav-label">{item.label}</span>
-                  </Link>
+                  <CollapsedNavTooltip label={item.label} enabled={collapsed}>
+                    <Link
+                      href={item.href}
+                      className={
+                        active
+                          ? "wc-glass-nav-link wc-glass-nav-link-active"
+                          : "wc-glass-nav-link"
+                      }
+                      aria-label={item.label}
+                      title={collapsed ? undefined : item.label}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => onNavigate?.()}
+                    >
+                      <span className="wc-glass-nav-icon">
+                        {iconForLabel(item.label)}
+                        {typeof badge === "number" && badge > 0 ? (
+                          <span
+                            className="wc-glass-nav-badge"
+                            aria-hidden="true"
+                          >
+                            {badge > 99 ? "99+" : badge}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="wc-glass-nav-label">{item.label}</span>
+                    </Link>
+                  </CollapsedNavTooltip>
                 </li>
               );
             })}
