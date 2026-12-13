@@ -103,7 +103,7 @@ export function ConfirmDialog({
                 </button>
               </header>
               <div className="wc-modal-body">
-                <div className="flex flex-row items-center gap-3">
+                <div className="flex flex-row items-center gap-2">
                   <button
                     ref={cancelRef}
                     type="button"

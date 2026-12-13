@@ -27,7 +27,7 @@ export default function ReportNewForm({
         titleClassName="mb-4 text-2xl font-semibold"
       />
       {error && (
-        <p role="alert" className="mb-3 text-sm text-red-600">
+        <p role="alert" className="mb-2 text-sm text-red-600">
           {error}
         </p>
       )}
@@ -150,7 +150,7 @@ export default function ReportNewForm({
           </FormField>
         )}
 
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           <Button className="rounded-control bg-action px-4 py-2 text-sm text-white">
             Create draft
           </Button>

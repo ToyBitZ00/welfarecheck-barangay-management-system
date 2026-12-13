@@ -16,14 +16,14 @@ export default function TransferInForm({
   const input = "w-full rounded-control border p-control";
 
   return (
-    <form action={formAction} className="max-w-xl space-y-3">
+    <form action={formAction} className="max-w-xl space-y-2">
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
           {state.error}
         </p>
       )}
 
-      <fieldset className="space-y-2 rounded border p-3">
+      <fieldset className="space-y-2 rounded border p-4">
         <legend className="px-1 text-sm font-medium">Person transferring in</legend>
         <Input
           name="first_name"
@@ -57,7 +57,7 @@ export default function TransferInForm({
         <Input name="purok" placeholder="Purok (optional)" className={input} />
       </fieldset>
 
-      <fieldset className="space-y-2 rounded border p-3">
+      <fieldset className="space-y-2 rounded border p-4">
         <legend className="px-1 text-sm font-medium">From</legend>
         <Input
           name="from_barangay"
@@ -73,7 +73,7 @@ export default function TransferInForm({
         <Input name="from_province" placeholder="Province" className={input} />
       </fieldset>
 
-      <fieldset className="space-y-2 rounded border p-3">
+      <fieldset className="space-y-2 rounded border p-4">
         <legend className="px-1 text-sm font-medium">To (this barangay)</legend>
         <Input
           name="to_barangay"
@@ -101,7 +101,7 @@ export default function TransferInForm({
         <Textarea name="notes" rows={3} className={input} />
       </label>
 
-      <div className="flex gap-3">
+      <div className="flex gap-2">
         <Button
           disabled={pending}
           className="rounded-control bg-action px-4 py-2 text-white disabled:opacity-50"

@@ -21,7 +21,7 @@ export default function PublicPostForm({
   const input = "w-full rounded-control border p-control text-sm";
 
   return (
-    <form action={formAction} className="max-w-xl space-y-3">
+    <form action={formAction} className="max-w-xl space-y-2">
       {state.error ? (
         <p role="alert" className="text-sm text-red-600">
           {state.error}
@@ -64,7 +64,7 @@ export default function PublicPostForm({
         />
       </label>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         <label className="block space-y-1 text-sm">
           <span>Event / date</span>
           <Input
@@ -93,17 +93,17 @@ export default function PublicPostForm({
         <span>Published</span>
       </label>
 
-      <div className="flex flex-wrap gap-3 pt-2">
+      <div className="flex flex-wrap gap-2 pt-2">
         <Button
           type="submit"
           disabled={pending}
-          className="rounded-control bg-action px-3 py-2 text-sm text-white disabled:opacity-60"
+          className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-60"
         >
           {pending ? "Saving…" : submitLabel}
         </Button>
         <Link
           href={cancelHref}
-          className="rounded-control border px-3 py-2 text-sm"
+          className="rounded-control border px-4 py-2 text-sm"
         >
           Cancel
         </Link>

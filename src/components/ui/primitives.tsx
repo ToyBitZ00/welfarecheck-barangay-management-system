@@ -1,3 +1,4 @@
+import SoftSelect from "./soft-select";
 import type {
   BadgeProps,
   ButtonProps,
@@ -26,7 +27,7 @@ export function Input(props: InputProps) {
 }
 
 export function Select(props: SelectProps) {
-  return <select {...props} />;
+  return <SoftSelect {...props} />;
 }
 
 export function Textarea(props: TextareaProps) {

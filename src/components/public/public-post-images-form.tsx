@@ -19,7 +19,7 @@ export default function PublicPostImagesForm({
     <div className="max-w-xl space-y-4">
       <form
         action={formAction}
-        className="space-y-3 rounded-control border p-4"
+        className="space-y-2 rounded-control border p-4"
       >
         <h3 className="text-sm font-semibold">Upload image</h3>
         <p className="text-xs text-stone-600">
@@ -66,7 +66,7 @@ export default function PublicPostImagesForm({
         <Button
           type="submit"
           disabled={pending}
-          className="rounded-control bg-action px-3 py-2 text-sm text-white disabled:opacity-60"
+          className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-60"
         >
           {pending ? "Uploading…" : "Upload"}
         </Button>
@@ -75,11 +75,11 @@ export default function PublicPostImagesForm({
       {!images.length ? (
         <p className="text-sm text-stone-600">No images yet.</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="space-y-2">
           {images.map((image) => (
             <li
               key={image.id}
-              className="flex flex-col gap-3 rounded-control border p-3 sm:flex-row sm:items-center"
+              className="flex flex-col gap-2 rounded-control border p-4 sm:flex-row sm:items-center"
             >
               {image.url ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -115,7 +115,7 @@ export default function PublicPostImagesForm({
                     />
                     <Button
                       type="submit"
-                      className="rounded-control border px-2 py-1 text-xs"
+                      className="h-8 rounded-control border px-2 text-xs"
                     >
                       Set cover
                     </Button>
@@ -126,7 +126,7 @@ export default function PublicPostImagesForm({
                   <input type="hidden" name="post_id" value={postId} />
                   <Button
                     type="submit"
-                    className="rounded-control border border-red-200 px-2 py-1 text-xs text-red-700"
+                    className="h-8 rounded-control border border-red-200 px-2 text-xs text-red-700"
                   >
                     Delete
                   </Button>

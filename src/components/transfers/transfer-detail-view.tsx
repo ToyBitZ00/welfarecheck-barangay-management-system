@@ -91,7 +91,7 @@ export default function TransferDetailView({
       )}
 
       {acceptState.duplicate && (
-        <div className="rounded border border-amber-500 bg-amber-50 p-3 text-sm text-amber-950">
+        <div className="rounded border border-amber-500 bg-amber-50 p-4 text-sm text-amber-950">
           <p>
             A resident with the same name and birthdate already exists:{" "}
             <Link
@@ -106,7 +106,7 @@ export default function TransferDetailView({
             <input type="hidden" name="save_anyway" value="true" />
             <Button
               disabled={acceptPending}
-              className="rounded-control bg-amber-800 px-3 py-1.5 text-white disabled:opacity-50"
+              className="h-8 rounded-control bg-amber-800 px-4 py-1 text-white disabled:opacity-50"
             >
               Accept anyway (create new)
             </Button>
@@ -114,8 +114,8 @@ export default function TransferDetailView({
         </div>
       )}
 
-      <section className="space-y-3 rounded border p-4 text-sm">
-        <dl className="grid gap-3 sm:grid-cols-2">
+      <section className="space-y-2 rounded border p-4 text-sm">
+        <dl className="grid gap-2 sm:grid-cols-2">
           <DetailItem label="Birthdate" value={transfer.birthdate} />
           <DetailItem label="Sex" value={transfer.sex || "—"} />
           <DetailItem label="Civil status" value={transfer.civil_status || "—"} />
@@ -175,7 +175,7 @@ export default function TransferDetailView({
       </section>
 
       {(canEndorse || canAccept || canCancel || canPrint) && (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           {canEndorse && (
             <form action={endorseAction}>
               <Button

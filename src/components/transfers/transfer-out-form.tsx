@@ -40,7 +40,7 @@ export default function TransferOutForm({
   }, [query, searchResidents, selected]);
 
   return (
-    <form action={formAction} className="max-w-xl space-y-3">
+    <form action={formAction} className="max-w-xl space-y-2">
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
           {state.error}
@@ -76,7 +76,7 @@ export default function TransferOutForm({
       <label className="block space-y-1 text-sm">
         <span>Resident (active)</span>
         {selected ? (
-          <div className="flex items-center justify-between rounded border p-3">
+          <div className="flex items-center justify-between rounded border p-4">
             <div>
               <p className="font-medium">{selected.full_name}</p>
               <p className="text-xs text-gray-600">{selected.birthdate}</p>
@@ -114,7 +114,7 @@ export default function TransferOutForm({
                   <li key={match.id}>
                     <button
                       type="button"
-                      className="block w-full px-3 py-2 text-left hover:bg-gray-50"
+                      className="block w-full px-4 py-2 text-left hover:bg-gray-50"
                       onClick={() => {
                         setSelected(match);
                         setQuery(match.full_name);
@@ -135,7 +135,7 @@ export default function TransferOutForm({
         )}
       </label>
 
-      <fieldset className="space-y-2 rounded border p-3">
+      <fieldset className="space-y-2 rounded border p-4">
         <legend className="px-1 text-sm font-medium">From (this barangay)</legend>
         <Input
           name="from_barangay"
@@ -158,7 +158,7 @@ export default function TransferOutForm({
         />
       </fieldset>
 
-      <fieldset className="space-y-2 rounded border p-3">
+      <fieldset className="space-y-2 rounded border p-4">
         <legend className="px-1 text-sm font-medium">To</legend>
         <Input
           name="to_barangay"
@@ -179,7 +179,7 @@ export default function TransferOutForm({
         <Textarea name="notes" rows={3} className={input} />
       </label>
 
-      <div className="flex gap-3">
+      <div className="flex gap-2">
         <Button
           disabled={pending || !selected}
           className="rounded-control bg-action px-4 py-2 text-white disabled:opacity-50"

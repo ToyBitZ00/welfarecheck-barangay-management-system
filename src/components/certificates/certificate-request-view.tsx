@@ -18,7 +18,7 @@ export default function CertificateRequestView(
       {props.error ? (
         <div
           role="alert"
-          className="rounded-panel px-4 py-3 text-base shadow-soft"
+          className="rounded-panel px-4 py-4 text-base shadow-soft"
           style={{
             border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
             background: "var(--danger-soft)",

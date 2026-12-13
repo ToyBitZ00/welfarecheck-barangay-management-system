@@ -72,7 +72,7 @@ export default function ResidentDiscardDialog({
           </button>
         </header>
         <div className="wc-modal-body">
-          <div className="flex flex-row items-center gap-3">
+          <div className="flex flex-row items-center gap-2">
             <Button
               type="button"
               className="wc-btn wc-btn-secondary wc-btn-row"

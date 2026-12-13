@@ -7,7 +7,7 @@
   --wc-splash-ink: var(--login-green, #1b4d3e);
   --wc-splash-muted: var(--ink-muted, #5c4336);
   --wc-splash-seal: min(42vw, 10.5rem);
-  --wc-splash-ring-size: calc(var(--wc-splash-seal) + 1.35rem);
+  --wc-splash-ring-size: calc(var(--wc-splash-seal) + var(--space-24));
   /* Circumference of r=56 in 120 viewBox */
   --wc-splash-ring-len: 351.86;
 
@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: var(--space-24);
   background: var(--wc-splash-cream);
   overflow: hidden;
   pointer-events: auto;
@@ -35,7 +35,7 @@
   width: min(100%, 22rem);
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+  gap: var(--space-16);
   text-align: center;
 }
 
@@ -75,12 +75,16 @@
 }
 
 .wc-login-splash-welcome {
-  margin: 0.35rem 0 0;
+  margin: var(--space-4) 0 0;
   font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: clamp(1.35rem, 4.2vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: round(
+    up,
+    calc(clamp(1.35rem, 4.2vw, 1.85rem) * 1.25),
+    var(--space-4)
+  );
   color: var(--wc-splash-ink);
   opacity: 0;
   transform: translateY(0.7rem);
@@ -91,7 +95,11 @@
   margin: 0;
   font-size: clamp(0.8rem, 2.6vw, 0.9375rem);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: round(
+    up,
+    calc(clamp(0.8rem, 2.6vw, 0.9375rem) * 1.4),
+    var(--space-4)
+  );
   color: var(--wc-splash-muted);
   opacity: 0;
   transform: translateY(0.55rem);
@@ -144,7 +152,7 @@
   }
 
   .wc-login-splash-stage {
-    gap: 0.7rem;
+    gap: var(--space-8);
   }
 }
 

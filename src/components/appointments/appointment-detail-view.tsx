@@ -129,8 +129,8 @@ export default function AppointmentDetailView({
         </p>
       ) : null}
 
-      <section className="space-y-3 rounded border p-4 text-sm">
-        <dl className="grid gap-3 sm:grid-cols-2">
+      <section className="space-y-2 rounded border p-4 text-sm">
+        <dl className="grid gap-2 sm:grid-cols-2">
           <DetailItem label="Contact" value={appointment.contact_no} />
           <DetailItem
             label="Document"
@@ -197,9 +197,9 @@ export default function AppointmentDetailView({
       </section>
 
       {canConfirm && (
-        <section className="space-y-3 rounded border p-4">
+      <section className="space-y-2 rounded border p-4">
           <h2 className="font-semibold">Confirm appointment</h2>
-          <form action={confirmAction} className="space-y-3">
+          <form action={confirmAction} className="space-y-2">
             <input type="hidden" name="appointment_id" value={appointment.id} />
             {appointment.resident_id ? (
               <input
@@ -233,7 +233,7 @@ export default function AppointmentDetailView({
             <Button
               type="submit"
               disabled={confirmPending}
-              className="rounded-control bg-action px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-control bg-action px-4 py-2 text-sm text-white disabled:opacity-50"
             >
               {confirmPending ? "Confirming…" : "Confirm"}
             </Button>
@@ -242,7 +242,7 @@ export default function AppointmentDetailView({
       )}
 
       {canLink && (
-        <section className="space-y-3 rounded border p-4">
+      <section className="space-y-2 rounded border p-4">
           <h2 className="font-semibold">Link resident</h2>
           <FormField label="Search residents" htmlFor="resident_search">
             <Input
@@ -267,7 +267,7 @@ export default function AppointmentDetailView({
                 <li key={resident.id}>
                   <button
                     type="button"
-                    className="w-full rounded border px-2 py-1 text-left hover:bg-stone-50"
+              className="w-full rounded border px-2 py-1 text-left hover:bg-stone-50"
                     onClick={() => {
                       setSelectedResident(resident);
                       setResidentQuery(resident.full_name);
@@ -286,7 +286,7 @@ export default function AppointmentDetailView({
               ))}
             </ul>
           )}
-          <form action={linkAction} className="space-y-3">
+          <form action={linkAction} className="space-y-2">
             <input type="hidden" name="appointment_id" value={appointment.id} />
             <input
               type="hidden"
@@ -306,7 +306,7 @@ export default function AppointmentDetailView({
             <Button
               type="submit"
               disabled={linkPending || !selectedResident}
-              className="rounded-control border px-3 py-2 text-sm disabled:opacity-50"
+              className="rounded-control border px-4 py-2 text-sm disabled:opacity-50"
             >
               {linkPending ? "Linking…" : "Link resident"}
             </Button>
@@ -315,7 +315,7 @@ export default function AppointmentDetailView({
       )}
 
       {(canComplete || canCancel || canNoShow) && (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           {canComplete && (
             <form action={completeAction}>
               <input
@@ -326,7 +326,7 @@ export default function AppointmentDetailView({
               <Button
                 type="submit"
                 disabled={completePending}
-                className="rounded-control bg-emerald-800 px-3 py-2 text-sm text-white disabled:opacity-50"
+                className="rounded-control bg-emerald-800 px-4 py-2 text-sm text-white disabled:opacity-50"
               >
                 {completePending ? "Saving…" : "Mark completed"}
               </Button>
@@ -342,7 +342,7 @@ export default function AppointmentDetailView({
               <Button
                 type="submit"
                 disabled={noShowPending}
-                className="rounded-control border px-3 py-2 text-sm disabled:opacity-50"
+                className="rounded-control border px-4 py-2 text-sm disabled:opacity-50"
               >
                 {noShowPending ? "Saving…" : "Mark no-show"}
               </Button>
@@ -358,7 +358,7 @@ export default function AppointmentDetailView({
               <Button
                 type="submit"
                 disabled={cancelPending}
-                className="rounded-control border border-rose-300 px-3 py-2 text-sm text-rose-800 disabled:opacity-50"
+                className="rounded-control border border-rose-300 px-4 py-2 text-sm text-rose-800 disabled:opacity-50"
               >
                 {cancelPending ? "Cancelling…" : "Cancel"}
               </Button>
