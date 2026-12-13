@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import PublicMural from "./public-mural";
 import PublicReveal from "./public-reveal";
@@ -183,13 +184,14 @@ export default function PublicLandingView({
         >
           <div className="wc-public-hero-glow" aria-hidden="true" />
           <div className="wc-public-hero-ring" aria-hidden="true" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/assets/barangay-seal.png"
             alt=""
             className="wc-public-hero-seal"
             width={420}
             height={420}
+            sizes="(max-width: 768px) 60vw, 420px"
+            priority
           />
           <div className="wc-public-hero-frame">
             <div className="wc-public-hero-copy">
@@ -322,21 +324,21 @@ export default function PublicLandingView({
         >
           <div className="wc-public-officials-backdrop" aria-hidden="true">
             <PublicMural className="wc-public-mural" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/assets/barangay-seal.png"
               alt=""
               className="wc-public-officials-seal wc-public-officials-seal-buga"
               width={280}
               height={280}
+              sizes="280px"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/assets/spusm-seal.png"
               alt=""
               className="wc-public-officials-seal wc-public-officials-seal-spu"
               width={280}
               height={280}
+              sizes="280px"
             />
           </div>
 

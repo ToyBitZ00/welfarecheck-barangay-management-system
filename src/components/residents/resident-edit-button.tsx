@@ -31,13 +31,15 @@ export default function ResidentEditButton({
       >
         Edit
       </Button>
-      <ResidentEditModal
-        open={open}
-        onClose={() => setOpen(false)}
-        action={action}
-        households={households}
-        resident={resident}
-      />
+      {open ? (
+        <ResidentEditModal
+          open={open}
+          onClose={() => setOpen(false)}
+          action={action}
+          households={households}
+          resident={resident}
+        />
+      ) : null}
     </>
   );
 }

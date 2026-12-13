@@ -20,12 +20,14 @@ export default function HouseholdAddButton({
       >
         Add Household
       </Button>
-      <HouseholdAddModal
-        open={open}
-        onClose={() => setOpen(false)}
-        action={action}
-        error={error}
-      />
+      {open ? (
+        <HouseholdAddModal
+          open={open}
+          onClose={() => setOpen(false)}
+          action={action}
+          error={error}
+        />
+      ) : null}
     </>
   );
 }
