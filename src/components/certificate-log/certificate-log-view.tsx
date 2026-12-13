@@ -14,6 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/primitives";
 import CertificateAddButton from "@/components/certificates/certificate-add-button";
+import PaginationNav from "@/components/ui/pagination";
 import CertificateLogFilters from "./certificate-log-filters";
 import type {
   CertificateLogRow,
@@ -36,18 +37,6 @@ function isDateInput(value: string) {
     !Number.isNaN(date.getTime()) &&
     date.toISOString().slice(0, 10) === value
   );
-}
-
-function issuedLocalDate(value: string) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Manila",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date(value));
-  const part = (type: string) =>
-    parts.find((item) => item.type === type)?.value ?? "";
-  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 function displayDate(value: string | null) {
@@ -85,6 +74,7 @@ export default function CertificateLogView({
   certificates,
   role,
   filters,
+  pagination,
   actions,
   createForm,
   error,
@@ -115,22 +105,8 @@ export default function CertificateLogView({
   const to = filters.to && isDateInput(filters.to) ? filters.to : "";
   const invalidRange = !!from && !!to && from > to;
 
-  let rows = certificates;
-  if (selectedType)
-    rows = rows.filter((certificate) => certificate.type_id === selectedType);
-  if (selectedStatus)
-    rows = rows.filter((certificate) => certificate.status === selectedStatus);
-  if (from)
-    rows = rows.filter(
-      (certificate) =>
-        !!certificate.issued_at && issuedLocalDate(certificate.issued_at) >= from
-    );
-  if (to)
-    rows = rows.filter(
-      (certificate) =>
-        !!certificate.issued_at && issuedLocalDate(certificate.issued_at) <= to
-    );
-  if (invalidRange) rows = [];
+  // Rows are already filtered + paginated on the server.
+  const rows = certificates;
 
   const canCreate = !!role && ["admin", "secretary", "clerk"].includes(role);
   const canIssue = role === "admin" || role === "secretary";
@@ -440,6 +416,7 @@ export default function CertificateLogView({
           </EmptyState>
         )}
       </div>
+      {pagination ? <PaginationNav {...pagination} /> : null}
     </div>
   );
 }

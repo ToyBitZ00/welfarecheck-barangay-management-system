@@ -65,6 +65,15 @@ export type ResidentSearchResult = {
   contact_number: string | null;
 };
 
+export type BlotterListPagination = {
+  page: number;
+  totalPages: number;
+  totalCount: number;
+  pageSize: number;
+  prevHref: string | null;
+  nextHref: string | null;
+};
+
 export type BlotterListProps = {
   entries: BlotterListEntry[];
   role: string | null;
@@ -74,6 +83,7 @@ export type BlotterListProps = {
   fromDate: string;
   toDate: string;
   showArchived: boolean;
+  pagination?: BlotterListPagination;
 };
 
 export type BlotterCategoryOption = {

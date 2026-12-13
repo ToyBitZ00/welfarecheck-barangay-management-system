@@ -116,6 +116,15 @@ export type ResidentFiltersProps = {
   focusSearch?: boolean;
 };
 
+export type ListPaginationProps = {
+  page: number;
+  totalPages: number;
+  totalCount: number;
+  pageSize: number;
+  prevHref: string | null;
+  nextHref: string | null;
+};
+
 export type ResidentsViewProps = {
   residents: ResidentRow[];
   role: string | null;
@@ -125,6 +134,7 @@ export type ResidentsViewProps = {
   showArchived: boolean;
   focusSearch?: boolean;
   returnTo: string;
+  pagination?: ListPaginationProps;
   error?: string;
   actions: {
     archiveResident: (formData: FormData) => Promise<void>;

@@ -28,6 +28,7 @@ export default function ResidentFilters({
     const timer = setTimeout(() => {
       const params = new URLSearchParams(searchParams.toString());
       params.delete("focus");
+      params.delete("page");
       if (term.trim()) params.set("q", term.trim());
       else params.delete("q");
       const suffix = params.toString();
@@ -41,6 +42,7 @@ export default function ResidentFilters({
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("focus");
+    params.delete("page");
     if (term.trim()) params.set("q", term.trim());
     else params.delete("q");
     if (value) params.set(key, value);

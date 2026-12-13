@@ -18,6 +18,7 @@ import ResidentBadge from "./resident-badge";
 import ResidentEditButton from "./resident-edit-button";
 import ResidentFilters from "./resident-filters";
 import { isSenior } from "./resident-utils";
+import PaginationNav from "@/components/ui/pagination";
 import type { ResidentsViewProps } from "./types";
 
 export default function ResidentsView({
@@ -29,6 +30,7 @@ export default function ResidentsView({
   showArchived,
   focusSearch = false,
   returnTo,
+  pagination,
   actions,
   createForm,
   editForm,
@@ -50,10 +52,7 @@ export default function ResidentsView({
     );
   }
 
-  const residentRows =
-    sector === "senior"
-      ? residents.filter((resident) => isSenior(resident.birthdate))
-      : residents;
+  const residentRows = residents;
 
   const canManage =
     !!role && ["admin", "secretary", "clerk"].includes(role);
@@ -352,6 +351,7 @@ export default function ResidentsView({
           </EmptyState>
         )}
       </div>
+      {pagination ? <PaginationNav {...pagination} /> : null}
     </div>
   );
 }

@@ -61,11 +61,21 @@ export type CertificateLogCreateForm = {
   error?: string;
 };
 
+export type CertificateLogPagination = {
+  page: number;
+  totalPages: number;
+  totalCount: number;
+  pageSize: number;
+  prevHref: string | null;
+  nextHref: string | null;
+};
+
 export type CertificateLogViewProps = {
   certificateTypes: CertificateLogType[];
   certificates: CertificateLogRow[];
   role: string | null;
   filters: CertificateLogFilters;
+  pagination?: CertificateLogPagination;
   error?: string;
   /** Presentational: opens New Certificate modal when provided. */
   createForm?: CertificateLogCreateForm;

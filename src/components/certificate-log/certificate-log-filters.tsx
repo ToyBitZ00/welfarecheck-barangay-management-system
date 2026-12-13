@@ -33,6 +33,7 @@ export default function CertificateLogFilters({
 
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
     if (value) params.set(key, value);
     else params.delete(key);
     const suffix = params.toString();
