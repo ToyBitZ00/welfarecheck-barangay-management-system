@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 
 type CollapsedNavTooltipProps = {
@@ -8,6 +14,14 @@ type CollapsedNavTooltipProps = {
   enabled: boolean;
   children: React.ReactNode;
 };
+
+function subscribe() {
+  return () => {};
+}
+
+function useIsClient() {
+  return useSyncExternalStore(subscribe, () => true, () => false);
+}
 
 export default function CollapsedNavTooltip({
   label,
@@ -17,15 +31,7 @@ export default function CollapsedNavTooltip({
   const anchorRef = useRef<HTMLSpanElement | null>(null);
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useState({ top: 0, left: 0 });
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!enabled) setOpen(false);
-  }, [enabled]);
+  const mounted = useIsClient();
 
   const updatePosition = useCallback(() => {
     const el = anchorRef.current;
@@ -50,7 +56,7 @@ export default function CollapsedNavTooltip({
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !enabled) return;
     function onReposition() {
       updatePosition();
     }
@@ -60,7 +66,9 @@ export default function CollapsedNavTooltip({
       window.removeEventListener("scroll", onReposition, true);
       window.removeEventListener("resize", onReposition);
     };
-  }, [open, updatePosition]);
+  }, [open, enabled, updatePosition]);
+
+  const visible = mounted && open && enabled;
 
   return (
     <>
@@ -78,7 +86,7 @@ export default function CollapsedNavTooltip({
       >
         {children}
       </span>
-      {mounted && open && enabled
+      {visible
         ? createPortal(
             <span
               className="wc-glass-nav-tooltip"
