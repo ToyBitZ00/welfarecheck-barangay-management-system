@@ -1,6 +1,16 @@
+import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
 import DashboardHomeView from "@/components/dashboard/dashboard-home-view";
+import {
+  DashboardTableSectionSkeleton,
+  StatCardsSkeleton,
+} from "@/components/dashboard/dashboard-home-skeleton";
+import PendingCertificatesList from "@/components/dashboard/pending-certificates-list";
+import QuickActions from "@/components/dashboard/quick-actions";
+import RecentBlotterList from "@/components/dashboard/recent-blotter-list";
+import StatCards from "@/components/dashboard/stat-cards";
+import { EmptyState, PageHeader } from "@/components/ui/primitives";
 import type {
   DashboardQuickAction,
   DashboardRole,
@@ -187,6 +197,96 @@ function parseStats(data: unknown): DashboardStats | null {
   };
 }
 
+async function DashboardStatsSection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_dashboard_stats");
+  if (error) {
+    return (
+      <p role="alert" className="text-sm text-danger">
+        {error.message}
+      </p>
+    );
+  }
+  const stats = parseStats(data);
+  if (!stats) {
+    return (
+      <EmptyState className="wc-dash-empty-panel">
+        Dashboard stats are unavailable.
+      </EmptyState>
+    );
+  }
+  return <StatCards cards={buildStatCards(stats)} />;
+}
+
+async function PendingCertificatesSection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("certificates")
+    .select(
+      "id, created_at, residents(first_name, last_name), certificate_types(name)"
+    )
+    .eq("status", "pending")
+    .order("created_at", { ascending: false })
+    .limit(5);
+
+  if (error) {
+    return (
+      <p role="alert" className="text-sm text-danger">
+        {error.message}
+      </p>
+    );
+  }
+
+  const pendingCertificates: PendingCertificateRow[] = (data ?? []).map(
+    (row) => {
+      const resident = Array.isArray(row.residents)
+        ? row.residents[0]
+        : row.residents;
+      const certType = Array.isArray(row.certificate_types)
+        ? row.certificate_types[0]
+        : row.certificate_types;
+      const first = resident?.first_name ?? "";
+      const last = resident?.last_name ?? "";
+      return {
+        id: row.id,
+        resident_name: `${first} ${last}`.trim() || "—",
+        type_name: certType?.name ?? "—",
+        created_at: row.created_at,
+      };
+    }
+  );
+
+  return <PendingCertificatesList rows={pendingCertificates} />;
+}
+
+async function RecentBlotterSection() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("blotter_entries")
+    .select("id, entry_no, entry_type, status, incident_at")
+    .is("archived_at", null)
+    .order("created_at", { ascending: false })
+    .limit(5);
+
+  if (error) {
+    return (
+      <p role="alert" className="text-sm text-danger">
+        {error.message}
+      </p>
+    );
+  }
+
+  const rows: RecentBlotterRow[] = (data ?? []).map((row) => ({
+    id: row.id,
+    entry_no: row.entry_no,
+    entry_type: row.entry_type,
+    status: row.status,
+    incident_at: row.incident_at,
+  }));
+
+  return <RecentBlotterList rows={rows} />;
+}
+
 export default async function DashboardHomePage() {
   const role = await getCurrentRole();
   if (!role || role === "resident") {
@@ -203,74 +303,40 @@ export default async function DashboardHomePage() {
     );
   }
 
-  const supabase = await createClient();
   const canReadBlotter = ["admin", "secretary", "captain"].includes(role);
 
-  const [statsResult, pendingResult, blotterResult] = await Promise.all([
-    supabase.rpc("get_dashboard_stats"),
-    supabase
-      .from("certificates")
-      .select(
-        "id, created_at, residents(first_name, last_name), certificate_types(name)"
-      )
-      .eq("status", "pending")
-      .order("created_at", { ascending: false })
-      .limit(5),
-    canReadBlotter
-      ? supabase
-          .from("blotter_entries")
-          .select("id, entry_no, entry_type, status, incident_at")
-          .is("archived_at", null)
-          .order("created_at", { ascending: false })
-          .limit(5)
-      : Promise.resolve({ data: null, error: null }),
-  ]);
-
-  const errors = [
-    statsResult.error?.message,
-    pendingResult.error?.message,
-    blotterResult.error?.message,
-  ].filter(Boolean);
-
-  const stats = parseStats(statsResult.data);
-  const pendingCertificates: PendingCertificateRow[] = (
-    pendingResult.data ?? []
-  ).map((row) => {
-    const resident = Array.isArray(row.residents)
-      ? row.residents[0]
-      : row.residents;
-    const certType = Array.isArray(row.certificate_types)
-      ? row.certificate_types[0]
-      : row.certificate_types;
-    const first = resident?.first_name ?? "";
-    const last = resident?.last_name ?? "";
-    return {
-      id: row.id,
-      resident_name: `${first} ${last}`.trim() || "—",
-      type_name: certType?.name ?? "—",
-      created_at: row.created_at,
-    };
-  });
-
-  const recentBlotter: RecentBlotterRow[] | null = canReadBlotter
-    ? (blotterResult.data ?? []).map((row) => ({
-        id: row.id,
-        entry_no: row.entry_no,
-        entry_type: row.entry_type,
-        status: row.status,
-        incident_at: row.incident_at,
-      }))
-    : null;
-
   return (
-    <DashboardHomeView
-      role={role}
-      stats={stats}
-      statCards={stats ? buildStatCards(stats) : []}
-      pendingCertificates={pendingCertificates}
-      recentBlotter={recentBlotter}
-      quickActions={buildQuickActions(role)}
-      error={errors[0]}
-    />
+    <div className="wc-dash-home">
+      <header className="wc-dash-home-header">
+        <PageHeader title="Dashboard" titleClassName="wc-dash-page-title" />
+        <p className="wc-dash-page-subtitle">
+          Overview and analytics of barangay data and activities.
+        </p>
+      </header>
+
+      <Suspense fallback={<StatCardsSkeleton />}>
+        <DashboardStatsSection />
+      </Suspense>
+
+      <QuickActions actions={buildQuickActions(role)} />
+
+      <Suspense
+        fallback={
+          <DashboardTableSectionSkeleton titleWidth="18rem" columns={3} />
+        }
+      >
+        <PendingCertificatesSection />
+      </Suspense>
+
+      {canReadBlotter ? (
+        <Suspense
+          fallback={
+            <DashboardTableSectionSkeleton titleWidth="12rem" columns={4} />
+          }
+        >
+          <RecentBlotterSection />
+        </Suspense>
+      ) : null}
+    </div>
   );
 }

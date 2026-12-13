@@ -9,8 +9,12 @@ export default async function ResidentDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const role = await getCurrentRole();
   const supabase = await createClient();
-  const [{ data: resident, error }, role] = await Promise.all([
+  const canReadOpenTransfer =
+    !!role && ["admin", "secretary", "captain"].includes(role);
+
+  const [{ data: resident, error }, transferResult] = await Promise.all([
     supabase
       .from("residents")
       .select(
@@ -18,8 +22,19 @@ export default async function ResidentDetailPage({
       )
       .eq("id", id)
       .maybeSingle(),
-    getCurrentRole(),
+    canReadOpenTransfer
+      ? supabase
+          .from("resident_transfers")
+          .select("id")
+          .eq("resident_id", id)
+          .eq("direction", "out")
+          .in("status", ["pending", "endorsed"])
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
   ]);
+
   if (error) {
     return (
       <ResidentDetailView
@@ -35,26 +50,12 @@ export default async function ResidentDetailPage({
   const canManageTransfers =
     !!role && ["admin", "secretary"].includes(role);
 
-  let openTransferId: string | null = null;
-  if (role && ["admin", "secretary", "captain"].includes(role)) {
-    const { data: openTransfer } = await supabase
-      .from("resident_transfers")
-      .select("id")
-      .eq("resident_id", id)
-      .eq("direction", "out")
-      .in("status", ["pending", "endorsed"])
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    openTransferId = openTransfer?.id ?? null;
-  }
-
   return (
     <ResidentDetailView
       resident={resident}
       canCreateCertificate={canCreateCertificate}
       canManageTransfers={canManageTransfers}
-      openTransferId={openTransferId}
+      openTransferId={transferResult.data?.id ?? null}
     />
   );
 }

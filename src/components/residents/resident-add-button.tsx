@@ -27,13 +27,15 @@ export default function ResidentAddButton({
       >
         Add&nbsp;Resident
       </Button>
-      <ResidentAddModal
-        open={open}
-        onClose={() => setOpen(false)}
-        action={action}
-        households={households}
-        error={error}
-      />
+      {open ? (
+        <ResidentAddModal
+          open={open}
+          onClose={() => setOpen(false)}
+          action={action}
+          households={households}
+          error={error}
+        />
+      ) : null}
     </>
   );
 }

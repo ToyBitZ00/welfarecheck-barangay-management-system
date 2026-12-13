@@ -82,8 +82,22 @@ export type BarangayDefaults = {
   province: string;
 };
 
+/** Columns shown on the transfers list (no endorsement_snapshot). */
+export type TransferListRow = Pick<
+  TransferRow,
+  | "id"
+  | "direction"
+  | "status"
+  | "first_name"
+  | "middle_name"
+  | "last_name"
+  | "from_barangay"
+  | "to_barangay"
+  | "created_at"
+>;
+
 export type TransferListProps = {
-  transfers: TransferRow[];
+  transfers: TransferListRow[];
   role: string | null;
   query: string;
   direction: string;

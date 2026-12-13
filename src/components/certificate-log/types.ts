@@ -8,17 +8,17 @@ export type CertificateLogRow = {
   status: string;
   created_at: string;
   issued_at: string | null;
-  issued_by: string | null;
   issued_by_name: string | null;
   appearance_verified_at: string | null;
   print_count: number | null;
-  snapshot: { full_name?: string; body?: string } | null;
+  /** List payload — full_name only (body never sent to the client). */
+  snapshot: { full_name?: string } | null;
   residents:
     | { first_name: string; last_name: string }[]
     | { first_name: string; last_name: string }
     | null;
   certificate_types:
-    | { name: string; code: string; requires_appearance: boolean }[]
+    | { name: string; requires_appearance: boolean }[]
     | null;
   profiles: { full_name: string | null }[] | null;
 };
@@ -61,11 +61,21 @@ export type CertificateLogCreateForm = {
   error?: string;
 };
 
+export type CertificateLogPagination = {
+  page: number;
+  totalPages: number;
+  totalCount: number;
+  pageSize: number;
+  prevHref: string | null;
+  nextHref: string | null;
+};
+
 export type CertificateLogViewProps = {
   certificateTypes: CertificateLogType[];
   certificates: CertificateLogRow[];
   role: string | null;
   filters: CertificateLogFilters;
+  pagination?: CertificateLogPagination;
   error?: string;
   /** Presentational: opens New Certificate modal when provided. */
   createForm?: CertificateLogCreateForm;

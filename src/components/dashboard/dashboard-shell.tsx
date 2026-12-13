@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/primitives";
@@ -112,13 +113,14 @@ export default function DashboardShell({
               className="wc-glass-brand"
               onClick={closeMobile}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/assets/barangay-seal.png"
                 alt=""
                 width={40}
                 height={40}
                 className="wc-glass-brand-seal"
+                sizes="40px"
+                priority
               />
               <span className="wc-glass-brand-text">WelfareCheck</span>
             </Link>

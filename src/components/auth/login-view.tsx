@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Button, Input, PageHeader } from "@/components/ui/primitives";
@@ -106,21 +107,23 @@ export default function LoginView({ error, login }: LoginViewProps) {
   return (
     <main className="wc-login-page">
       <div className="wc-login-seals" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/assets/barangay-seal.png"
           alt=""
           className="wc-login-seal wc-login-seal-left"
           width={480}
           height={480}
+          sizes="(max-width: 768px) 40vw, 480px"
+          priority
         />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/assets/spusm-seal.png"
           alt=""
           className="wc-login-seal wc-login-seal-right"
           width={480}
           height={480}
+          sizes="(max-width: 768px) 40vw, 480px"
+          priority
         />
       </div>
 

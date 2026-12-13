@@ -29,33 +29,27 @@ export default async function DistributionDetailPage({
   const { id, distributionId } = await params;
   const supabase = await createClient();
 
-  const { data: program } = await supabase
-    .from("programs")
-    .select(
-      "id, type_id, title, description, status, source, source_detail, starts_on, ends_on, notes, archived_at, created_at, created_by_name, updated_at, updated_by_name, program_types(id, code, name, allows_payouts, is_active, sort_order)"
-    )
-    .eq("id", id)
-    .maybeSingle();
-  if (!program) notFound();
-
-  const programType = (
-    Array.isArray(program.program_types)
-      ? program.program_types[0]
-      : program.program_types
-  ) as ProgramTypeRow | null;
-  if (!programType?.allows_payouts) notFound();
-
-  const { data: distribution } = await supabase
-    .from("program_distributions")
-    .select(
-      "id, program_id, title, distribution_date, source, source_detail, amount_per_person, status, notes, created_at, created_by_name, finalized_at, finalized_by_name"
-    )
-    .eq("id", distributionId)
-    .eq("program_id", id)
-    .maybeSingle();
-  if (!distribution) notFound();
-
-  const [{ data: membersData }, { data: payoutsData }] = await Promise.all([
+  const [
+    { data: program },
+    { data: distribution },
+    { data: membersData },
+    { data: payoutsData },
+  ] = await Promise.all([
+    supabase
+      .from("programs")
+      .select(
+        "id, type_id, title, description, status, source, source_detail, starts_on, ends_on, notes, archived_at, created_at, created_by_name, updated_at, updated_by_name, program_types(id, code, name, allows_payouts, is_active, sort_order)"
+      )
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("program_distributions")
+      .select(
+        "id, program_id, title, distribution_date, source, source_detail, amount_per_person, status, notes, created_at, created_by_name, finalized_at, finalized_by_name"
+      )
+      .eq("id", distributionId)
+      .eq("program_id", id)
+      .maybeSingle(),
     supabase
       .from("program_members")
       .select(
@@ -71,6 +65,15 @@ export default async function DistributionDetailPage({
       .eq("distribution_id", distributionId)
       .order("paid_at", { ascending: true }),
   ]);
+  if (!program) notFound();
+
+  const programType = (
+    Array.isArray(program.program_types)
+      ? program.program_types[0]
+      : program.program_types
+  ) as ProgramTypeRow | null;
+  if (!programType?.allows_payouts) notFound();
+  if (!distribution) notFound();
 
   const members = (membersData ?? []).map((row): ProgramMemberRow => {
     const resident = Array.isArray(row.residents)

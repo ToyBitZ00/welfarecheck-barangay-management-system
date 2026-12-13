@@ -3,9 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentRole } from "@/lib/auth/roles";
 import TransferListView from "@/components/transfers/transfer-list-view";
 import type {
-  EndorsementSnapshot,
   TransferDirection,
-  TransferRow,
+  TransferListRow,
   TransferStatus,
 } from "@/components/transfers/types";
 
@@ -39,7 +38,7 @@ export default async function TransfersPage({
   let transfersQuery = supabase
     .from("resident_transfers")
     .select(
-      "id, direction, status, resident_id, first_name, middle_name, last_name, birthdate, sex, civil_status, purok, from_barangay, from_municipality, from_province, to_barangay, to_municipality, to_province, notes, endorsement_snapshot, created_at, created_by_name, endorsed_at, endorsed_by_name, accepted_at, accepted_by_name, cancelled_at, cancelled_by_name"
+      "id, direction, status, first_name, middle_name, last_name, from_barangay, to_barangay, created_at"
     )
     .order("created_at", { ascending: false });
 
@@ -60,12 +59,16 @@ export default async function TransfersPage({
 
   const { data } = await transfersQuery;
   const transfers = (data ?? []).map(
-    (row): TransferRow => ({
-      ...row,
+    (row): TransferListRow => ({
+      id: row.id,
       direction: row.direction as TransferDirection,
       status: row.status as TransferStatus,
-      endorsement_snapshot: (row.endorsement_snapshot ??
-        null) as EndorsementSnapshot | null,
+      first_name: row.first_name,
+      middle_name: row.middle_name,
+      last_name: row.last_name,
+      from_barangay: row.from_barangay,
+      to_barangay: row.to_barangay,
+      created_at: row.created_at,
     })
   );
 

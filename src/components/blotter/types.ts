@@ -27,6 +27,19 @@ export type BlotterEntryRow = {
   archived_at: string | null;
 };
 
+/** List columns only — no narrative or unused timestamps. */
+export type BlotterListEntry = Pick<
+  BlotterEntryRow,
+  | "id"
+  | "entry_no"
+  | "entry_type"
+  | "status"
+  | "incident_at"
+  | "incident_location"
+  | "recorded_by_name"
+  | "archived_at"
+>;
+
 export type BlotterUpdate = {
   id: string;
   note: string;
@@ -52,8 +65,17 @@ export type ResidentSearchResult = {
   contact_number: string | null;
 };
 
+export type BlotterListPagination = {
+  page: number;
+  totalPages: number;
+  totalCount: number;
+  pageSize: number;
+  prevHref: string | null;
+  nextHref: string | null;
+};
+
 export type BlotterListProps = {
-  entries: BlotterEntryRow[];
+  entries: BlotterListEntry[];
   role: string | null;
   query: string;
   entryType: string;
@@ -61,6 +83,7 @@ export type BlotterListProps = {
   fromDate: string;
   toDate: string;
   showArchived: boolean;
+  pagination?: BlotterListPagination;
 };
 
 export type BlotterCategoryOption = {

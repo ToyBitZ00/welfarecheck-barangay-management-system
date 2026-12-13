@@ -12,6 +12,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/ui/primitives";
+import PaginationNav from "@/components/ui/pagination";
 import { BlotterStatusBadge, BlotterTypeBadge } from "./blotter-badges";
 import type { BlotterListProps } from "./types";
 
@@ -24,6 +25,7 @@ export default function BlotterListView({
   fromDate,
   toDate,
   showArchived,
+  pagination,
 }: BlotterListProps) {
   return (
     <div className="wc-page">
@@ -157,6 +159,7 @@ export default function BlotterListView({
           </Table>
         </div>
       )}
+      {pagination ? <PaginationNav {...pagination} /> : null}
     </div>
   );
 }

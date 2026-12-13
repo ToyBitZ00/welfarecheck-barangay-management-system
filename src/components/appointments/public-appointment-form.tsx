@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 import {
@@ -50,21 +51,23 @@ function ApptShell({ children }: { children: ReactNode }) {
   return (
     <main className="wc-appt-page">
       <div className="wc-appt-seals" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/assets/barangay-seal.png"
           alt=""
           className="wc-appt-seal wc-appt-seal-left"
           width={480}
           height={480}
+          sizes="(max-width: 768px) 40vw, 480px"
+          priority
         />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/assets/spusm-seal.png"
           alt=""
           className="wc-appt-seal wc-appt-seal-right"
           width={480}
           height={480}
+          sizes="(max-width: 768px) 40vw, 480px"
+          priority
         />
       </div>
 

@@ -29,13 +29,33 @@ export default async function ProgramDetailPage({
   const { id } = await params;
   const supabase = await createClient();
 
-  const { data: program, error } = await supabase
-    .from("programs")
-    .select(
-      "id, type_id, title, description, status, source, source_detail, starts_on, ends_on, notes, archived_at, created_at, created_by_name, updated_at, updated_by_name, program_types(id, code, name, allows_payouts, is_active, sort_order)"
-    )
-    .eq("id", id)
-    .maybeSingle();
+  const [
+    { data: program, error },
+    { data: membersData },
+    { data: distributionsData },
+  ] = await Promise.all([
+    supabase
+      .from("programs")
+      .select(
+        "id, type_id, title, description, status, source, source_detail, starts_on, ends_on, notes, archived_at, created_at, created_by_name, updated_at, updated_by_name, program_types(id, code, name, allows_payouts, is_active, sort_order)"
+      )
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("program_members")
+      .select(
+        "id, program_id, resident_id, enrolled_at, referral_note, notes, residents(id, first_name, middle_name, last_name, birthdate, is_pwd, purok, status)"
+      )
+      .eq("program_id", id)
+      .order("enrolled_at", { ascending: false }),
+    supabase
+      .from("program_distributions")
+      .select(
+        "id, program_id, title, distribution_date, source, source_detail, amount_per_person, status, notes, created_at, created_by_name, finalized_at, finalized_by_name"
+      )
+      .eq("program_id", id)
+      .order("distribution_date", { ascending: false }),
+  ]);
 
   if (error) {
     return (
@@ -50,25 +70,6 @@ export default async function ProgramDetailPage({
       : program.program_types
   ) as ProgramTypeRow | null;
   if (!programType) notFound();
-
-  const [{ data: membersData }, { data: distributionsData }] = await Promise.all(
-    [
-      supabase
-        .from("program_members")
-        .select(
-          "id, program_id, resident_id, enrolled_at, referral_note, notes, residents(id, first_name, middle_name, last_name, birthdate, is_pwd, purok, status)"
-        )
-        .eq("program_id", id)
-        .order("enrolled_at", { ascending: false }),
-      supabase
-        .from("program_distributions")
-        .select(
-          "id, program_id, title, distribution_date, source, source_detail, amount_per_person, status, notes, created_at, created_by_name, finalized_at, finalized_by_name"
-        )
-        .eq("program_id", id)
-        .order("distribution_date", { ascending: false }),
-    ]
-  );
 
   const members = (membersData ?? []).map((row): ProgramMemberRow => {
     const resident = Array.isArray(row.residents)

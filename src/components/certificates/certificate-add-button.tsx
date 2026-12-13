@@ -29,17 +29,19 @@ export default function CertificateAddButton({
       >
         New Certificate
       </Button>
-      <CertificateAddModal
-        key={session}
-        open={open}
-        onClose={() => setOpen(false)}
-        action={action}
-        residents={residents}
-        certificateTypes={certificateTypes}
-        returnTo={returnTo}
-        selectedResidentId={selectedResidentId}
-        error={error}
-      />
+      {open ? (
+        <CertificateAddModal
+          key={session}
+          open={open}
+          onClose={() => setOpen(false)}
+          action={action}
+          residents={residents}
+          certificateTypes={certificateTypes}
+          returnTo={returnTo}
+          selectedResidentId={selectedResidentId}
+          error={error}
+        />
+      ) : null}
     </>
   );
 }

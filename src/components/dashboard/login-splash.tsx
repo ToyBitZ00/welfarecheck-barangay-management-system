@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import "./login-splash.css";
@@ -74,14 +75,14 @@ export default function LoginSplash() {
               strokeLinecap="round"
             />
           </svg>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/assets/barangay-seal.png"
             alt=""
             width={160}
             height={160}
             className="wc-login-splash-seal"
-            decoding="async"
+            sizes="160px"
+            priority
           />
         </div>
         <p className="wc-login-splash-welcome">Welcome to WelfareCheck</p>
