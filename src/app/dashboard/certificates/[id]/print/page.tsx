@@ -79,16 +79,27 @@ export default async function PrintPage({
     createClient(),
     getCurrentRole(),
   ]);
-  const { data: certificate, error: certificateError } = await supabase
-    .from("certificates")
-    .select(
-      "purpose, status, issued_at, snapshot, type_id, certificate_types(code, name, template_body, requires_appearance)"
-    )
-    .eq("id", id)
-    .maybeSingle();
+  const [
+    { data: certificate, error: certificateError },
+    { data: settings, error: settingsError },
+  ] = await Promise.all([
+    supabase
+      .from("certificates")
+      .select(
+        "purpose, status, issued_at, snapshot, type_id, certificate_types(code, name, template_body, requires_appearance)"
+      )
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("barangay_settings")
+      .select("barangay, municipality, province, punong_barangay")
+      .eq("id", 1)
+      .maybeSingle(),
+  ]);
   if (certificateError) {
     return <PrintErrorView error={certificateError.message} />;
   }
+  if (settingsError) return <PrintErrorView error={settingsError.message} />;
   if (
     !certificate ||
     !["issued", "released"].includes(certificate.status) ||
@@ -104,13 +115,6 @@ export default async function PrintPage({
     : certificate.certificate_types;
   if (!relationType) notFound();
   const type = relationType as CurrentCertificateType;
-
-  const { data: settings, error: settingsError } = await supabase
-    .from("barangay_settings")
-    .select("barangay, municipality, province, punong_barangay")
-    .eq("id", 1)
-    .maybeSingle();
-  if (settingsError) return <PrintErrorView error={settingsError.message} />;
 
   const header = isHeader(snapshot.header)
     ? snapshot.header

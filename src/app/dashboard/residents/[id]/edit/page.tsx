@@ -16,15 +16,16 @@ export default async function EditResidentPage({
     redirect("/dashboard/residents");
   }
   const supabase = await createClient();
-  const { data: r, error: residentError } = await supabase
-    .from("residents")
-    .select("*")
-    .eq("id", id)
-    .single();
-  const { data: households, error: householdError } = await supabase
-    .from("households")
-    .select("id, household_no, address")
-    .order("household_no");
+  const [
+    { data: r, error: residentError },
+    { data: households, error: householdError },
+  ] = await Promise.all([
+    supabase.from("residents").select("*").eq("id", id).single(),
+    supabase
+      .from("households")
+      .select("id, household_no, address")
+      .order("household_no"),
+  ]);
   if (
     residentError &&
     residentError.code !== "PGRST116"

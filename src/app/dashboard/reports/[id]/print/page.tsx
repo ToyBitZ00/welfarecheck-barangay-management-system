@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getCurrentRole } from "@/lib/auth/roles";
+import { getCurrentProfile, getCurrentRole } from "@/lib/auth/roles";
 import { formatPeriodLabel } from "@/lib/reports/period";
 import ReportPrintView from "@/components/reports/report-print-view";
 import type {
@@ -19,7 +19,7 @@ export default async function ReportPrintPage({
 
   const { id } = await params;
   const supabase = await createClient();
-  const [{ data, error }, { data: settings }, { data: official }, userResult] =
+  const [{ data, error }, { data: settings }, { data: official }, profile] =
     await Promise.all([
       supabase
         .from("report_submissions")
@@ -38,7 +38,7 @@ export default async function ReportPrintPage({
         .select("full_name")
         .eq("position_code", "punong_barangay")
         .maybeSingle(),
-      supabase.auth.getUser(),
+      getCurrentProfile(),
     ]);
 
   if (error) {
@@ -51,16 +51,7 @@ export default async function ReportPrintPage({
     : data.report_types;
   const typeCode = (reportType?.code ?? "blotter_summary") as ReportTypeCode;
 
-  let preparedBy = "—";
-  const user = userResult.data.user;
-  if (user) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("full_name")
-      .eq("id", user.id)
-      .maybeSingle();
-    preparedBy = profile?.full_name?.trim() || "—";
-  }
+  const preparedBy = profile?.full_name?.trim() || "—";
 
   const generatedAt = data.generated_at
     ? new Intl.DateTimeFormat("en-PH", {
