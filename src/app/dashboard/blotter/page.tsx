@@ -42,7 +42,7 @@ export default async function BlotterPage({
   let entriesQuery = supabase
     .from("blotter_entries")
     .select(
-      "id, entry_no, entry_type, status, category, incident_at, incident_location, narrative, recorded_by_name, created_at, updated_at, archived_at"
+      "id, entry_no, entry_type, status, incident_at, incident_location, recorded_by_name, archived_at"
     )
     .order("created_at", { ascending: false });
 

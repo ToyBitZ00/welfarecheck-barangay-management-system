@@ -38,7 +38,7 @@ export default async function ReportsPage({
     await Promise.all([
       supabase
         .from("report_types")
-        .select("id, code, name, description, is_active, sort_order")
+        .select("id, code, name, sort_order")
         .eq("is_active", true)
         .order("sort_order"),
       supabase

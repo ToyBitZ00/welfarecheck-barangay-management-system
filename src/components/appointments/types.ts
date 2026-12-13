@@ -68,8 +68,21 @@ export type PublicAppointmentFormProps = {
   action: AppointmentAction;
 };
 
+/** Columns shown on the appointments list (no staff_notes / contact). */
+export type AppointmentListRow = Pick<
+  AppointmentRow,
+  | "id"
+  | "requester_name"
+  | "document_label"
+  | "document_type_name"
+  | "preferred_date"
+  | "preferred_time"
+  | "status"
+  | "scheduled_at"
+>;
+
 export type AppointmentListProps = {
-  appointments: AppointmentRow[];
+  appointments: AppointmentListRow[];
   role: string | null;
   query: string;
   status: string;

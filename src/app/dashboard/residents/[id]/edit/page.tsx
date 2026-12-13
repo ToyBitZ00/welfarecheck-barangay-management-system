@@ -20,7 +20,13 @@ export default async function EditResidentPage({
     { data: r, error: residentError },
     { data: households, error: householdError },
   ] = await Promise.all([
-    supabase.from("residents").select("*").eq("id", id).single(),
+    supabase
+      .from("residents")
+      .select(
+        "id, first_name, middle_name, last_name, birthdate, sex, civil_status, purok, contact_no, household_id, is_voter, is_pwd, pwd_details, is_solo_parent, solo_parent_child_studying, is_4ps, status"
+      )
+      .eq("id", id)
+      .single(),
     supabase
       .from("households")
       .select("id, household_no, address")
