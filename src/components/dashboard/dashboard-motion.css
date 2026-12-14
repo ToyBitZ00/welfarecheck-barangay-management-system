@@ -214,10 +214,7 @@ a.wc-btn:active {
     box-shadow 220ms var(--wc-ease);
 }
 
-.wc-glass-sidebar-expanded .wc-glass-nav-link:hover,
-.wc-glass-sidebar-expanded .wc-glass-logout:hover {
-  transform: translateX(2px);
-}
+/* No translateX on hover — overflow:hidden on the glass panel clips the right edge */
 
 @media (prefers-reduced-motion: reduce) {
   .wc-dash-main > *,
@@ -254,9 +251,7 @@ a.wc-btn:active {
   .wc-stat-card:hover .wc-stat-icon,
   .wc-quick-btn:hover,
   .wc-btn:hover,
-  a.wc-btn:hover,
-  .wc-glass-sidebar-expanded .wc-glass-nav-link:hover,
-  .wc-glass-sidebar-expanded .wc-glass-logout:hover {
+  a.wc-btn:hover {
     transform: none !important;
   }
 }
