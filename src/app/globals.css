@@ -175,8 +175,7 @@ html {
 .wc-btn,
 .wc-quick-btn,
 .wc-login-back,
-.wc-glass-menu-toggle,
-.wc-glass-expand-btn {
+.wc-glass-menu-toggle {
   border-radius: var(--radius-squircle);
   corner-shape: squircle;
 }
@@ -462,9 +461,9 @@ h6,
   --wc-glass-radius: var(--radius-panel);
   --wc-glass-dur: 520ms;
   --wc-glass-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --wc-glass-row: var(--space-40);
-  --wc-glass-slot: var(--space-40);
-  --wc-glass-icon: 1.25rem;
+  --wc-glass-row: var(--space-32);
+  --wc-glass-slot: var(--space-32);
+  --wc-glass-icon: 1.125rem;
   /* Fixed inset so icons stay centered in the collapsed rail */
   --wc-glass-inline: calc((var(--wc-glass-collapsed) - var(--wc-glass-slot)) / 2);
   min-height: 100vh;
@@ -526,41 +525,81 @@ h6,
   box-sizing: border-box;
 }
 
-/* Pin toggle */
-.wc-glass-expand-btn {
+/* Brand row + pin toggle (collapsed: under seal; expanded: flush right; slides) */
+.wc-glass-header {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: calc(var(--wc-glass-row) + var(--space-8) + var(--space-32));
+  transition: min-height var(--wc-glass-dur) var(--wc-glass-ease);
+}
+
+.wc-glass-sidebar-expanded .wc-glass-header {
+  min-height: var(--wc-glass-row);
+}
+
+.wc-glass-expand-btn,
+.wc-glass-expand-btn:hover,
+.wc-glass-expand-btn:active,
+.wc-glass-expand-btn:focus,
+.wc-glass-expand-btn:focus-visible {
   position: absolute;
-  top: var(--space-16);
-  right: calc(var(--space-8) * -1);
-  z-index: 55;
+  top: calc(var(--wc-glass-row) + var(--space-8));
+  left: 0;
+  z-index: 2;
   display: inline-flex;
-  width: 2rem;
-  height: 2rem;
+  width: var(--space-32);
+  height: var(--space-32);
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--wc-glass-border);
-  border-radius: var(--radius-control);
-  background: color-mix(in srgb, var(--accent) 55%, white);
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 0;
+  background: none;
+  background-color: transparent;
   color: var(--ink);
   box-shadow: none;
   cursor: pointer;
   padding: 0;
+  outline: none;
   transition:
-    transform 200ms ease,
-    background-color 180ms ease;
+    top var(--wc-glass-dur) var(--wc-glass-ease),
+    left var(--wc-glass-dur) var(--wc-glass-ease),
+    color 180ms ease;
+}
+
+.wc-glass-sidebar-expanded .wc-glass-expand-btn,
+.wc-glass-sidebar-expanded .wc-glass-expand-btn:hover,
+.wc-glass-sidebar-expanded .wc-glass-expand-btn:active,
+.wc-glass-sidebar-expanded .wc-glass-expand-btn:focus,
+.wc-glass-sidebar-expanded .wc-glass-expand-btn:focus-visible {
+  top: calc((var(--wc-glass-row) - var(--space-32)) / 2);
+  /* Sit in the right padding so the icon aligns with the panel edge grid */
+  left: calc(100% + var(--wc-glass-inline) - var(--space-32) - var(--space-8));
+  justify-content: flex-end;
 }
 
 .wc-glass-expand-btn:hover {
+  color: color-mix(in srgb, var(--ink) 70%, var(--accent));
+}
+
+.wc-glass-expand-btn:hover .wc-glass-expand-icon {
   transform: scale(1.08);
-  background: color-mix(in srgb, var(--accent) 72%, white);
+}
+
+.wc-glass-expand-btn:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+  border-radius: var(--radius-control);
 }
 
 .wc-glass-expand-icon {
   display: block;
-  transition: transform var(--wc-glass-dur) var(--wc-glass-ease);
-}
-
-.wc-glass-sidebar-expanded .wc-glass-expand-icon {
-  transform: rotate(180deg);
+  width: 1.375rem;
+  height: 1.375rem;
+  transition: transform 180ms ease;
 }
 
 .wc-glass-brand {
@@ -574,6 +613,12 @@ h6,
   overflow: hidden;
   color: var(--ink);
   text-decoration: none;
+}
+
+.wc-glass-sidebar-expanded .wc-glass-brand {
+  width: 100%;
+  padding-right: calc(var(--space-32) + var(--space-8));
+  box-sizing: border-box;
 }
 
 .wc-glass-brand-seal {
@@ -620,7 +665,7 @@ h6,
   flex: 1 1 auto;
   width: 100%;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-4);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -642,7 +687,7 @@ h6,
 .wc-glass-nav-divider {
   width: 1.25rem;
   height: 1px;
-  margin: var(--space-4) 0;
+  margin: var(--space-4) 0 0;
   margin-left: calc((var(--wc-glass-slot) - 1.25rem) / 2);
   background: color-mix(in srgb, var(--ink) 18%, transparent);
   opacity: 1;
@@ -674,8 +719,8 @@ h6,
 }
 
 .wc-glass-sidebar-expanded .wc-glass-nav-category {
-  max-height: var(--space-16);
-  padding: var(--space-4) var(--space-8);
+  max-height: var(--space-24);
+  padding: var(--space-4) var(--space-8) var(--space-8);
   opacity: 0.5;
   transition:
     max-height 280ms ease 160ms,
@@ -687,7 +732,7 @@ h6,
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -809,6 +854,17 @@ h6,
   box-shadow: 0 3px 12px rgb(63 42 30 / 0.08);
 }
 
+.wc-glass-sidebar-expanded .wc-glass-nav-link-active {
+  min-height: var(--space-24);
+  margin-block: var(--space-4);
+  padding-inline: var(--space-4);
+}
+
+.wc-glass-sidebar-expanded .wc-glass-nav-link-active .wc-glass-nav-icon {
+  width: var(--space-24);
+  height: var(--space-24);
+}
+
 /* Collapsed: round highlight only on the icon slot (panel clips the row) */
 .wc-glass-sidebar:not(.wc-glass-sidebar-expanded) .wc-glass-nav-link-active {
   background: transparent;
@@ -848,10 +904,247 @@ h6,
   flex-shrink: 0;
   width: 100%;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-8);
   margin-top: auto;
-  padding-top: var(--space-4);
+  padding-top: var(--space-8);
+}
+
+.wc-glass-account {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
   border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* Collapsed: full-width border reads as a right-shifted stub — use a short centered rule */
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded) .wc-glass-account {
+  border-top: none;
+  position: relative;
+}
+
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded) .wc-glass-account::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc((var(--wc-glass-slot) - 1.25rem) / 2);
+  width: 1.25rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+/* Theme mode toggle — visual only until theme wiring lands */
+.wc-theme-toggle-wrap {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 0;
+}
+
+.wc-theme-toggle {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/*
+  Collapsed wrap must stay on the icon column — centering it in the
+  expanded content width parks it in the clipped-off region.
+*/
+.wc-theme-toggle-wrap-collapsed {
+  justify-content: flex-start;
+  width: var(--wc-glass-slot);
+  overflow: visible;
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle {
+  width: auto;
+  overflow: visible;
+}
+
+.wc-theme-toggle-track {
+  --wc-theme-pad: 4px;
+  --wc-theme-track-h: var(--space-40);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--wc-theme-track-h);
+  flex-shrink: 0;
+  border: 1px solid #d9cbb3;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  box-shadow: inset 0 1px 2px rgb(63 42 30 / 0.06);
+  box-sizing: border-box;
+  transition: width 220ms ease;
+}
+
+/*
+  Collapsed: compact horizontal pill (clearly wider than tall) with
+  a snug circular thumb. Centered on the icon slot.
+*/
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-track {
+  --wc-theme-collapsed-w: 2.75rem; /* 44px — room to slide, still a pill */
+  --wc-theme-pad: 2px;
+  --wc-theme-track-h: 1.5rem; /* 24px */
+  width: var(--wc-theme-collapsed-w);
+  height: var(--wc-theme-track-h);
+  margin-left: calc(
+    (var(--wc-glass-slot) - var(--wc-theme-collapsed-w)) / 2
+  );
+  border-width: 1.5px;
+  border-color: #e2d4bc;
+  box-shadow: none;
+}
+
+.wc-theme-toggle-thumb {
+  /* Expanded: ~58% so the active pill reads fuller, not skinny */
+  --wc-theme-thumb-w: calc(58% - var(--wc-theme-pad));
+  position: absolute;
+  top: var(--wc-theme-pad);
+  bottom: var(--wc-theme-pad);
+  left: var(--wc-theme-pad);
+  display: inline-flex;
+  width: var(--wc-theme-thumb-w);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-16);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 88%, white);
+  border-radius: var(--radius-pill);
+  background: #2e2e2e;
+  color: #ffffff;
+  box-sizing: border-box;
+  transform: none;
+  transition:
+    left 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Expanded dark: left animates to the matching right inset */
+.wc-theme-toggle-dark .wc-theme-toggle-thumb {
+  left: calc(100% - var(--wc-theme-pad) - (58% - var(--wc-theme-pad)));
+  background: #000000;
+  border-color: transparent;
+}
+
+/* Collapsed: snug circular thumb, vertically centered */
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-thumb {
+  --wc-theme-thumb-size: calc(
+    var(--wc-theme-track-h) - 3px - var(--wc-theme-pad) * 2
+  );
+  top: 50%;
+  bottom: auto;
+  left: var(--wc-theme-pad);
+  width: var(--wc-theme-thumb-size);
+  height: var(--wc-theme-thumb-size);
+  padding: 0;
+  gap: 0;
+  border-width: 1.25px;
+  transform: translate(0, -50%);
+  transition:
+    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Collapsed dark: slide so right inset equals left inset */
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-thumb {
+  left: var(--wc-theme-pad);
+  transform: translate(
+    calc(
+      var(--wc-theme-collapsed-w) - 3px - var(--wc-theme-pad) * 2 -
+        var(--wc-theme-thumb-size)
+    ),
+    -50%
+  );
+}
+
+.wc-theme-toggle-glyph {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.wc-theme-toggle-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.wc-theme-toggle-svg {
+  display: block;
+}
+
+.wc-theme-toggle-icon-sun {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wc-theme-toggle-icon-moon {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.wc-theme-toggle-dark .wc-theme-toggle-icon-sun {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.wc-theme-toggle-dark .wc-theme-toggle-icon-moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Collapsed: keep glyphs dead-center in the circular thumb */
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-glyph {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-icon-sun,
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-icon-moon {
+  transform: scale(1);
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-icon-moon,
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-icon-sun {
+  transform: scale(0.5);
+}
+
+.wc-theme-toggle-text {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-text {
+  display: none;
+}
+
+.wc-theme-toggle:focus-visible .wc-theme-toggle-track {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-theme-toggle:hover .wc-theme-toggle-thumb {
+  filter: brightness(1.06);
 }
 
 .wc-glass-user {
@@ -862,6 +1155,14 @@ h6,
   gap: var(--space-8);
   padding: 0;
   overflow: hidden;
+}
+
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded) .wc-glass-user {
+  gap: 0;
+}
+
+.wc-glass-sidebar:not(.wc-glass-sidebar-expanded) .wc-glass-user-meta {
+  display: none;
 }
 
 .wc-glass-avatar {
@@ -1014,6 +1315,7 @@ h6,
 
   .wc-glass-sidebar,
   .wc-dash-main,
+  .wc-glass-header,
   .wc-glass-brand-text,
   .wc-glass-nav-label,
   .wc-glass-nav-category,
@@ -1025,7 +1327,11 @@ h6,
   .wc-glass-nav-icon,
   .wc-glass-nav-link .wc-dash-icon,
   .wc-glass-logout .wc-dash-icon,
-  .wc-glass-avatar {
+  .wc-glass-avatar,
+  .wc-theme-toggle-track,
+  .wc-theme-toggle-thumb,
+  .wc-theme-toggle-icon-sun,
+  .wc-theme-toggle-icon-moon {
     transition: none !important;
   }
 
@@ -1119,8 +1425,8 @@ h6,
   }
 
   .wc-glass-nav-category {
-    max-height: var(--space-16);
-    padding: var(--space-4) var(--space-8);
+    max-height: var(--space-24);
+    padding: var(--space-4) var(--space-8) var(--space-8);
     opacity: 0.5;
   }
 
