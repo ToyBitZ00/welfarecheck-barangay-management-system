@@ -2,7 +2,9 @@
 
 .wc-template-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-24);
+  align-items: start;
 }
 
 .wc-template-card {
@@ -13,6 +15,7 @@
   background: var(--surface);
   box-shadow: none;
   padding: var(--space-24);
+  min-width: 0;
 }
 
 .wc-template-card-head {
@@ -83,11 +86,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-gold, #e8b15a) 28%, transparent);
 }
 
-.wc-template-placeholders {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-8);
+.wc-template-wording-hint {
   margin: 0;
   color: var(--ink-muted);
   font-size: 0.78rem;
@@ -95,22 +94,94 @@
   line-height: var(--space-16);
 }
 
-.wc-template-placeholders-label {
+.wc-template-inserts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.wc-template-inserts-label {
   margin-right: var(--space-4);
   font-weight: 600;
   color: var(--ink);
+  font-size: 0.78rem;
 }
 
 .wc-template-chip {
   display: inline-flex;
+  align-items: center;
   border: 1px solid color-mix(in srgb, var(--login-gold, #e8b15a) 50%, transparent);
   border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--accent) 16%, white);
   color: var(--ink);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   padding: var(--space-4) var(--space-8);
+  cursor: pointer;
+}
+
+.wc-template-chip:hover {
+  background: color-mix(in srgb, var(--accent) 28%, white);
+}
+
+.wc-template-chip:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--login-green, #1b4d3e) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.wc-template-wording-editor {
+  min-height: calc(var(--space-24) * 8);
+  max-height: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: var(--space-24);
+  padding: var(--space-16);
+  border: 1px solid var(--login-field-border, #d4d0c8);
+  border-radius: var(--radius-control);
+  background: white;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink);
+  caret-color: var(--ink);
+}
+
+.wc-template-wording-editor:focus,
+.wc-template-wording-editor:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--login-green, #1b4d3e) 40%, var(--login-field-border, #d4d0c8));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-gold, #e8b15a) 28%, transparent);
+}
+
+.wc-template-wording-editor:empty::before {
+  content: "Write the certificate wording here…";
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.wc-template-token {
+  display: inline;
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-4);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.wc-template-token-known {
+  border: 1px solid color-mix(in srgb, var(--login-green, #1b4d3e) 28%, transparent);
+  background: color-mix(in srgb, var(--login-green, #1b4d3e) 12%, white);
+  color: var(--login-green, #1b4d3e);
+}
+
+.wc-template-token-unknown {
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, white);
+  color: var(--danger);
 }
 
 .wc-template-alert {
@@ -145,31 +216,87 @@
   border-radius: var(--radius-panel);
   background:
     linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
-  color: var(--ink);
-  padding: var(--space-24) var(--space-24) var(--space-16);
+  color: #111;
+  padding: var(--space-24) var(--space-16) var(--space-16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--login-gold, #e8b15a) 18%, transparent);
+}
+
+.wc-template-preview-letterhead {
+  margin: 0 0 var(--space-24);
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: var(--space-16);
+  color: #222;
+}
+
+.wc-template-preview-letterhead p {
+  margin: 0;
+}
+
+.wc-template-preview-barangay {
+  margin-top: var(--space-4) !important;
+  font-weight: 700;
 }
 
 .wc-template-preview-title {
-  margin: 0 0 var(--space-16);
+  margin: var(--space-16) 0 0;
   text-align: center;
   font-family: var(--font-poppins), "Segoe UI", Tahoma, sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--login-green, #1b4d3e);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #111;
+}
+
+.wc-template-preview-body-block {
+  display: grid;
+  gap: var(--space-16);
 }
 
 .wc-template-preview-body {
-  margin: 0 0 var(--space-16);
-  font-size: 0.92rem;
+  margin: 0;
+  font-size: 0.84rem;
   line-height: var(--space-24);
+  text-indent: var(--space-32);
   white-space: pre-wrap;
-  color: var(--ink);
+  color: #111;
+}
+
+.wc-template-preview-empty {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-style: italic;
+  line-height: var(--space-24);
+}
+
+.wc-template-preview-signatory {
+  margin-top: var(--space-32);
+  margin-left: auto;
+  width: min(100%, 12rem);
+  text-align: center;
+}
+
+.wc-template-preview-signatory-name {
+  margin: 0 0 var(--space-32);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111;
+}
+
+.wc-template-preview-signatory-line {
+  border-top: 1px solid #111;
+  padding-top: var(--space-4);
+  font-size: 0.72rem;
+  color: #222;
 }
 
 .wc-template-preview-note {
-  margin: var(--space-16) 0 0;
+  margin: var(--space-24) 0 0;
   border-top: 1px dashed color-mix(in srgb, var(--border) 70%, transparent);
   padding-top: var(--space-8);
   color: var(--ink-muted);
@@ -188,4 +315,10 @@
 .wc-template-actions .wc-btn {
   width: auto;
   min-width: 9.5rem;
+}
+
+@media (max-width: 1100px) {
+  .wc-template-list {
+    grid-template-columns: 1fr;
+  }
 }
