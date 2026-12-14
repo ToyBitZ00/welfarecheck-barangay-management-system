@@ -1,7 +1,20 @@
-/* Login splash — ~2.5s CSS-only sequence over the loaded dashboard */
+/* Login splash — intro, logo flight to sidebar, soft droplet reveal */
+
+@property --wc-droplet-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --wc-droplet-soft {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 40px;
+}
 
 .wc-login-splash {
   --wc-splash-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wc-splash-fly-ease: cubic-bezier(0.33, 1.15, 0.42, 1);
   --wc-splash-cream: #faf7f0;
   --wc-splash-ring: var(--login-gold, #e8b15a);
   --wc-splash-ink: var(--login-green, #1b4d3e);
@@ -10,6 +23,10 @@
   --wc-splash-ring-size: calc(var(--wc-splash-seal) + var(--space-24));
   /* Circumference of r=56 in 120 viewBox */
   --wc-splash-ring-len: 351.86;
+  --wc-droplet-x: 50%;
+  --wc-droplet-y: 50%;
+  --wc-droplet-r: 0px;
+  --wc-droplet-soft: 40px;
 
   position: fixed;
   inset: 0;
@@ -24,7 +41,7 @@
 }
 
 .wc-login-splash-exit {
-  animation: wc-splash-fade-out 500ms var(--wc-splash-ease) both;
+  animation: wc-splash-fade-out 220ms ease both;
   pointer-events: none;
 }
 
@@ -106,6 +123,139 @@
   animation: wc-splash-text-in 650ms var(--wc-splash-ease) 1250ms both;
 }
 
+/* Text + ring leave before the seal flies */
+.wc-login-splash-text-out .wc-login-splash-welcome,
+.wc-login-splash-text-out .wc-login-splash-place,
+.wc-login-splash-text-out .wc-login-splash-ring {
+  animation: wc-splash-text-out 280ms var(--wc-splash-ease) both;
+}
+
+/* Fixed flyer — sibling of cream overlay so droplet mask doesn’t clip it */
+.wc-login-splash-flyer {
+  --wc-splash-fly-ease: cubic-bezier(0.33, 1.15, 0.42, 1);
+  --wc-splash-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  z-index: 210;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transition:
+    left 680ms var(--wc-splash-fly-ease),
+    top 680ms var(--wc-splash-fly-ease),
+    width 680ms var(--wc-splash-fly-ease),
+    height 680ms var(--wc-splash-fly-ease);
+  will-change: left, top, width, height;
+}
+
+.wc-login-splash-flyer-seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-squircle-icon, 0.65rem);
+  box-shadow:
+    0 12px 28px rgb(63 42 30 / 0.18),
+    0 0 0 1px rgb(232 177 90 / 0.35);
+  transition:
+    border-radius 680ms var(--wc-splash-fly-ease),
+    box-shadow 680ms var(--wc-splash-ease),
+    opacity 160ms ease,
+    transform 160ms var(--wc-splash-ease);
+}
+
+.wc-login-splash-flyer-seal.wc-login-splash-flyer-merge {
+  box-shadow:
+    0 4px 12px rgb(63 42 30 / 0.12),
+    0 0 0 1px rgb(232 177 90 / 0.2);
+}
+
+.wc-login-splash-flyer-dissolve {
+  transition:
+    left 680ms var(--wc-splash-fly-ease),
+    top 680ms var(--wc-splash-fly-ease),
+    width 680ms var(--wc-splash-fly-ease),
+    height 680ms var(--wc-splash-fly-ease),
+    opacity 480ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wc-login-splash-flyer-dissolve .wc-login-splash-flyer-seal {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+.wc-login-splash-flyer-ripple {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgb(232 177 90 / 0.35) 0%,
+    rgb(232 177 90 / 0.12) 42%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.wc-login-splash-flyer:has(.wc-login-splash-flyer-merge)
+  .wc-login-splash-flyer-ripple {
+  animation: wc-splash-ripple 480ms var(--wc-splash-ease) both;
+}
+
+/* Soft water-droplet reveal: expanding transparent hole from sidebar logo */
+.wc-login-splash-reveal {
+  --wc-droplet-dur: 2800ms;
+  --wc-droplet-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  pointer-events: none;
+  transition:
+    --wc-droplet-r var(--wc-droplet-dur) var(--wc-droplet-ease),
+    --wc-droplet-soft var(--wc-droplet-dur) var(--wc-droplet-ease);
+  -webkit-mask-image: radial-gradient(
+    circle at var(--wc-droplet-x) var(--wc-droplet-y),
+    transparent 0,
+    transparent max(0px, calc(var(--wc-droplet-r) - var(--wc-droplet-soft))),
+    rgb(0 0 0 / 0.4) var(--wc-droplet-r),
+    black calc(var(--wc-droplet-r) + var(--wc-droplet-soft))
+  );
+  mask-image: radial-gradient(
+    circle at var(--wc-droplet-x) var(--wc-droplet-y),
+    transparent 0,
+    transparent max(0px, calc(var(--wc-droplet-r) - var(--wc-droplet-soft))),
+    rgb(0 0 0 / 0.4) var(--wc-droplet-r),
+    black calc(var(--wc-droplet-r) + var(--wc-droplet-soft))
+  );
+}
+
+/* Moving meniscus / rim highlight at the droplet edge */
+.wc-login-splash-meniscus {
+  position: absolute;
+  left: var(--wc-droplet-x);
+  top: var(--wc-droplet-y);
+  width: calc(var(--wc-droplet-r) * 2);
+  height: calc(var(--wc-droplet-r) * 2);
+  margin-left: calc(var(--wc-droplet-r) * -1);
+  margin-top: calc(var(--wc-droplet-r) * -1);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    inset 0 0 28px rgb(255 250 240 / 0.35),
+    0 0 24px rgb(232 177 90 / 0.22);
+  opacity: 0.85;
+  transition:
+    width var(--wc-droplet-dur, 2800ms) var(--wc-droplet-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    height var(--wc-droplet-dur, 2800ms) var(--wc-droplet-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    margin-left var(--wc-droplet-dur, 2800ms) var(--wc-droplet-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    margin-top var(--wc-droplet-dur, 2800ms) var(--wc-droplet-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity var(--wc-droplet-dur, 2800ms) ease;
+  mix-blend-mode: soft-light;
+}
+
 @keyframes wc-splash-seal-in {
   from {
     opacity: 0;
@@ -137,6 +287,17 @@
   }
 }
 
+@keyframes wc-splash-text-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.45rem) scale(0.98);
+  }
+}
+
 @keyframes wc-splash-fade-out {
   from {
     opacity: 1;
@@ -144,6 +305,44 @@
   to {
     opacity: 0;
   }
+}
+
+@keyframes wc-splash-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* Sidebar seal briefly “receives” the flying logo */
+#wc-sidebar-brand-seal.wc-splash-logo-receive {
+  animation: wc-splash-receive 480ms var(--wc-splash-ease) both;
+}
+
+@keyframes wc-splash-receive {
+  0% {
+    transform: scale(0.88);
+    filter: brightness(1.08);
+  }
+  55% {
+    transform: scale(1.12);
+    filter: brightness(1.12);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* Force mobile drawer on-screen for measurement only (under opaque splash) */
+.wc-glass-sidebar.wc-splash-target-measure {
+  transform: none !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 @media (max-width: 480px) {
@@ -165,6 +364,23 @@
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .wc-login-splash-flyer {
+    transition: none !important;
+  }
+
+  .wc-login-splash-reveal {
+    transition: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .wc-login-splash-meniscus,
+  .wc-login-splash-flyer-ripple,
+  #wc-sidebar-brand-seal.wc-splash-logo-receive {
+    animation: none !important;
+    display: none;
   }
 
   .wc-login-splash-exit {

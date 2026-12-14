@@ -133,6 +133,7 @@ export default function DashboardShell({
                 onClick={closeMobile}
               >
                 <Image
+                  id="wc-sidebar-brand-seal"
                   src="/assets/barangay-seal.png"
                   alt=""
                   width={32}
