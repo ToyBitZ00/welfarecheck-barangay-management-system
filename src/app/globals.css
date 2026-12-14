@@ -462,9 +462,9 @@ h6,
   --wc-glass-radius: var(--radius-panel);
   --wc-glass-dur: 520ms;
   --wc-glass-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --wc-glass-row: var(--space-40);
-  --wc-glass-slot: var(--space-40);
-  --wc-glass-icon: 1.25rem;
+  --wc-glass-row: var(--space-32);
+  --wc-glass-slot: var(--space-32);
+  --wc-glass-icon: 1.125rem;
   /* Fixed inset so icons stay centered in the collapsed rail */
   --wc-glass-inline: calc((var(--wc-glass-collapsed) - var(--wc-glass-slot)) / 2);
   min-height: 100vh;
@@ -526,15 +526,31 @@ h6,
   box-sizing: border-box;
 }
 
-/* Pin toggle */
+/* Brand row + pin toggle (collapsed: toggle under seal; expanded: flush right) */
+.wc-glass-header {
+  display: flex;
+  flex-shrink: 0;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.wc-glass-sidebar-expanded .wc-glass-header {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+}
+
 .wc-glass-expand-btn {
-  position: absolute;
-  top: var(--space-16);
-  right: calc(var(--space-8) * -1);
-  z-index: 55;
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: 2;
   display: inline-flex;
-  width: 2rem;
-  height: 2rem;
+  width: var(--space-32);
+  height: var(--space-32);
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--wc-glass-border);
@@ -574,6 +590,12 @@ h6,
   overflow: hidden;
   color: var(--ink);
   text-decoration: none;
+}
+
+.wc-glass-sidebar-expanded .wc-glass-brand {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .wc-glass-brand-seal {
@@ -620,7 +642,7 @@ h6,
   flex: 1 1 auto;
   width: 100%;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-4);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -642,7 +664,7 @@ h6,
 .wc-glass-nav-divider {
   width: 1.25rem;
   height: 1px;
-  margin: var(--space-4) 0;
+  margin: var(--space-4) 0 0;
   margin-left: calc((var(--wc-glass-slot) - 1.25rem) / 2);
   background: color-mix(in srgb, var(--ink) 18%, transparent);
   opacity: 1;
@@ -687,7 +709,7 @@ h6,
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -848,10 +870,99 @@ h6,
   flex-shrink: 0;
   width: 100%;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-8);
   margin-top: auto;
-  padding-top: var(--space-4);
+  padding-top: var(--space-8);
+}
+
+.wc-glass-account {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
   border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* Theme mode pill — visual only until theme wiring lands */
+.wc-theme-toggle-wrap {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.wc-theme-toggle-wrap-collapsed {
+  justify-content: flex-start;
+}
+
+.wc-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wc-theme-toggle-track {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  height: var(--space-32);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  box-shadow:
+    0 2px 8px rgb(63 42 30 / 0.12),
+    0 0 0 1px rgb(63 42 30 / 0.06);
+  transition: width 220ms ease;
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-track {
+  width: var(--wc-glass-slot);
+}
+
+.wc-theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: inline-flex;
+  width: calc(var(--space-32) - 6px);
+  height: calc(var(--space-32) - 6px);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: #1f1f1f;
+  color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1.5px #c8c8c8,
+    inset 0 0 0 2.5px #3a3a3a,
+    0 1px 3px rgb(0 0 0 / 0.35);
+  transition:
+    left 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 180ms ease;
+}
+
+.wc-theme-toggle-dark .wc-theme-toggle-thumb {
+  left: calc(100% - 3px - (var(--space-32) - 6px));
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-thumb {
+  left: 3px;
+}
+
+.wc-theme-toggle:focus-visible .wc-theme-toggle-track {
+  outline: none;
+  box-shadow:
+    0 2px 8px rgb(63 42 30 / 0.12),
+    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+}
+
+.wc-theme-toggle:hover .wc-theme-toggle-thumb {
+  transform: scale(1.04);
 }
 
 .wc-glass-user {
@@ -1025,7 +1136,9 @@ h6,
   .wc-glass-nav-icon,
   .wc-glass-nav-link .wc-dash-icon,
   .wc-glass-logout .wc-dash-icon,
-  .wc-glass-avatar {
+  .wc-glass-avatar,
+  .wc-theme-toggle-track,
+  .wc-theme-toggle-thumb {
     transition: none !important;
   }
 
