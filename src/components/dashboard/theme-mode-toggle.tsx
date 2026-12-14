@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
  * Visual-only light/dark pill. Theme wiring comes later —
@@ -12,7 +12,18 @@ export default function ThemeModeToggle({
   collapsed?: boolean;
 }) {
   const [mode, setMode] = useState<"light" | "dark">("light");
+  const [animating, setAnimating] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const isDark = mode === "dark";
+
+  function toggleMode() {
+    setMode((current) => (current === "light" ? "dark" : "light"));
+    if (collapsed && !prefersReducedMotion) {
+      setAnimating(false);
+      // Restart pulse animation on each toggle while collapsed.
+      requestAnimationFrame(() => setAnimating(true));
+    }
+  }
 
   return (
     <div
@@ -36,16 +47,47 @@ export default function ThemeModeToggle({
         }
         aria-pressed={isDark}
         title={isDark ? "Dark mode" : "Light mode"}
-        onClick={() => setMode((current) => (current === "light" ? "dark" : "light"))}
+        onClick={toggleMode}
       >
+        <span className="wc-theme-toggle-label" aria-hidden={collapsed}>
+          {isDark ? "Dark mode" : "Light mode"}
+        </span>
         <span className="wc-theme-toggle-track" aria-hidden="true">
-          <span className="wc-theme-toggle-thumb">
-            {isDark ? <IconMoon /> : <IconSun />}
+          <span
+            className={[
+              "wc-theme-toggle-thumb",
+              animating ? "wc-theme-toggle-thumb-animating" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            onAnimationEnd={() => setAnimating(false)}
+          >
+            <span className="wc-theme-toggle-icon wc-theme-toggle-icon-sun">
+              <IconSun />
+            </span>
+            <span className="wc-theme-toggle-icon wc-theme-toggle-icon-moon">
+              <IconMoon />
+            </span>
           </span>
         </span>
       </button>
     </div>
   );
+}
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return reduced;
 }
 
 function IconSun() {

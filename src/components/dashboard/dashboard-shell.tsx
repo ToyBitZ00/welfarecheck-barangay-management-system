@@ -19,6 +19,48 @@ function initialsFromName(name: string) {
   return `${parts[0][0] ?? ""}${parts[1][0] ?? ""}`.toUpperCase();
 }
 
+const panelIconProps = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.75,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
+
+/** Panel with left rail + chevron left — collapse when expanded */
+function IconSidebarCollapse() {
+  return (
+    <svg
+      className="wc-glass-expand-icon"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" {...panelIconProps} />
+      <path d="M9 4v16" {...panelIconProps} />
+      <path d="M15.5 9.5 12.5 12l3 2.5" {...panelIconProps} />
+    </svg>
+  );
+}
+
+/** Panel with right rail + chevron right — expand when collapsed */
+function IconSidebarExpand() {
+  return (
+    <svg
+      className="wc-glass-expand-icon"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" {...panelIconProps} />
+      <path d="M15 4v16" {...panelIconProps} />
+      <path d="M8.5 9.5 11.5 12l-3 2.5" {...panelIconProps} />
+    </svg>
+  );
+}
+
 function roleLabel(role: string) {
   return role.charAt(0).toUpperCase() + role.slice(1);
 }
@@ -110,22 +152,11 @@ export default function DashboardShell({
                 aria-label={pinned ? "Collapse sidebar" : "Expand sidebar"}
                 onClick={() => setPinned((open) => !open)}
               >
-                <svg
-                  className="wc-glass-expand-icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 6l6 6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                {expanded ? (
+                  <IconSidebarCollapse />
+                ) : (
+                  <IconSidebarExpand />
+                )}
               </button>
             </div>
 
