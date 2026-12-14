@@ -934,7 +934,7 @@ h6,
   background: color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
-/* Theme mode pill — visual only until theme wiring lands */
+/* Theme mode toggle — visual only until theme wiring lands */
 .wc-theme-toggle-wrap {
   display: flex;
   width: 100%;
@@ -945,164 +945,206 @@ h6,
 .wc-theme-toggle {
   display: flex;
   width: 100%;
-  min-height: var(--wc-glass-row);
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-8);
   margin: 0;
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--ink);
   cursor: pointer;
+}
+
+/*
+  Collapsed wrap must stay on the icon column — centering it in the
+  expanded content width parks it in the clipped-off region.
+*/
+.wc-theme-toggle-wrap-collapsed {
+  justify-content: flex-start;
+  width: var(--wc-glass-slot);
+  overflow: visible;
 }
 
 .wc-theme-toggle-wrap-collapsed .wc-theme-toggle {
   width: auto;
-  justify-content: flex-start;
-  gap: 0;
-}
-
-.wc-theme-toggle-label {
-  min-width: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
-  font-size: 0.84rem;
-  font-weight: 500;
-  text-align: left;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  opacity: 0;
-  max-width: 0;
-  transition:
-    opacity 200ms ease,
-    max-width 220ms ease;
-}
-
-/* Collapsed: drop the label from layout so gap can't shove the pill off-center */
-.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-label {
-  display: none;
-}
-
-.wc-theme-toggle-wrap:not(.wc-theme-toggle-wrap-collapsed)
-  .wc-theme-toggle-label {
-  display: block;
-  opacity: 1;
-  max-width: 12rem;
-  transition:
-    opacity 280ms ease 160ms,
-    max-width 280ms ease 120ms;
+  overflow: visible;
 }
 
 .wc-theme-toggle-track {
+  --wc-theme-pad: 4px;
+  --wc-theme-track-h: var(--space-40);
   position: relative;
   display: block;
-  width: 4.5rem;
-  height: var(--space-32);
+  width: 100%;
+  height: var(--wc-theme-track-h);
   flex-shrink: 0;
+  border: 1px solid #d9cbb3;
   border-radius: var(--radius-pill);
   background: #ffffff;
-  box-shadow:
-    0 2px 8px rgb(63 42 30 / 0.12),
-    0 0 0 1px rgb(63 42 30 / 0.06);
+  box-shadow: inset 0 1px 2px rgb(63 42 30 / 0.06);
+  box-sizing: border-box;
   transition: width 220ms ease;
 }
 
+/*
+  Collapsed: compact horizontal pill (clearly wider than tall) with
+  a snug circular thumb. Centered on the icon slot.
+*/
 .wc-theme-toggle-wrap-collapsed .wc-theme-toggle-track {
-  width: var(--wc-glass-slot);
+  --wc-theme-collapsed-w: 2.75rem; /* 44px — room to slide, still a pill */
+  --wc-theme-pad: 2px;
+  --wc-theme-track-h: 1.5rem; /* 24px */
+  width: var(--wc-theme-collapsed-w);
+  height: var(--wc-theme-track-h);
+  margin-left: calc(
+    (var(--wc-glass-slot) - var(--wc-theme-collapsed-w)) / 2
+  );
+  border-width: 1.5px;
+  border-color: #e2d4bc;
+  box-shadow: none;
 }
 
 .wc-theme-toggle-thumb {
+  /* Expanded: ~58% so the active pill reads fuller, not skinny */
+  --wc-theme-thumb-w: calc(58% - var(--wc-theme-pad));
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: var(--wc-theme-pad);
+  bottom: var(--wc-theme-pad);
+  left: var(--wc-theme-pad);
   display: inline-flex;
-  width: calc(var(--space-32) - 6px);
-  height: calc(var(--space-32) - 6px);
+  width: var(--wc-theme-thumb-w);
   align-items: center;
   justify-content: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-16);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 88%, white);
   border-radius: var(--radius-pill);
-  background: #1f1f1f;
+  background: #2e2e2e;
   color: #ffffff;
-  box-shadow:
-    inset 0 0 0 1.5px #c8c8c8,
-    inset 0 0 0 2.5px #3a3a3a,
-    0 1px 3px rgb(0 0 0 / 0.35);
+  box-sizing: border-box;
+  transform: none;
   transition:
-    left 220ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform 220ms cubic-bezier(0.34, 1.45, 0.64, 1);
+    left 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
 
+/* Expanded dark: left animates to the matching right inset */
 .wc-theme-toggle-dark .wc-theme-toggle-thumb {
-  left: calc(100% - 3px - (var(--space-32) - 6px));
+  left: calc(100% - var(--wc-theme-pad) - (58% - var(--wc-theme-pad)));
+  background: #000000;
+  border-color: transparent;
 }
 
+/* Collapsed: snug circular thumb, vertically centered */
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-thumb {
+  --wc-theme-thumb-size: calc(
+    var(--wc-theme-track-h) - 3px - var(--wc-theme-pad) * 2
+  );
+  top: 50%;
+  bottom: auto;
+  left: var(--wc-theme-pad);
+  width: var(--wc-theme-thumb-size);
+  height: var(--wc-theme-thumb-size);
+  padding: 0;
+  gap: 0;
+  border-width: 1.25px;
+  transform: translate(0, -50%);
+  transition:
+    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Collapsed dark: slide so right inset equals left inset */
 .wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-thumb {
-  left: 3px;
+  left: var(--wc-theme-pad);
+  transform: translate(
+    calc(
+      var(--wc-theme-collapsed-w) - 3px - var(--wc-theme-pad) * 2 -
+        var(--wc-theme-thumb-size)
+    ),
+    -50%
+  );
+}
+
+.wc-theme-toggle-glyph {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .wc-theme-toggle-icon {
   position: absolute;
   inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   transition:
-    opacity 220ms ease,
-    transform 260ms cubic-bezier(0.34, 1.45, 0.64, 1);
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.wc-theme-toggle-svg {
+  display: block;
 }
 
 .wc-theme-toggle-icon-sun {
   opacity: 1;
-  transform: rotate(0deg) scale(1);
+  transform: scale(1);
 }
 
 .wc-theme-toggle-icon-moon {
   opacity: 0;
-  transform: rotate(90deg) scale(0.45);
+  transform: scale(0.5);
 }
 
 .wc-theme-toggle-dark .wc-theme-toggle-icon-sun {
   opacity: 0;
-  transform: rotate(-90deg) scale(0.45);
+  transform: scale(0.5);
 }
 
 .wc-theme-toggle-dark .wc-theme-toggle-icon-moon {
   opacity: 1;
-  transform: rotate(0deg) scale(1);
+  transform: scale(1);
 }
 
-/* Collapsed: pulse + spin so the swap is obvious without a slide */
-.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-thumb-animating {
-  animation: wc-theme-thumb-pulse 360ms cubic-bezier(0.34, 1.45, 0.64, 1);
+/* Collapsed: keep glyphs dead-center in the circular thumb */
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-glyph {
+  width: 0.7rem;
+  height: 0.7rem;
 }
 
-@keyframes wc-theme-thumb-pulse {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-  45% {
-    transform: scale(1.14) rotate(-18deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-icon-sun,
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-icon-moon {
+  transform: scale(1);
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-icon-moon,
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-dark .wc-theme-toggle-icon-sun {
+  transform: scale(0.5);
+}
+
+.wc-theme-toggle-text {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.wc-theme-toggle-wrap-collapsed .wc-theme-toggle-text {
+  display: none;
 }
 
 .wc-theme-toggle:focus-visible .wc-theme-toggle-track {
   outline: none;
-  box-shadow:
-    0 2px 8px rgb(63 42 30 / 0.12),
-    0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 40%, transparent);
 }
 
 .wc-theme-toggle:hover .wc-theme-toggle-thumb {
-  transform: scale(1.04);
-}
-
-.wc-theme-toggle-wrap-collapsed
-  .wc-theme-toggle-thumb-animating:hover {
-  transform: none;
+  filter: brightness(1.06);
 }
 
 .wc-glass-user {
@@ -1288,13 +1330,9 @@ h6,
   .wc-glass-avatar,
   .wc-theme-toggle-track,
   .wc-theme-toggle-thumb,
-  .wc-theme-toggle-icon,
-  .wc-theme-toggle-label {
+  .wc-theme-toggle-icon-sun,
+  .wc-theme-toggle-icon-moon {
     transition: none !important;
-  }
-
-  .wc-theme-toggle-wrap-collapsed .wc-theme-toggle-thumb-animating {
-    animation: none;
   }
 
   .wc-glass-sidebar-expanded .wc-glass-brand-text,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 /**
  * Visual-only light/dark pill. Theme wiring comes later —
@@ -12,18 +12,7 @@ export default function ThemeModeToggle({
   collapsed?: boolean;
 }) {
   const [mode, setMode] = useState<"light" | "dark">("light");
-  const [animating, setAnimating] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
   const isDark = mode === "dark";
-
-  function toggleMode() {
-    setMode((current) => (current === "light" ? "dark" : "light"));
-    if (collapsed && !prefersReducedMotion) {
-      setAnimating(false);
-      // Restart pulse animation on each toggle while collapsed.
-      requestAnimationFrame(() => setAnimating(true));
-    }
-  }
 
   return (
     <div
@@ -46,27 +35,23 @@ export default function ThemeModeToggle({
             : "Switch to dark mode (preview)"
         }
         aria-pressed={isDark}
-        title={isDark ? "Dark mode" : "Light mode"}
-        onClick={toggleMode}
+        title={isDark ? "Dark" : "Light"}
+        onClick={() =>
+          setMode((current) => (current === "light" ? "dark" : "light"))
+        }
       >
-        <span className="wc-theme-toggle-label" aria-hidden={collapsed}>
-          {isDark ? "Dark mode" : "Light mode"}
-        </span>
         <span className="wc-theme-toggle-track" aria-hidden="true">
-          <span
-            className={[
-              "wc-theme-toggle-thumb",
-              animating ? "wc-theme-toggle-thumb-animating" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            onAnimationEnd={() => setAnimating(false)}
-          >
-            <span className="wc-theme-toggle-icon wc-theme-toggle-icon-sun">
-              <IconSun />
+          <span className="wc-theme-toggle-thumb">
+            <span className="wc-theme-toggle-glyph">
+              <span className="wc-theme-toggle-icon wc-theme-toggle-icon-sun">
+                <IconSun />
+              </span>
+              <span className="wc-theme-toggle-icon wc-theme-toggle-icon-moon">
+                <IconMoon />
+              </span>
             </span>
-            <span className="wc-theme-toggle-icon wc-theme-toggle-icon-moon">
-              <IconMoon />
+            <span className="wc-theme-toggle-text">
+              {isDark ? "Dark" : "Light"}
             </span>
           </span>
         </span>
@@ -75,24 +60,15 @@ export default function ThemeModeToggle({
   );
 }
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  return reduced;
-}
-
 function IconSun() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <svg
+      className="wc-theme-toggle-svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="4" fill="currentColor" />
       <g
         stroke="currentColor"
@@ -100,8 +76,8 @@ function IconSun() {
         strokeLinecap="round"
         fill="none"
       >
-        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2" />
-        <path d="M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2" />
+        <path d="M5.05 5.05l1.4 1.4M17.55 17.55l1.4 1.4M18.95 5.05l-1.4 1.4M6.45 17.55l-1.4 1.4" />
       </g>
     </svg>
   );
@@ -109,14 +85,17 @@ function IconSun() {
 
 function IconMoon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+    <svg
+      className="wc-theme-toggle-svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      {/* Crescent optically centered in the 24×24 box */}
       <path
         fill="currentColor"
-        d="M16.4 13.6A6.6 6.6 0 0 1 10.2 5a6.8 6.8 0 1 0 6.2 8.6Z"
-      />
-      <path
-        fill="currentColor"
-        d="M17.8 6.2l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55.55-1.35Zm2.9 3.1.35.85.85.35-.85.35-.35.85-.35-.85-.85-.35.85-.35.35-.85Z"
+        d="M13 3.05a8.95 8.95 0 1 0 7.9 13.55A7.2 7.2 0 0 1 13 3.05Z"
       />
     </svg>
   );
